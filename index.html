@@ -1063,13 +1063,13 @@
             document.getElementById('cart-modal-title').innerHTML = '<i class="fa-solid fa-cart-shopping text-yellow-300"></i><span>سلة التسوق</span>';
         }
 
-        // Save Order to Supabase (matching public.orders schema: order_number, customer_name, phone, total, status)
+        // Save Order to Supabase (matching public.orders schema: order_code, customer_name, customer_phone, total, status)
         async function saveOrderToSupabase(orderCode, customerName, customerPhone, items, total) {
             if (!supabaseClient) return false;
             const { error } = await supabaseClient.from('orders').insert([{
-                order_number: orderCode,
+                order_code: orderCode,
                 customer_name: customerName,
-                phone: customerPhone,
+                customer_phone: customerPhone,
                 total: total,
                 status: 'pending'
             }]);
@@ -1248,8 +1248,8 @@
             try {
                 const { data: orderRow, error: orderErr } = await supabaseClient
                     .from('orders')
-                    .select('order_number')
-                    .eq('order_number', cleanCode)
+                    .select('order_code')
+                    .eq('order_code', cleanCode)
                     .maybeSingle();
 
                 if (orderErr || !orderRow) {
