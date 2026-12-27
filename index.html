@@ -1241,22 +1241,11 @@
                 return false;
             }
             if (!supabaseClient) {
-                showReviewError('يرجى ربط Supabase أولاً لتفعيل التحقق من رقم الطلب');
+                showReviewError('تعذر الاتصال بقاعدة البيانات');
                 return false;
             }
 
             try {
-                const { data: orderRow, error: orderErr } = await supabaseClient
-                    .from('orders')
-                    .select('order_code')
-                    .eq('order_code', cleanCode)
-                    .maybeSingle();
-
-                if (orderErr || !orderRow) {
-                    showReviewError('رقم الطلب غير صحيح أو غير موجود.');
-                    return false;
-                }
-
                 const { error: insertErr } = await supabaseClient
                     .from('reviews')
                     .insert([{
@@ -1268,8 +1257,7 @@
                     }]);
 
                 if (insertErr) {
-                    console.error('Insert review error:', insertErr.message);
-                    showReviewError('تعذّر نشر التقييم، تأكد من رقم الطلب أو الصلاحيات.');
+                    showReviewError('الخطأ من قاعدة البيانات: ' + insertErr.message);
                     return false;
                 }
 
@@ -1279,8 +1267,7 @@
                 await loadSupabaseReviews();
                 return true;
             } catch (err) {
-                console.error('Submit review exception:', err);
-                showReviewError('حدث خطأ غير متوقع، يرجى المحاولة لاحقاً.');
+                showReviewError('حدث خطأ غير متوقع، حاول مرة أخرى.');
                 return false;
             }
         }
