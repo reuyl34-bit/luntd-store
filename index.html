@@ -1092,15 +1092,13 @@
             document.getElementById('cart-modal-title').innerHTML = '<i class="fa-solid fa-cart-shopping text-yellow-300"></i><span>سلة التسوق</span>';
         }
 
-        // Save Order to Supabase (matching public.orders schema: order_code, customer_name, customer_phone, total, status)
+        // Save Order to Supabase (matching public.orders schema: order_code, customer_name, customer_phone)
         async function saveOrderToSupabase(orderCode, customerName, customerPhone, items, total) {
             if (!supabaseClient) return false;
             const { error } = await supabaseClient.from('orders').insert([{
                 order_code: orderCode,
                 customer_name: customerName,
-                customer_phone: customerPhone,
-                total: total,
-                status: 'pending'
+                customer_phone: customerPhone
             }]);
             if (error) {
                 console.error('خطأ في حفظ الطلب:', error.message);
