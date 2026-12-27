@@ -1185,7 +1185,9 @@
             const { data, error } = await supabaseClient
                 .from('reviews')
                 .select('*')
-                .order('created_at', { ascending: false });
+                .order('created_at', { ascending: false })
+            .eq('verified', true);
+
 
             if (error || !data) return;
 
