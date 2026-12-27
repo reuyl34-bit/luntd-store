@@ -1062,12 +1062,7 @@
             document.getElementById('cart-step-1').classList.remove('hidden');
             document.getElementById('cart-modal-title').innerHTML = '<i class="fa-solid fa-cart-shopping text-yellow-300"></i><span>سلة التسوق</span>';
         }
-        function closeCart() {
-            document.getElementById('cart-modal').classList.add('hidden');
-            document.getElementById('cart-modal').classList.remove('flex');
-        }
 
-        // Save Order to Supabase
         // Save Order to Supabase (matching public.orders schema: order_number, customer_name, phone, total, status)
         async function saveOrderToSupabase(orderCode, customerName, customerPhone, items, total) {
             if (!supabaseClient) return false;
@@ -1182,36 +1177,60 @@
 
         async function loadSupabaseReviews() {
             if (!supabaseClient) return;
-            const { data, error } = await supabaseClient
-                .from('reviews')
-                .select('*')
-                .order('created_at', { ascending: false })
-            .eq('verified', true);
+            try {
+                const { data, error } = await supabaseClient
+                    .from('reviews')
+                    .select('customer_name, comment, rating, created_at, verified')
+                    .eq('verified', true)
+                    .order('created_at', { ascending: false });
 
+                if (error) {
+                    console.error('Supabase reviews error:', error.message);
+                    return;
+                }
 
-            if (error || !data) return;
+                const container = document.getElementById('reviews-list');
+                if (!container) return;
 
-            const container = document.getElementById('reviews-list');
-            // Remove previously loaded dynamic reviews before re-rendering
-            container.querySelectorAll('.dynamic-review-card').forEach(el => el.remove());
+                // Remove previously loaded dynamic reviews before re-rendering
+                container.querySelectorAll('.dynamic-review-card').forEach(el => el.remove());
+                if (!Array.isArray(data) || data.length === 0) return;
 
-            data.forEach(rev => {
-                const starsHtml = Array.from({ length: 5 }, (_, i) =>
-                    `<i class="fa-solid fa-star ${i < rev.rating ? 'text-yellow-300' : 'text-white/30'}"></i>`
-                ).join('');
+                data.forEach(rev => {
+                    const ratingNum = Math.max(1, Math.min(5, Number(rev.rating) || 5));
+                    const starsHtml = Array.from({ length: 5 }, (_, i) =>
+                        `<i class="fa-solid fa-star ${i < ratingNum ? 'text-yellow-300' : 'text-white/30'}"></i>`
+                    ).join('');
 
-                const card = document.createElement('div');
-                card.className = 'dynamic-review-card navy-card rounded-3xl p-5 space-y-3';
-                card.innerHTML = `
-                    <div class="flex items-center gap-1 text-sm">${starsHtml}</div>
-                    <p class="text-sm sm:text-base leading-relaxed text-white/95">"${rev.comment}"</p>
-                    <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-                        <span class="text-yellow-300 font-bold text-sm">– ${rev.customer_name}</span>
-                        <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-bold">مشتري موثق ✓</span>
-                    </div>
-                `;
-                container.prepend(card);
-            });
+                    const card = document.createElement('div');
+                    card.className = 'dynamic-review-card navy-card rounded-3xl p-5 space-y-3';
+
+                    const starsDiv = document.createElement('div');
+                    starsDiv.className = 'flex items-center gap-1 text-sm';
+                    starsDiv.innerHTML = starsHtml;
+
+                    const commentP = document.createElement('p');
+                    commentP.className = 'text-sm sm:text-base leading-relaxed text-white/95';
+                    commentP.textContent = `"${rev.comment || ''}"`;
+
+                    const footerDiv = document.createElement('div');
+                    footerDiv.className = 'pt-2 border-t border-white/10 flex items-center justify-between gap-2';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'text-yellow-300 font-bold text-sm';
+                    nameSpan.textContent = `– ${rev.customer_name || 'عميل'}`;
+
+                    const badgeSpan = document.createElement('span');
+                    badgeSpan.className = 'text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-bold';
+                    badgeSpan.textContent = 'مشتري موثق ✓';
+
+                    footerDiv.append(nameSpan, badgeSpan);
+                    card.append(starsDiv, commentP, footerDiv);
+                    container.prepend(card);
+                });
+            } catch (err) {
+                console.error('loadSupabaseReviews exception:', err);
+            }
         }
 
         async function submitVerifiedReview(orderNum, name, rating, comment) {
@@ -1312,8 +1331,6 @@
             menu.classList.toggle('hidden');
             menu.classList.toggle('flex');
         }
-        if (typeof loadSupabaseReviews === 'function') loadSupabaseReviews();
-
     </script>
 </body>
 </html>
