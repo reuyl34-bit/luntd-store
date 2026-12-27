@@ -904,6 +904,35 @@
         </div>
     </div>
 
+    <!-- Delete Review Verification Modal -->
+    <div id="delete-review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="navy-card rounded-3xl w-full max-w-md p-6 space-y-4 relative">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-lg font-black flex items-center gap-2">
+                    <i class="fa-solid fa-trash-can text-rose-400"></i>
+                    حذف التقييم
+                </h3>
+                <button onclick="closeDeleteReviewModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
+                أدخل رقم الطلب المرتبط بالتقييم للتأكيد والحذف:
+            </p>
+            <input id="del-rev-order-code" type="text" placeholder="مثال: LNT-332" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400">
+            <div id="del-rev-error-box" class="hidden rounded-xl bg-rose-900/60 border border-rose-400/50 px-3.5 py-2.5 text-xs font-bold text-rose-200 leading-relaxed"></div>
+            <div class="flex items-center gap-2">
+                <button id="confirm-delete-review-btn" onclick="confirmDeleteReview()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-trash-can"></i>
+                    تأكيد الحذف
+                </button>
+                <button onclick="closeDeleteReviewModal()" class="px-5 py-3 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Floating Contact Button (outside all modals) -->
     <div class="fixed bottom-5 right-5 left-auto z-40 flex flex-col items-end gap-2">
         <div id="contact-menu" class="hidden flex-col gap-2 mb-1">
@@ -1122,6 +1151,7 @@
 
         // Reviews Modal & Supabase Integration
         let selectedRating = 5;
+        let pendingDeleteReviewId = null;
 
         document.querySelectorAll('#star-selector i').forEach(star => {
             star.addEventListener('click', () => {
@@ -1145,6 +1175,84 @@
         function closeReviewModal() {
             document.getElementById('review-modal').classList.add('hidden');
             document.getElementById('review-modal').classList.remove('flex');
+        }
+
+        function openDeleteReviewModal(reviewId) {
+            pendingDeleteReviewId = reviewId;
+            const input = document.getElementById('del-rev-order-code');
+            const errBox = document.getElementById('del-rev-error-box');
+            if (input) input.value = '';
+            if (errBox) {
+                errBox.textContent = '';
+                errBox.classList.add('hidden');
+            }
+            document.getElementById('delete-review-modal').classList.remove('hidden');
+            document.getElementById('delete-review-modal').classList.add('flex');
+        }
+        function closeDeleteReviewModal() {
+            pendingDeleteReviewId = null;
+            document.getElementById('delete-review-modal').classList.add('hidden');
+            document.getElementById('delete-review-modal').classList.remove('flex');
+        }
+
+        async function confirmDeleteReview() {
+            const errBox = document.getElementById('del-rev-error-box');
+            const codeInput = document.getElementById('del-rev-order-code');
+            const cleanCode = (codeInput ? codeInput.value : '').trim().toUpperCase();
+
+            if (!cleanCode) {
+                if (errBox) {
+                    errBox.textContent = 'الرجاء إدخال رقم الطلب.';
+                    errBox.classList.remove('hidden');
+                }
+                return;
+            }
+            if (!supabaseClient || !pendingDeleteReviewId) {
+                showToast('تعذر الاتصال بقاعدة البيانات', true);
+                return;
+            }
+
+            const btn = document.getElementById('confirm-delete-review-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحذف...';
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('reviews')
+                    .delete()
+                    .eq('id', pendingDeleteReviewId)
+                    .eq('order_code', cleanCode)
+                    .select('id');
+
+                if (error) {
+                    if (errBox) {
+                        errBox.textContent = 'تعذّر حذف التقييم: ' + error.message;
+                        errBox.classList.remove('hidden');
+                    }
+                    showToast('تعذّر حذف التقييم', true);
+                    return;
+                }
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    if (errBox) {
+                        errBox.textContent = 'رقم الطلب غير مطابق لهذا التقييم.';
+                        errBox.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                showToast('تم حذف التقييم بنجاح.');
+                closeDeleteReviewModal();
+                await loadSupabaseReviews();
+            } catch (err) {
+                if (errBox) {
+                    errBox.textContent = 'حدث خطأ غير متوقع، حاول مرة أخرى.';
+                    errBox.classList.remove('hidden');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> تأكيد الحذف';
+            }
         }
 
         function showReviewError(msg) {
@@ -1180,7 +1288,7 @@
             try {
                 const { data, error } = await supabaseClient
                     .from('reviews')
-                    .select('customer_name, comment, rating, created_at, verified')
+                    .select('id, customer_name, comment, rating, created_at, verified')
                     .eq('verified', true)
                     .order('created_at', { ascending: false });
 
@@ -1214,17 +1322,27 @@
                     commentP.textContent = `"${rev.comment || ''}"`;
 
                     const footerDiv = document.createElement('div');
-                    footerDiv.className = 'pt-2 border-t border-white/10 flex items-center justify-between gap-2';
+                    footerDiv.className = 'pt-2 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap';
 
                     const nameSpan = document.createElement('span');
                     nameSpan.className = 'text-yellow-300 font-bold text-sm';
                     nameSpan.textContent = `– ${rev.customer_name || 'عميل'}`;
 
+                    const actionsDiv = document.createElement('div');
+                    actionsDiv.className = 'flex items-center gap-2';
+
                     const badgeSpan = document.createElement('span');
                     badgeSpan.className = 'text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-bold';
                     badgeSpan.textContent = 'مشتري موثق ✓';
 
-                    footerDiv.append(nameSpan, badgeSpan);
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'text-[11px] bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 px-2.5 py-0.5 rounded-full font-bold transition';
+                    delBtn.textContent = 'حذف تقييمي';
+                    delBtn.onclick = () => openDeleteReviewModal(rev.id);
+
+                    actionsDiv.append(badgeSpan, delBtn);
+                    footerDiv.append(nameSpan, actionsDiv);
                     card.append(starsDiv, commentP, footerDiv);
                     container.prepend(card);
                 });
@@ -1246,6 +1364,17 @@
             }
 
             try {
+                const { data: orderRow, error: orderErr } = await supabaseClient
+                    .from('orders')
+                    .select('order_code')
+                    .eq('order_code', cleanCode)
+                    .maybeSingle();
+
+                if (orderErr || !orderRow) {
+                    showReviewError('رقم الطلب غير صحيح أو غير موجود.');
+                    return false;
+                }
+
                 const { error: insertErr } = await supabaseClient
                     .from('reviews')
                     .insert([{
