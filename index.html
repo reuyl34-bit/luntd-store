@@ -1246,34 +1246,38 @@
             }
 
             try {
-                const { data, error } = await supabaseClient.rpc('submit_verified_review', {
-                    p_order_number: cleanCode,
-                    p_customer_name: name.trim(),
-                    p_rating: Number(rating),
-                    p_comment: comment.trim()
-                });
+                const { data: orderRow, error: orderErr } = await supabaseClient
+                    .from('orders')
+                    .select('order_number')
+                    .eq('order_number', cleanCode)
+                    .maybeSingle();
 
-                if (error) {
-                    console.error('RPC error:', error.message);
-                    showReviewError('حدث خطأ أثناء التحقق من الطلب، حاول مرة أخرى.');
+                if (orderErr || !orderRow) {
+                    showReviewError('رقم الطلب غير صحيح أو غير موجود.');
                     return false;
                 }
 
-                if (data && data.ok === true) {
-                    showToast(data.message || 'شكراً لك! تم إضافة تقييمك بنجاح.');
-                    clearReviewForm();
-                    closeReviewModal();
-                    await loadSupabaseReviews();
-                    return true;
-                }
+                const { error: insertErr } = await supabaseClient
+                    .from('reviews')
+                    .insert([{
+                        order_code: cleanCode,
+                        customer_name: name.trim(),
+                        rating: Number(rating),
+                        comment: comment.trim(),
+                        verified: true
+                    }]);
 
-                if (data && data.ok === false) {
-                    showReviewError(data.error || 'تعذّر التحقق من رقم الطلب.');
+                if (insertErr) {
+                    console.error('Insert review error:', insertErr.message);
+                    showReviewError('تعذّر نشر التقييم، تأكد من رقم الطلب أو الصلاحيات.');
                     return false;
                 }
 
-                showReviewError('استجابة غير متوقعة من الخادم، حاول مرة أخرى.');
-                return false;
+                showToast('شكراً لك! تم إضافة تقييمك بنجاح.');
+                clearReviewForm();
+                closeReviewModal();
+                await loadSupabaseReviews();
+                return true;
             } catch (err) {
                 console.error('Submit review exception:', err);
                 showReviewError('حدث خطأ غير متوقع، يرجى المحاولة لاحقاً.');
