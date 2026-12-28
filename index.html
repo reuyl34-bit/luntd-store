@@ -1408,43 +1408,46 @@
             ctx.translate(cx * dpr, cy * dpr);
             ctx.rotate(angle);
             ctx.globalCompositeOperation = 'multiply';
-            ctx.font = `900 italic ${Math.round(20 * dpr)}px "Cairo", sans-serif`;
+            ctx.font = `900 italic ${Math.round(21 * dpr)}px "Cairo", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            // Faded, rusted spray-paint strokes baked into the shutter slats
-            for (let pass = 0; pass < 3; pass++) {
-                const jx = (Math.random() - 0.5) * 2.4 * dpr;
-                const jy = (Math.random() - 0.5) * 2.4 * dpr;
-                ctx.globalAlpha = pass === 0 ? 0.12 : 0.26;
+            // 1) Faded rusted spray base + hand-jittered brush passes
+            const passes = [
+                { jx: -1.6, jy: 0.9, a: 0.14, lw: 3.4 },
+                { jx: 1.4, jy: -1.1, a: 0.16, lw: 2.2 },
+                { jx: 0.3, jy: 0.4, a: 0.28, lw: 1.1 }
+            ];
+            passes.forEach(p => {
+                ctx.globalAlpha = p.a;
                 ctx.strokeStyle = color;
-                ctx.lineWidth = (pass === 0 ? 2.8 : 1.0) * dpr;
-                ctx.strokeText(phrase, jx, jy);
+                ctx.lineWidth = p.lw * dpr;
+                ctx.strokeText(phrase, p.jx * dpr, p.jy * dpr);
                 ctx.fillStyle = color;
-                ctx.fillText(phrase, jx, jy);
-            }
+                ctx.fillText(phrase, p.jx * dpr, p.jy * dpr);
+            });
 
-            // Thin rusted paint drips along the shutter grooves
-            const approxW = phrase.length * 8.4 * dpr;
-            for (let d = 0; d < 7; d++) {
-                const dx = (Math.random() - 0.5) * approxW * 0.88;
-                const dy = 5 * dpr;
-                const dripH = (16 + Math.random() * 52) * dpr;
-                ctx.globalAlpha = 0.14 + Math.random() * 0.14;
+            // 2) Rusted vertical drips running across the shutter grooves
+            const approxW = phrase.length * 8.6 * dpr;
+            for (let d = 0; d < 12; d++) {
+                const dx = (Math.random() - 0.5) * approxW * 0.92;
+                const dy = (Math.random() * 8 - 2) * dpr;
+                const dripH = (22 + Math.random() * 78) * dpr;
+                ctx.globalAlpha = 0.16 + Math.random() * 0.22;
                 ctx.fillStyle = color;
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, (1.1 + Math.random() * 1.6) * dpr, dripH, 2 * dpr);
+                ctx.roundRect(dx, dy, (1.2 + Math.random() * 2.2) * dpr, dripH, 2 * dpr);
                 ctx.fill();
             }
 
-            // Subtle rust/weathering specks & pitting
+            // 3) Rust/weathering pitting so it reads as aged paint on slats
             ctx.globalCompositeOperation = 'destination-out';
-            for (let k = 0; k < 26; k++) {
-                const rx = (Math.random() - 0.5) * approxW * 0.95;
-                const ry = (Math.random() - 0.5) * 28 * dpr;
-                ctx.globalAlpha = 0.18 + Math.random() * 0.25;
+            for (let k = 0; k < 44; k++) {
+                const rx = (Math.random() - 0.5) * approxW * 0.98;
+                const ry = (Math.random() - 0.5) * 34 * dpr;
+                ctx.globalAlpha = 0.22 + Math.random() * 0.32;
                 ctx.beginPath();
-                ctx.arc(rx, ry, (0.7 + Math.random() * 1.5) * dpr, 0, Math.PI * 2);
+                ctx.arc(rx, ry, (0.8 + Math.random() * 2.0) * dpr, 0, Math.PI * 2);
                 ctx.fill();
             }
             ctx.restore();
@@ -1466,13 +1469,13 @@
             const ctx = baseSprayCanvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Rusted, faded phrases & positions matching the reference shutter photos
+            // Exact phrases & layout from the reference shutter shots (faded & rusted)
             const items = [
-                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.72, y: h * 0.18, rot: 0.08, col: '#5c1a1a' },
+                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.72, y: h * 0.18, rot: 0.09, col: '#5c1a1a' },
                 { p: 'بالليل خبرهم عن اللي راح', x: w * 0.76, y: h * 0.34, rot: 0.02, col: '#172554' },
-                { p: 'أبو فهد • كيان • صقر', x: w * 0.19, y: h * 0.25, rot: -0.05, col: '#7c4a12' },
+                { p: 'أبو فهد • كيان • صقر', x: w * 0.19, y: h * 0.25, rot: -0.06, col: '#7c4a12' },
                 { p: 'انتبهو من عامل المتجر يضرب الزباين بعصا', x: w * 0.76, y: h * 0.80, rot: -0.02, col: '#1e293b' },
-                { p: 'نواف • طلال • ريم', x: w * 0.18, y: h * 0.62, rot: -0.08, col: '#4a1d24' },
+                { p: 'نواف • طلال • ريم', x: w * 0.18, y: h * 0.62, rot: -0.09, col: '#4a1d24' },
                 { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.22, y: h * 0.81, rot: -0.03, col: '#334155' }
             ];
 
