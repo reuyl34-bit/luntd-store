@@ -89,6 +89,53 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        /* Stage 0: Street Approach Scene (Customer walks up to the shop) */
+        #street-approach-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: #0b1020;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: hidden;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+        #street-approach-overlay.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #street-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .approach-hud {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            padding: 10px 18px;
+            border-radius: 9999px;
+            backdrop-filter: blur(6px);
+        }
+        .approach-skip-btn {
+            background: #FACC15;
+            color: #172554;
+            font-weight: 900;
+            font-size: 0.78rem;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+
         /* Stage 1: Interactive Shop Shutter Gate + Matte Street Spray Paint */
         #shutter-overlay {
             position: fixed;
@@ -129,7 +176,7 @@
             pointer-events: none;
             z-index: 1;
             mix-blend-mode: multiply;
-            opacity: 0.92;
+            opacity: 0.95;
         }
         .shutter-bottom-rail {
             position: absolute;
@@ -341,6 +388,15 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+    <!-- Stage 0: Realistic Street Approach Scene -->
+    <div id="street-approach-overlay" aria-label="الشارع المؤدي للمتجر">
+        <canvas id="street-canvas" aria-hidden="true"></canvas>
+        <div class="approach-hud">
+            <span id="approach-status" class="text-xs sm:text-sm font-extrabold text-yellow-300">العميل يتقدم نحو متجر لينتد...</span>
+            <button type="button" class="approach-skip-btn" onclick="finishStreetApproach()">تخطي</button>
+        </div>
+    </div>
 
     <!-- Stage 1: Interactive Shop Shutter Gate + Matte Street Spray Canvas -->
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
@@ -741,7 +797,123 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Matte Street Spray Paint Renderer (No glow, no neon, real overspray & drips)
+        // Stage 0: Street approach animation before showing the shutter
+        let streetApproachFinished = false;
+        function finishStreetApproach() {
+            if (streetApproachFinished) return;
+            streetApproachFinished = true;
+            const el = document.getElementById('street-approach-overlay');
+            if (el) el.classList.add('done');
+        }
+
+        (function initStreetApproach() {
+            const canvas = document.getElementById('street-canvas');
+            if (!canvas) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            let progress = 0;
+            let rafId = null;
+
+            const drawFrame = () => {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                // Night sky & distant buildings
+                const sky = ctx.createLinearGradient(0, 0, 0, h * 0.62);
+                sky.addColorStop(0, '#070b14');
+                sky.addColorStop(1, '#172554');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, w, h * 0.62);
+
+                // Shop facade zooming toward customer
+                const zoom = 0.55 + progress * 0.65;
+                const shopW = w * 0.58 * zoom;
+                const shopH = h * 0.36 * zoom;
+                const shopX = (w - shopW) / 2;
+                const shopY = h * 0.52 - shopH * 0.72;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(shopX, shopY, shopW, shopH);
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(shopX, shopY, shopW, shopH);
+
+                // Signboard
+                ctx.fillStyle = '#1e3a8a';
+                ctx.fillRect(shopX + shopW * 0.12, shopY + 12, shopW * 0.76, Math.max(24, shopH * 0.2));
+                ctx.fillStyle = '#facc15';
+                ctx.font = `900 ${Math.max(13, 22 * zoom)}px Cairo, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.fillText('لينتد بلس • LINTED', w / 2, shopY + 12 + Math.max(16, shopH * 0.13));
+
+                // Asphalt road & curb
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(0, h * 0.56, w, h * 0.44);
+                ctx.fillStyle = '#475569';
+                ctx.fillRect(0, h * 0.55, w, 14);
+
+                // Center dashed road line
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([24, 22]);
+                ctx.lineDashOffset = -progress * 180;
+                ctx.beginPath();
+                ctx.moveTo(w / 2, h * 0.58);
+                ctx.lineTo(w / 2, h);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Sidewalk trash (Lay's, Suntop, Pepsi, Saudi sweets)
+                const drawTrashProp = (tx, ty, label, bg, fg, rot) => {
+                    ctx.save();
+                    ctx.translate(tx, ty);
+                    ctx.rotate(rot);
+                    ctx.fillStyle = bg;
+                    ctx.fillRect(-16, -9, 32, 18);
+                    ctx.fillStyle = fg;
+                    ctx.font = '800 8px Cairo, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(label, 0, 3);
+                    ctx.restore();
+                };
+                drawTrashProp(w * 0.22, h * 0.78, 'ليز', '#eab308', '#172554', -0.35);
+                drawTrashProp(w * 0.31, h * 0.86, 'سنتوب', '#ea580c', '#fff', 0.5);
+                drawTrashProp(w * 0.74, h * 0.81, 'بيبسي', '#1d4ed8', '#fff', -0.2);
+                drawTrashProp(w * 0.82, h * 0.73, 'حلوى', '#be123c', '#fde047', 0.4);
+
+                // Walking customer silhouette (head bobbing)
+                const bob = Math.abs(Math.sin(progress * Math.PI * 6)) * 8;
+                const px = w * 0.5;
+                const py = h * 0.92 - bob;
+                ctx.fillStyle = '#020617';
+                ctx.beginPath();
+                ctx.arc(px, py - 56, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillRect(px - 16, py - 40, 32, 36);
+
+                progress += 0.015;
+                const status = document.getElementById('approach-status');
+                if (status) {
+                    if (progress < 0.45) status.textContent = 'العميل يمشي في الحارة...';
+                    else if (progress < 0.85) status.textContent = 'اقترب من باب المتجر والزبايل...';
+                    else status.textContent = 'وصل قدام الشتر!';
+                }
+
+                if (progress < 1 && !streetApproachFinished) {
+                    rafId = requestAnimationFrame(drawFrame);
+                } else {
+                    finishStreetApproach();
+                }
+            };
+
+            rafId = requestAnimationFrame(drawFrame);
+            window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+        })();
+
+        // Matte Street Spray Paint + Corner Cans + Litter Renderer
         function drawStreetGraffitiCanvas() {
             const canvas = document.getElementById('shutter-spray-canvas');
             if (!canvas) return;
@@ -760,13 +932,11 @@
                 return seed / 4294967296;
             };
 
-            const paintColors = [
-                '#b91c1c', // أحمر بوية مطفي
-                '#d97706', // أصفر خردلي
-                '#1d4ed8', // أزرق بوية
-                '#6d28d9', // بنفسجي مطفي
-                '#3f6212', // أخضر زيتوني
-                '#c2410c'  // برتقالي صدئ
+            const fonts = [
+                "'Marhey', 'Cairo', sans-serif",
+                "'Aref Ruqaa', 'Cairo', serif",
+                "'Rakkas', 'Cairo', cursive",
+                "'Reem Kufi', 'Cairo', sans-serif"
             ];
 
             const sprayDotCloud = (cx, cy, radius, color, count) => {
@@ -776,83 +946,150 @@
                     const dist = Math.pow(rand(), 0.7) * radius;
                     const x = cx + Math.cos(angle) * dist;
                     const y = cy + Math.sin(angle) * dist;
-                    const r = 0.6 + rand() * 2.2;
-                    ctx.globalAlpha = 0.08 + rand() * 0.24;
+                    const r = 0.6 + rand() * 2.1;
+                    ctx.globalAlpha = 0.08 + rand() * 0.22;
                     ctx.beginPath();
                     ctx.arc(x, y, r, 0, Math.PI * 2);
                     ctx.fill();
                 }
             };
 
-            const drawSprayText = (text, xRatio, yRatio, angleDeg, sizePx, fontFamily, color) => {
-                const x = w * xRatio;
-                const y = h * yRatio;
+            // Wild street-kid word-by-word spray text
+            const drawStreetKidPhrase = (phrase, xRatio, yRatio, angleDeg, sizePx, color) => {
+                const words = phrase.split(' ');
+                const baseX = w * xRatio;
+                const baseY = h * yRatio;
                 ctx.save();
-                ctx.translate(x, y);
+                ctx.translate(baseX, baseY);
                 ctx.rotate((angleDeg * Math.PI) / 180);
-                ctx.font = `900 ${sizePx}px ${fontFamily}`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
 
-                // Overspray mist behind text
-                for (let m = 0; m < 4; m++) {
-                    ctx.globalAlpha = 0.12;
+                let cursorX = (words.length * sizePx * 1.45) / 2;
+                words.forEach((word) => {
+                    const f = fonts[Math.floor(rand() * fonts.length)];
+                    const yJitter = (rand() - 0.5) * 14;
+                    const rotJitter = (rand() - 0.5) * 0.28;
+                    ctx.save();
+                    ctx.translate(cursorX, yJitter);
+                    ctx.rotate(rotJitter);
+                    ctx.font = `900 ${sizePx}px ${f}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+
+                    for (let m = 0; m < 3; m++) {
+                        ctx.globalAlpha = 0.14;
+                        ctx.fillStyle = color;
+                        ctx.fillText(word, (rand() - 0.5) * 7, (rand() - 0.5) * 6);
+                    }
+                    ctx.globalAlpha = 0.82;
                     ctx.fillStyle = color;
-                    ctx.fillText(text, (rand() - 0.5) * 8, (rand() - 0.5) * 7);
-                }
+                    ctx.fillText(word, 0, 0);
 
-                // Matte spray coat
-                ctx.globalAlpha = 0.78;
-                ctx.fillStyle = color;
-                ctx.fillText(text, 0, 0);
-
-                // Subtle vertical paint drips
-                const textWidth = Math.min(ctx.measureText(text).width, w * 0.42);
-                const drips = 3 + Math.floor(rand() * 5);
-                ctx.strokeStyle = color;
-                for (let d = 0; d < drips; d++) {
-                    const dx = (rand() - 0.5) * textWidth;
-                    const dyStart = sizePx * 0.25;
-                    const dyLen = 10 + rand() * 32;
-                    ctx.globalAlpha = 0.45 + rand() * 0.25;
-                    ctx.lineWidth = 1 + rand() * 1.8;
-                    ctx.beginPath();
-                    ctx.moveTo(dx, dyStart);
-                    ctx.lineTo(dx + (rand() - 0.5) * 2, dyStart + dyLen);
-                    ctx.stroke();
-                }
-
-                // Spray speckles around letters
-                sprayDotCloud(0, 0, Math.max(45, textWidth * 0.35), color, 45);
+                    // Paint drips
+                    const drips = 2 + Math.floor(rand() * 3);
+                    ctx.strokeStyle = color;
+                    for (let d = 0; d < drips; d++) {
+                        const dx = (rand() - 0.5) * sizePx * 1.2;
+                        const dyStart = sizePx * 0.25;
+                        const dyLen = 10 + rand() * 34;
+                        ctx.globalAlpha = 0.45 + rand() * 0.25;
+                        ctx.lineWidth = 1.2 + rand() * 1.4;
+                        ctx.beginPath();
+                        ctx.moveTo(dx, dyStart);
+                        ctx.lineTo(dx + (rand() - 0.5) * 2, dyStart + dyLen);
+                        ctx.stroke();
+                    }
+                    sprayDotCloud(0, 0, sizePx * 0.9, color, 18);
+                    ctx.restore();
+                    cursorX -= (ctx.measureText(word).width + sizePx * 0.55);
+                });
                 ctx.restore();
             };
 
-            // Wild scribble tags on shutter
-            for (let s = 0; s < 9; s++) {
-                const col = paintColors[s % paintColors.length];
-                const sx = w * (0.08 + rand() * 0.84);
-                const sy = h * (0.08 + rand() * 0.82);
-                ctx.save();
-                ctx.strokeStyle = col;
-                ctx.globalAlpha = 0.32;
-                ctx.lineWidth = 2 + rand() * 3;
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                for (let k = 0; k < 4; k++) {
-                    ctx.lineTo(sx + (rand() - 0.5) * 140, sy + (rand() - 0.5) * 80);
-                }
-                ctx.stroke();
-                sprayDotCloud(sx, sy, 36, col, 28);
-                ctx.restore();
-            }
+            const baseSize = Math.max(16, Math.min(32, w * 0.024));
+            drawStreetKidPhrase('وطن لا نحميه لا نستحق العيش فيه', 0.8, 0.15, -10, baseSize, '#b91c1c');
+            drawStreetKidPhrase('أبو فهد • كيان • صقر', 0.2, 0.24, 9, baseSize * 0.9, '#d97706');
+            drawStreetKidPhrase('يا ليل خبرني عن اللي راح', 0.8, 0.34, -5, baseSize * 0.82, '#1d4ed8');
+            drawStreetKidPhrase('انتبهو من عامل المتجر يضرب الزباين بعصايا', 0.72, 0.8, -7, baseSize * 0.9, '#6d28d9');
+            drawStreetKidPhrase('حارة 9 • عيال الحارة هنا', 0.23, 0.87, 5, baseSize * 0.78, '#3f6212');
+            drawStreetKidPhrase('نواف • طلال • ريم', 0.17, 0.68, -12, baseSize * 0.8, '#c2410c');
 
-            const baseSize = Math.max(16, Math.min(34, w * 0.025));
-            drawSprayText('وطن لا نحميه لا نستحق العيش فيه', 0.78, 0.14, -10, baseSize * 1.05, "'Aref Ruqaa', 'Cairo', serif", '#b91c1c');
-            drawSprayText('أبو فهد • كيان • صقر', 0.19, 0.24, 9, baseSize * 0.92, "'Rakkas', 'Cairo', cursive", '#d97706');
-            drawSprayText('يا ليل خبرني عن اللي راح', 0.79, 0.33, -4, baseSize * 0.82, "'Marhey', 'Cairo', sans-serif", '#1d4ed8');
-            drawSprayText('انتبهو من عامل المتجر يضرب الزباين بعصايا', 0.73, 0.82, -7, baseSize * 0.96, "'Reem Kufi', 'Cairo', sans-serif", '#6d28d9');
-            drawSprayText('حارة 9 • عيال الحارة هنا', 0.22, 0.89, 5, baseSize * 0.78, "'Aref Ruqaa', 'Cairo', serif", '#3f6212');
-            drawSprayText('نواف • طلال • ريم', 0.16, 0.68, -12, baseSize * 0.8, "'Marhey', 'Cairo', sans-serif", '#c2410c');
+            // Bottom corner spray cans (standing & lying) + Saudi street litter
+            const floorY = h - 42;
+            const drawSprayCan = (cx, cy, color, lyingAngle = 0) => {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(lyingAngle);
+                ctx.fillStyle = color;
+                ctx.fillRect(-10, -24, 20, 48);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillRect(-7, -30, 14, 6);
+                ctx.fillStyle = color;
+                ctx.fillRect(-4, -35, 8, 5);
+                ctx.fillStyle = 'rgba(255,255,255,0.25)';
+                ctx.fillRect(-6, -20, 4, 38);
+                ctx.restore();
+            };
+
+            // Standing cans
+            drawSprayCan(w * 0.06, floorY - 22, '#b91c1c', 0);
+            drawSprayCan(w * 0.11, floorY - 22, '#d97706', 0);
+            // Lying cans
+            drawSprayCan(w * 0.18, floorY - 6, '#1d4ed8', Math.PI / 2 - 0.15);
+            drawSprayCan(w * 0.87, floorY - 6, '#6d28d9', -Math.PI / 2 + 0.2);
+
+            // Lay's bag
+            ctx.save();
+            ctx.translate(w * 0.26, floorY - 8);
+            ctx.rotate(-0.28);
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath();
+            ctx.roundRect(-24, -14, 48, 28, 5);
+            ctx.fill();
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#172554';
+            ctx.font = '900 11px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ليز', 0, 4);
+            ctx.restore();
+
+            // Suntop juice box
+            ctx.save();
+            ctx.translate(w * 0.33, floorY - 6);
+            ctx.rotate(0.45);
+            ctx.fillStyle = '#ea580c';
+            ctx.fillRect(-16, -10, 32, 20);
+            ctx.fillStyle = '#fef08a';
+            ctx.font = '900 9px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('سنتوب', 0, 3);
+            ctx.restore();
+
+            // Pepsi can & Saudi sweets wrapper
+            ctx.save();
+            ctx.translate(w * 0.78, floorY - 7);
+            ctx.rotate(-0.55);
+            ctx.fillStyle = '#1e3a8a';
+            ctx.fillRect(-14, -8, 28, 16);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(-14, -8, 28, 5);
+            ctx.fillStyle = '#fff';
+            ctx.font = '800 7px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('PEPSI', 0, 4);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(w * 0.92, floorY - 10);
+            ctx.rotate(0.32);
+            ctx.fillStyle = '#be123c';
+            ctx.fillRect(-18, -8, 36, 16);
+            ctx.fillStyle = '#fde047';
+            ctx.font = '800 8px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('حلويات', 0, 3);
+            ctx.restore();
         }
 
         let shutterLockUnlocked = false;
