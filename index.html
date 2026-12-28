@@ -240,26 +240,38 @@
             45% { transform: rotate(-55deg) scale(1.1); }
             100% { transform: rotate(0deg); }
         }
-        .draggable-key-wrap {
+        .key-dock-pill {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 12px 20px;
+            padding: 10px 18px;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #fde047, #eab308);
+            background: rgba(250, 204, 21, 0.16);
+            border: 1px dashed rgba(250, 204, 21, 0.65);
+            color: #fde047;
+            font-weight: 800;
+            font-size: 0.85rem;
+            user-select: none;
+        }
+        .draggable-key-piece {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 55%, #64748b 100%);
             color: #0f172a;
-            font-weight: 900;
-            font-size: 0.9rem;
             cursor: grab;
             touch-action: none;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.85);
             transition: transform 0.15s ease, opacity 0.35s ease;
         }
-        .draggable-key-wrap:active {
+        .draggable-key-piece:active {
             cursor: grabbing;
         }
-        .draggable-key-wrap.unlocked-hide {
+        .draggable-key-piece.unlocked-hide {
             opacity: 0;
             pointer-events: none;
         }
@@ -398,47 +410,47 @@
         <!-- Realistic Dumped Spray Cans, Cleaner Spray & Wipe Cloth in Corner -->
         <div class="shutter-corner-kit" aria-label="أدوات البخاخ والمسح">
             <!-- Red Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#dc2626" style="transform: rotate(-16deg);" title="اسحب بخاخ الأحمر للكتابة">
+            <div class="shutter-tool-can" data-tool="spray" data-color="#7f1d1d" style="transform: rotate(-16deg);" title="اسحب بخاخ الأحمر للكتابة">
                 <svg viewBox="0 0 40 78" width="34" height="66">
-                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#e2e8f0"/>
-                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#94a3b8"/>
-                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#dc2626"/>
-                    <rect x="6" y="34" width="28" height="18" fill="#fca5a5" opacity="0.35"/>
-                    <rect x="11" y="18" width="5" height="56" fill="#ffffff" opacity="0.28"/>
+                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
+                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
+                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#991b1b"/>
+                    <rect x="6" y="34" width="28" height="18" fill="#450a0a" opacity="0.45"/>
+                    <rect x="11" y="18" width="4" height="56" fill="#ffffff" opacity="0.22"/>
                 </svg>
             </div>
             <!-- Yellow Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#eab308" style="transform: rotate(-5deg);" title="اسحب بخاخ الأصفر للكتابة">
+            <div class="shutter-tool-can" data-tool="spray" data-color="#a16207" style="transform: rotate(-5deg);" title="اسحب بخاخ الأصفر للكتابة">
                 <svg viewBox="0 0 40 78" width="34" height="66">
-                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#e2e8f0"/>
-                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#94a3b8"/>
-                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#eab308"/>
-                    <rect x="6" y="34" width="28" height="18" fill="#fef08a" opacity="0.45"/>
-                    <rect x="11" y="18" width="5" height="56" fill="#ffffff" opacity="0.3"/>
+                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
+                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
+                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#ca8a04"/>
+                    <rect x="6" y="34" width="28" height="18" fill="#713f12" opacity="0.4"/>
+                    <rect x="11" y="18" width="4" height="56" fill="#ffffff" opacity="0.24"/>
                 </svg>
             </div>
             <!-- Blue Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#2563eb" style="transform: rotate(7deg);" title="اسحب بخاخ الأزرق للكتابة">
+            <div class="shutter-tool-can" data-tool="spray" data-color="#1e3a8a" style="transform: rotate(7deg);" title="اسحب بخاخ الأزرق للكتابة">
                 <svg viewBox="0 0 40 78" width="34" height="66">
-                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#e2e8f0"/>
-                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#94a3b8"/>
-                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#2563eb"/>
-                    <rect x="6" y="34" width="28" height="18" fill="#93c5fd" opacity="0.35"/>
-                    <rect x="11" y="18" width="5" height="56" fill="#ffffff" opacity="0.28"/>
+                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
+                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
+                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#1d4ed8"/>
+                    <rect x="6" y="34" width="28" height="18" fill="#172554" opacity="0.45"/>
+                    <rect x="11" y="18" width="4" height="56" fill="#ffffff" opacity="0.22"/>
                 </svg>
             </div>
             <!-- Cleaner Spray Bottle -->
-            <div class="shutter-tool-can" data-tool="cleaner" style="transform: rotate(12deg);" title="اسحب بخاخ التنظيف ثم امسح بالقماش">
+            <div class="shutter-tool-can" data-tool="cleaner" style="transform: rotate(12deg);" title="بخاخ تنظيف (يبلّل البوية فقط ولا يمسحها بالكامل)">
                 <svg viewBox="0 0 44 78" width="36" height="66">
                     <path d="M12 16 L24 8 L35 12 L35 20 L25 20 L25 26 L13 26 Z" fill="#38bdf8"/>
                     <circle cx="35" cy="15" r="2.2" fill="#0284c7"/>
-                    <rect x="9" y="26" width="24" height="48" rx="6" fill="#e0f2fe" opacity="0.92"/>
-                    <rect x="9" y="42" width="24" height="16" fill="#0284c7" opacity="0.75"/>
-                    <rect x="13" y="28" width="4" height="44" fill="#ffffff" opacity="0.55"/>
+                    <rect x="9" y="26" width="24" height="48" rx="6" fill="#e0f2fe" opacity="0.9"/>
+                    <rect x="9" y="42" width="24" height="16" fill="#0284c7" opacity="0.72"/>
+                    <rect x="13" y="28" width="4" height="44" fill="#ffffff" opacity="0.5"/>
                 </svg>
             </div>
             <!-- Realistic Wipe Cloth -->
-            <div class="shutter-tool-cloth" data-tool="cloth" style="transform: rotate(-8deg);" title="اسحب قطعة القماش لمسح الكلام">
+            <div class="shutter-tool-cloth" data-tool="cloth" style="transform: rotate(-8deg);" title="اسحب قطعة القماش لمسح كتاباتك فقط">
                 <svg viewBox="0 0 72 56" width="54" height="44">
                     <path d="M8 18 Q24 6 42 14 T66 18 L60 44 Q42 52 24 44 T6 40 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
                     <path d="M14 24 Q34 18 54 26" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.65"/>
@@ -460,14 +472,13 @@
                 </p>
             </div>
 
-            <div id="key-drag-area" class="pt-1 flex flex-wrap items-center justify-center gap-2">
-                <div id="draggable-key" class="draggable-key-wrap" role="button" tabindex="0" aria-label="اسحب المفتاح إلى القفل">
-                    <i class="fa-solid fa-key text-lg"></i>
+            <div id="key-drag-area" class="pt-1 flex items-center justify-center">
+                <div class="key-dock-pill">
+                    <span id="draggable-key" class="draggable-key-piece" role="button" tabindex="0" aria-label="اسحب المفتاح إلى القفل" title="اسحب المفتاح إلى القفل">
+                        <i class="fa-solid fa-key text-base"></i>
+                    </span>
                     <span>اسحب المفتاح إلى القفل</span>
                 </div>
-                <button type="button" onclick="clearShutterSpray()" class="px-3.5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold text-white">
-                    مسح الرش
-                </button>
             </div>
 
             <div id="shutter-lift-hint" class="hidden rounded-2xl bg-emerald-500/20 border border-emerald-400/40 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-emerald-300">
@@ -1343,12 +1354,12 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Stage 1: Spray Paint Graffiti + Dumped Spray Cans + Cleaner + Cloth + Lock + Lift
+        // Stage 1: Spray Paint Graffiti + Dumped Spray Cans + Cleaner + Cloth + Key + Lock + Lift
         let shutterLockUnlocked = false;
         let shutterOpened = false;
         let activeDraggedTool = null; // { type: 'spray'|'cleaner'|'cloth', color: string, el: HTMLElement }
         let floatingToolEl = null;
-        const sprayColors = ['#dc2626', '#eab308', '#2563eb', '#7c3aed'];
+        const sprayColors = ['#7f1d1d', '#a16207', '#1e3a8a', '#4c1d95'];
         let baseSprayCanvas = document.createElement('canvas');
         let userSprayCanvas = document.createElement('canvas');
         let cleanerWetCanvas = document.createElement('canvas');
@@ -1363,20 +1374,14 @@
             ctx.drawImage(cleanerWetCanvas, 0, 0);
         }
 
-        function clearShutterSpray() {
-            userSprayCanvas.getContext('2d').clearRect(0, 0, userSprayCanvas.width, userSprayCanvas.height);
-            cleanerWetCanvas.getContext('2d').clearRect(0, 0, cleanerWetCanvas.width, cleanerWetCanvas.height);
-            compositeShutterSpray();
-        }
-
         function drawSprayBurst(ctx, x, y, color, dpr, radius = 16) {
             ctx.fillStyle = color;
-            for (let i = 0; i < 36; i++) {
+            for (let i = 0; i < 32; i++) {
                 const a = Math.random() * Math.PI * 2;
-                const r = Math.pow(Math.random(), 0.65) * radius * dpr;
-                ctx.globalAlpha = 0.14 + Math.random() * 0.35;
+                const r = Math.pow(Math.random(), 0.7) * radius * dpr;
+                ctx.globalAlpha = 0.08 + Math.random() * 0.22;
                 ctx.beginPath();
-                ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, (0.9 + Math.random() * 2.2) * dpr, 0, Math.PI * 2);
+                ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, (0.8 + Math.random() * 1.9) * dpr, 0, Math.PI * 2);
                 ctx.fill();
             }
         }
@@ -1392,40 +1397,39 @@
             if (activeDraggedTool.type === 'spray') {
                 const ctx = userSprayCanvas.getContext('2d');
                 drawSprayBurst(ctx, x, y, activeDraggedTool.color, dpr, 15);
-                if (Math.random() < 0.24) {
-                    ctx.globalAlpha = 0.45;
+                if (Math.random() < 0.22) {
+                    ctx.globalAlpha = 0.34;
                     ctx.fillStyle = activeDraggedTool.color;
                     ctx.beginPath();
-                    ctx.roundRect(x - 1.5 * dpr, y, 3 * dpr, (12 + Math.random() * 26) * dpr, 2 * dpr);
+                    ctx.roundRect(x - 1.5 * dpr, y, 3 * dpr, (12 + Math.random() * 24) * dpr, 2 * dpr);
                     ctx.fill();
                 }
             } else if (activeDraggedTool.type === 'cleaner') {
+                // Cleaner spray ONLY wets/softens paint slightly; never erases it all on its own
                 const wctx = cleanerWetCanvas.getContext('2d');
-                const grad = wctx.createRadialGradient(x, y, 2, x, y, 34 * dpr);
-                grad.addColorStop(0, 'rgba(186, 230, 253, 0.45)');
+                const grad = wctx.createRadialGradient(x, y, 2, x, y, 30 * dpr);
+                grad.addColorStop(0, 'rgba(186, 230, 253, 0.28)');
                 grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
                 wctx.fillStyle = grad;
                 wctx.beginPath();
-                wctx.arc(x, y, 34 * dpr, 0, Math.PI * 2);
+                wctx.arc(x, y, 30 * dpr, 0, Math.PI * 2);
                 wctx.fill();
 
-                // Soften paint slightly where cleaner sprays
-                [baseSprayCanvas, userSprayCanvas].forEach(c => {
-                    const cctx = c.getContext('2d');
-                    cctx.save();
-                    cctx.globalCompositeOperation = 'destination-out';
-                    cctx.globalAlpha = 0.16;
-                    cctx.beginPath();
-                    cctx.arc(x, y, 28 * dpr, 0, Math.PI * 2);
-                    cctx.fill();
-                    cctx.restore();
-                });
+                const uctx = userSprayCanvas.getContext('2d');
+                uctx.save();
+                uctx.globalCompositeOperation = 'destination-out';
+                uctx.globalAlpha = 0.08;
+                uctx.beginPath();
+                uctx.arc(x, y, 22 * dpr, 0, Math.PI * 2);
+                uctx.fill();
+                uctx.restore();
             } else if (activeDraggedTool.type === 'cloth') {
-                [baseSprayCanvas, userSprayCanvas, cleanerWetCanvas].forEach(c => {
+                // Cloth wipes ONLY user's spray paint & cleaner wetness; preserves street graffiti
+                [userSprayCanvas, cleanerWetCanvas].forEach(c => {
                     const cctx = c.getContext('2d');
                     cctx.save();
                     cctx.globalCompositeOperation = 'destination-out';
-                    cctx.globalAlpha = 0.72;
+                    cctx.globalAlpha = 0.78;
                     cctx.beginPath();
                     cctx.arc(x, y, 42 * dpr, 0, Math.PI * 2);
                     cctx.fill();
@@ -1439,46 +1443,43 @@
             ctx.save();
             ctx.translate(cx * dpr, cy * dpr);
             ctx.rotate(angle);
-            ctx.font = `900 ${Math.round(23 * dpr)}px "Cairo", sans-serif`;
+            ctx.font = `900 ${Math.round(21 * dpr)}px "Cairo", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            // Spray halo & jittered stencil-like strokes (not crisp plain typing)
-            for (let pass = 0; pass < 4; pass++) {
-                const jx = (Math.random() - 0.5) * 4.5 * dpr;
-                const jy = (Math.random() - 0.5) * 4.5 * dpr;
-                ctx.globalAlpha = pass === 0 ? 0.22 : 0.42;
+            // Matte, realistic spray-paint strokes (no glow)
+            for (let pass = 0; pass < 3; pass++) {
+                const jx = (Math.random() - 0.5) * 3.8 * dpr;
+                const jy = (Math.random() - 0.5) * 3.8 * dpr;
+                ctx.globalAlpha = pass === 0 ? 0.14 : 0.34;
                 ctx.strokeStyle = color;
-                ctx.lineWidth = (pass === 0 ? 5.5 : 2.2) * dpr;
+                ctx.lineWidth = (pass === 0 ? 4.2 : 1.6) * dpr;
                 ctx.strokeText(phrase, jx, jy);
                 ctx.fillStyle = color;
                 ctx.fillText(phrase, jx, jy);
             }
 
-            // Spray mist around letters
-            const approxW = phrase.length * 10.5 * dpr;
-            for (let i = 0; i < 65; i++) {
+            // Fine overspray mist around letters
+            const approxW = phrase.length * 9.5 * dpr;
+            for (let i = 0; i < 42; i++) {
                 const sx = (Math.random() - 0.5) * approxW;
-                const sy = (Math.random() - 0.5) * 26 * dpr;
-                ctx.globalAlpha = 0.12 + Math.random() * 0.25;
+                const sy = (Math.random() - 0.5) * 24 * dpr;
+                ctx.globalAlpha = 0.06 + Math.random() * 0.14;
                 ctx.fillStyle = color;
                 ctx.beginPath();
-                ctx.arc(sx, sy, (0.7 + Math.random() * 2.1) * dpr, 0, Math.PI * 2);
+                ctx.arc(sx, sy, (0.6 + Math.random() * 1.6) * dpr, 0, Math.PI * 2);
                 ctx.fill();
             }
 
             // Realistic paint drips hanging from words
-            for (let d = 0; d < 9; d++) {
-                const dx = (Math.random() - 0.5) * approxW * 0.85;
+            for (let d = 0; d < 7; d++) {
+                const dx = (Math.random() - 0.5) * approxW * 0.82;
                 const dy = 8 * dpr;
-                const dripH = (14 + Math.random() * 58) * dpr;
-                ctx.globalAlpha = 0.35 + Math.random() * 0.3;
+                const dripH = (12 + Math.random() * 44) * dpr;
+                ctx.globalAlpha = 0.24 + Math.random() * 0.18;
                 ctx.fillStyle = color;
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, (1.8 + Math.random() * 2.8) * dpr, dripH, 2 * dpr);
-                ctx.fill();
-                ctx.beginPath();
-                ctx.arc(dx + 1.5 * dpr, dy + dripH, 2.2 * dpr, 0, Math.PI * 2);
+                ctx.roundRect(dx, dy, (1.5 + Math.random() * 2.2) * dpr, dripH, 2 * dpr);
                 ctx.fill();
             }
             ctx.restore();
@@ -1503,6 +1504,8 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             const phrases = [
+                'وطن لا نحميه لا نستحق العيش فيه',
+                'مقاولات مقاول عبدو الصمد • 0548291736',
                 'انتبهو من راعي المتجر يضرب الزباين بالعصايا',
                 'راعي المتجر ساحر فيه جنيه',
                 'شتر بطر انتا في خطر',
@@ -1514,14 +1517,16 @@
             ];
 
             const spots = [
-                { x: w * 0.24, y: h * 0.16, rot: -0.09, col: '#ef4444' },
-                { x: w * 0.76, y: h * 0.21, rot: 0.08, col: '#facc15' },
-                { x: w * 0.19, y: h * 0.44, rot: -0.14, col: '#38bdf8' },
-                { x: w * 0.81, y: h * 0.52, rot: 0.11, col: '#f97316' },
-                { x: w * 0.28, y: h * 0.74, rot: -0.07, col: '#a855f7' },
-                { x: w * 0.74, y: h * 0.78, rot: 0.06, col: '#ef4444' },
-                { x: w * 0.50, y: h * 0.11, rot: 0.03, col: '#eab308' },
-                { x: w * 0.54, y: h * 0.86, rot: -0.05, col: '#38bdf8' }
+                { x: w * 0.25, y: h * 0.13, rot: -0.07, col: '#7f1d1d' },
+                { x: w * 0.75, y: h * 0.18, rot: 0.06, col: '#1e3a8a' },
+                { x: w * 0.20, y: h * 0.36, rot: -0.10, col: '#991b1b' },
+                { x: w * 0.80, y: h * 0.44, rot: 0.09, col: '#a16207' },
+                { x: w * 0.22, y: h * 0.65, rot: -0.08, col: '#4c1d95' },
+                { x: w * 0.78, y: h * 0.71, rot: 0.05, col: '#7f1d1d' },
+                { x: w * 0.52, y: h * 0.08, rot: 0.02, col: '#1e3a8a' },
+                { x: w * 0.54, y: h * 0.88, rot: -0.04, col: '#a16207' },
+                { x: w * 0.16, y: h * 0.84, rot: -0.11, col: '#991b1b' },
+                { x: w * 0.84, y: h * 0.86, rot: 0.07, col: '#4c1d95' }
             ];
 
             phrases.forEach((p, idx) => {
@@ -1529,15 +1534,15 @@
                 drawSprayPhrase(ctx, p, sp.x, sp.y, sp.rot, sp.col, dpr);
             });
 
-            // Extra chaotic background spray & drips
-            for (let i = 0; i < 16; i++) {
+            // Subtle matte spray speckles
+            for (let i = 0; i < 12; i++) {
                 drawSprayBurst(
                     ctx,
                     w * (0.08 + Math.random() * 0.84) * dpr,
                     h * (0.08 + Math.random() * 0.84) * dpr,
                     sprayColors[i % sprayColors.length],
                     dpr,
-                    28
+                    22
                 );
             }
 
@@ -1550,13 +1555,13 @@
 
             const lockZone = document.getElementById('shutter-lock-zone');
             const lockIcon = document.getElementById('shutter-lock-icon');
-            const keyWrap = document.getElementById('draggable-key');
+            const keyPiece = document.getElementById('draggable-key');
             const title = document.getElementById('shutter-title');
             const hint = document.getElementById('shutter-hint');
             const liftHint = document.getElementById('shutter-lift-hint');
 
             if (lockZone) lockZone.classList.add('turning', 'ready');
-            if (keyWrap) keyWrap.classList.add('unlocked-hide');
+            if (keyPiece) keyPiece.classList.add('unlocked-hide');
 
             setTimeout(() => {
                 if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-4xl text-emerald-300';
@@ -1684,7 +1689,7 @@
                     e.stopPropagation();
                     const pt = e.touches ? e.touches[0] : e;
                     const type = el.getAttribute('data-tool');
-                    const color = el.getAttribute('data-color') || '#ef4444';
+                    const color = el.getAttribute('data-color') || '#7f1d1d';
                     activeDraggedTool = { type, color, el };
                     el.classList.add('active-tool');
 
