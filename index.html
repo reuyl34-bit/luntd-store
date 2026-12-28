@@ -90,7 +90,7 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* Stage 1: Shop Shutter Gate with Lock & Key */
+        /* Stage 1: Interactive Shop Shutter Gate */
         #shutter-overlay {
             position: fixed;
             inset: 0;
@@ -108,11 +108,16 @@
             align-items: center;
             justify-content: center;
             padding: 24px;
-            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+            touch-action: none;
+            user-select: none;
             box-shadow: inset 0 -24px 50px rgba(0, 0, 0, 0.75);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+        #shutter-overlay.dragging {
+            transition: none;
         }
         #shutter-overlay.shutter-open {
-            transform: translateY(-105%);
+            transform: translateY(-106%) !important;
             opacity: 0.98;
             pointer-events: none;
         }
@@ -121,27 +126,79 @@
             bottom: 0;
             left: 0;
             right: 0;
-            height: 26px;
-            background: linear-gradient(to bottom, #64748b, #1e293b);
-            border-top: 2px solid #94a3b8;
+            height: 36px;
+            background: linear-gradient(to bottom, #94a3b8, #334155 45%, #0f172a);
+            border-top: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: ns-resize;
+        }
+        .shutter-pull-grip {
+            width: 84px;
+            height: 8px;
+            border-radius: 9999px;
+            background: rgba(250, 204, 21, 0.85);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
         }
         .shutter-lock-card {
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(15, 23, 42, 0.94);
             border: 2px solid rgba(250, 204, 21, 0.55);
             border-radius: 28px;
-            padding: 28px 24px;
-            max-width: 390px;
+            padding: 26px 22px;
+            max-width: 400px;
             width: 100%;
             text-align: center;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
         }
-        .key-turn-anim {
-            animation: keyTwist 0.55s ease;
+        .lock-zone {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto;
+            border-radius: 24px;
+            background: rgba(250, 204, 21, 0.12);
+            border: 2px dashed rgba(250, 204, 21, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
         }
-        @keyframes keyTwist {
-            0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(-45deg) scale(1.12); }
-            100% { transform: rotate(0deg) scale(1); }
+        .lock-zone.ready {
+            border-color: #4ade80;
+            background: rgba(74, 222, 128, 0.18);
+            transform: scale(1.06);
+        }
+        .lock-zone.turning {
+            animation: lockTurn 0.65s ease;
+        }
+        @keyframes lockTurn {
+            0% { transform: rotate(0deg); }
+            45% { transform: rotate(-55deg) scale(1.1); }
+            100% { transform: rotate(0deg); }
+        }
+        .draggable-key-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #fde047, #eab308);
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 0.9rem;
+            cursor: grab;
+            touch-action: none;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+            transition: transform 0.15s ease, opacity 0.35s ease;
+        }
+        .draggable-key-wrap:active {
+            cursor: grabbing;
+        }
+        .draggable-key-wrap.unlocked-hide {
+            opacity: 0;
+            pointer-events: none;
         }
 
         /* Stage 2: Realistic Hanging Bulb + Bead Pull Chain + Radial Reveal */
@@ -271,25 +328,37 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Stage 1: Shop Shutter Gate (Lock + Key + Pull to Open) -->
+    <!-- Stage 1: Interactive Shop Shutter Gate (Drag Key -> Turn Lock -> Drag Shutter Up) -->
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
         <div class="shutter-lock-card space-y-5">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 flex items-center justify-center text-3xl">
-                <i id="shutter-lock-icon" class="fa-solid fa-lock"></i>
+            <div id="shutter-lock-zone" class="lock-zone" onclick="handleLockClickUnlock()">
+                <i id="shutter-lock-icon" class="fa-solid fa-lock text-4xl text-yellow-300"></i>
             </div>
+
             <div class="space-y-1.5">
                 <p class="text-xs font-extrabold text-yellow-300 tracking-wide">لينتد بلس • LINTED</p>
-                <h2 class="text-xl font-black text-white">المتجر مقفل حالياً</h2>
-                <p class="text-xs sm:text-sm text-white/75">أدر المفتاح واسحب الشتر لفتح المتجر والانتقال لللمبة.</p>
+                <h2 id="shutter-title" class="text-xl font-black text-white">المتجر مقفل حالياً</h2>
+                <p id="shutter-hint" class="text-xs sm:text-sm text-white/80">
+                    اسحب المفتاح إلى القفل وأدره لفتح الباب، ثم اسحب الشتر للأعلى.
+                </p>
             </div>
-            <div class="flex flex-col gap-2.5">
-                <button id="unlock-shutter-btn" type="button" onclick="unlockAndOpenShutter()" class="gold-btn w-full py-3.5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
-                    <i id="shutter-key-icon" class="fa-solid fa-key"></i>
-                    <span>اسحب لفتح المتجر</span>
-                </button>
+
+            <div id="key-drag-area" class="pt-1 flex justify-center">
+                <div id="draggable-key" class="draggable-key-wrap" role="button" tabindex="0" aria-label="اسحب المفتاح إلى القفل">
+                    <i class="fa-solid fa-key text-lg"></i>
+                    <span>اسحب المفتاح إلى القفل</span>
+                </div>
+            </div>
+
+            <div id="shutter-lift-hint" class="hidden rounded-2xl bg-emerald-500/20 border border-emerald-400/40 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-emerald-300">
+                <i class="fa-solid fa-angles-up ml-1"></i>
+                تم فتح القفل — اسحب الشتر للأعلى مع إصبعك
             </div>
         </div>
-        <div class="shutter-bottom-rail"></div>
+
+        <div id="shutter-bottom-rail" class="shutter-bottom-rail" title="اسحب الشتر للأعلى">
+            <div class="shutter-pull-grip"></div>
+        </div>
     </div>
 
     <!-- Stage 2: Dark Overlay with Realistic Hanging Bulb & Bead Pull Chain -->
@@ -1154,20 +1223,144 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Stage 1: Shop Shutter Lock & Pull-to-Open
+        // Stage 1: Drag Key into Lock -> Turn -> Drag Shutter Up with Finger/Mouse
+        let shutterLockUnlocked = false;
         let shutterOpened = false;
-        function unlockAndOpenShutter() {
-            if (shutterOpened) return;
-            shutterOpened = true;
+
+        function completeLockUnlock() {
+            if (shutterLockUnlocked) return;
+            shutterLockUnlocked = true;
+
+            const lockZone = document.getElementById('shutter-lock-zone');
             const lockIcon = document.getElementById('shutter-lock-icon');
-            const keyIcon = document.getElementById('shutter-key-icon');
-            const overlay = document.getElementById('shutter-overlay');
-            if (keyIcon) keyIcon.classList.add('key-turn-anim');
-            if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open';
+            const keyWrap = document.getElementById('draggable-key');
+            const title = document.getElementById('shutter-title');
+            const hint = document.getElementById('shutter-hint');
+            const liftHint = document.getElementById('shutter-lift-hint');
+
+            if (lockZone) lockZone.classList.add('turning', 'ready');
+            if (keyWrap) keyWrap.classList.add('unlocked-hide');
+
             setTimeout(() => {
-                if (overlay) overlay.classList.add('shutter-open');
-            }, 340);
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-4xl text-emerald-300';
+                if (title) title.textContent = 'تم فتح القفل';
+                if (hint) hint.textContent = 'اسحب الحافة السفلية للشتر للأعلى مع إصبعك.';
+                if (liftHint) liftHint.classList.remove('hidden');
+            }, 280);
         }
+
+        function handleLockClickUnlock() {
+            if (!shutterLockUnlocked) completeLockUnlock();
+        }
+
+        (function initKeyDrag() {
+            const keyEl = document.getElementById('draggable-key');
+            const lockZone = document.getElementById('shutter-lock-zone');
+            if (!keyEl || !lockZone) return;
+
+            let dragging = false;
+            let startX = 0;
+            let startY = 0;
+
+            const onStart = (e) => {
+                if (shutterLockUnlocked) return;
+                e.stopPropagation();
+                dragging = true;
+                const pt = e.touches ? e.touches[0] : e;
+                startX = pt.clientX;
+                startY = pt.clientY;
+                keyEl.style.transition = 'none';
+            };
+
+            const onMove = (e) => {
+                if (!dragging || shutterLockUnlocked) return;
+                const pt = e.touches ? e.touches[0] : e;
+                const dx = pt.clientX - startX;
+                const dy = pt.clientY - startY;
+                keyEl.style.transform = `translate(${dx}px, ${dy}px) rotate(-18deg)`;
+
+                const keyRect = keyEl.getBoundingClientRect();
+                const lockRect = lockZone.getBoundingClientRect();
+                const overlap =
+                    keyRect.left < lockRect.right + 18 &&
+                    keyRect.right > lockRect.left - 18 &&
+                    keyRect.top < lockRect.bottom + 18 &&
+                    keyRect.bottom > lockRect.top - 18;
+
+                lockZone.classList.toggle('ready', overlap);
+                if (overlap) {
+                    dragging = false;
+                    keyEl.style.transform = '';
+                    completeLockUnlock();
+                }
+            };
+
+            const onEnd = () => {
+                if (!dragging) return;
+                dragging = false;
+                keyEl.style.transition = 'transform 0.25s ease';
+                keyEl.style.transform = '';
+                lockZone.classList.remove('ready');
+            };
+
+            keyEl.addEventListener('mousedown', onStart);
+            keyEl.addEventListener('touchstart', onStart, { passive: true });
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('mouseup', onEnd);
+            window.addEventListener('touchend', onEnd);
+        })();
+
+        (function initShutterDragLift() {
+            const overlay = document.getElementById('shutter-overlay');
+            const rail = document.getElementById('shutter-bottom-rail');
+            if (!overlay || !rail) return;
+
+            let dragging = false;
+            let startY = 0;
+            let currentOffset = 0;
+
+            const onStart = (e) => {
+                if (!shutterLockUnlocked || shutterOpened) return;
+                dragging = true;
+                overlay.classList.add('dragging');
+                const pt = e.touches ? e.touches[0] : e;
+                startY = pt.clientY;
+            };
+
+            const onMove = (e) => {
+                if (!dragging || !shutterLockUnlocked || shutterOpened) return;
+                const pt = e.touches ? e.touches[0] : e;
+                const deltaY = Math.min(0, pt.clientY - startY);
+                currentOffset = deltaY;
+                overlay.style.transform = `translateY(${currentOffset}px)`;
+            };
+
+            const onEnd = () => {
+                if (!dragging) return;
+                dragging = false;
+                overlay.classList.remove('dragging');
+                const threshold = -Math.max(140, window.innerHeight * 0.28);
+                if (currentOffset <= threshold) {
+                    shutterOpened = true;
+                    overlay.style.transform = '';
+                    overlay.classList.add('shutter-open');
+                } else {
+                    currentOffset = 0;
+                    overlay.style.transform = 'translateY(0px)';
+                }
+            };
+
+            rail.addEventListener('mousedown', onStart);
+            rail.addEventListener('touchstart', onStart, { passive: true });
+            overlay.addEventListener('touchstart', (e) => {
+                if (shutterLockUnlocked && !shutterOpened && e.target === overlay) onStart(e);
+            }, { passive: true });
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('mouseup', onEnd);
+            window.addEventListener('touchend', onEnd);
+        })();
 
         // Stage 2: Realistic Hanging Bulb + Bead Pull Chain + Radial Reveal
         let storeLightTriggered = false;
