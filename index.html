@@ -128,8 +128,58 @@
             width: 100%;
             height: 100%;
             z-index: 1;
-            mix-blend-mode: multiply;
-            cursor: crosshair;
+            pointer-events: none;
+        }
+        .shutter-corner-kit {
+            position: fixed;
+            left: 14px;
+            bottom: 46px;
+            z-index: 5;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 20px;
+            background: rgba(2, 6, 23, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+            touch-action: none;
+        }
+        .shutter-tool-can {
+            position: relative;
+            width: 34px;
+            height: 66px;
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.16s ease, filter 0.16s ease;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.75));
+        }
+        .shutter-tool-can:active,
+        .shutter-tool-can.active-tool {
+            cursor: grabbing;
+            transform: translateY(-8px) scale(1.08);
+            filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.85));
+        }
+        .shutter-tool-cloth {
+            width: 54px;
+            height: 44px;
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.16s ease, filter 0.16s ease;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.75));
+        }
+        .shutter-tool-cloth:active,
+        .shutter-tool-cloth.active-tool {
+            cursor: grabbing;
+            transform: translateY(-8px) scale(1.08);
+            filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.85));
+        }
+        .shutter-floating-tool {
+            position: fixed;
+            z-index: 9998;
+            pointer-events: none;
+            transform: translate(-50%, -50%) rotate(-18deg) scale(1.12);
+            filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.85));
         }
         .shutter-bottom-rail {
             position: absolute;
@@ -344,6 +394,58 @@
     <!-- Stage 1: Interactive Shop Shutter Gate (Drag Key -> Turn Lock -> Drag Shutter Up) -->
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
         <canvas id="shutter-spray-canvas" aria-hidden="true"></canvas>
+
+        <!-- Realistic Dumped Spray Cans, Cleaner Spray & Wipe Cloth in Corner -->
+        <div class="shutter-corner-kit" aria-label="أدوات البخاخ والمسح">
+            <!-- Red Spray Can -->
+            <div class="shutter-tool-can" data-tool="spray" data-color="#dc2626" style="transform: rotate(-16deg);" title="اسحب بخاخ الأحمر للكتابة">
+                <svg viewBox="0 0 40 78" width="34" height="66">
+                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#e2e8f0"/>
+                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#94a3b8"/>
+                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#dc2626"/>
+                    <rect x="6" y="34" width="28" height="18" fill="#fca5a5" opacity="0.35"/>
+                    <rect x="11" y="18" width="5" height="56" fill="#ffffff" opacity="0.28"/>
+                </svg>
+            </div>
+            <!-- Yellow Spray Can -->
+            <div class="shutter-tool-can" data-tool="spray" data-color="#eab308" style="transform: rotate(-5deg);" title="اسحب بخاخ الأصفر للكتابة">
+                <svg viewBox="0 0 40 78" width="34" height="66">
+                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#e2e8f0"/>
+                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#94a3b8"/>
+                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#eab308"/>
+                    <rect x="6" y="34" width="28" height="18" fill="#fef08a" opacity="0.45"/>
+                    <rect x="11" y="18" width="5" height="56" fill="#ffffff" opacity="0.3"/>
+                </svg>
+            </div>
+            <!-- Blue Spray Can -->
+            <div class="shutter-tool-can" data-tool="spray" data-color="#2563eb" style="transform: rotate(7deg);" title="اسحب بخاخ الأزرق للكتابة">
+                <svg viewBox="0 0 40 78" width="34" height="66">
+                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#e2e8f0"/>
+                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#94a3b8"/>
+                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#2563eb"/>
+                    <rect x="6" y="34" width="28" height="18" fill="#93c5fd" opacity="0.35"/>
+                    <rect x="11" y="18" width="5" height="56" fill="#ffffff" opacity="0.28"/>
+                </svg>
+            </div>
+            <!-- Cleaner Spray Bottle -->
+            <div class="shutter-tool-can" data-tool="cleaner" style="transform: rotate(12deg);" title="اسحب بخاخ التنظيف ثم امسح بالقماش">
+                <svg viewBox="0 0 44 78" width="36" height="66">
+                    <path d="M12 16 L24 8 L35 12 L35 20 L25 20 L25 26 L13 26 Z" fill="#38bdf8"/>
+                    <circle cx="35" cy="15" r="2.2" fill="#0284c7"/>
+                    <rect x="9" y="26" width="24" height="48" rx="6" fill="#e0f2fe" opacity="0.92"/>
+                    <rect x="9" y="42" width="24" height="16" fill="#0284c7" opacity="0.75"/>
+                    <rect x="13" y="28" width="4" height="44" fill="#ffffff" opacity="0.55"/>
+                </svg>
+            </div>
+            <!-- Realistic Wipe Cloth -->
+            <div class="shutter-tool-cloth" data-tool="cloth" style="transform: rotate(-8deg);" title="اسحب قطعة القماش لمسح الكلام">
+                <svg viewBox="0 0 72 56" width="54" height="44">
+                    <path d="M8 18 Q24 6 42 14 T66 18 L60 44 Q42 52 24 44 T6 40 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <path d="M14 24 Q34 18 54 26" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.65"/>
+                    <path d="M18 35 Q36 30 52 37" fill="none" stroke="#475569" stroke-width="2" opacity="0.45"/>
+                </svg>
+            </div>
+        </div>
 
         <div class="shutter-lock-card space-y-5">
             <div id="shutter-lock-zone" class="lock-zone" onclick="handleLockClickUnlock()">
@@ -1241,14 +1343,15 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Stage 1: Spray Paint Graffiti on Shutter + Drag Key -> Turn Lock -> Drag Shutter Up
+        // Stage 1: Spray Paint Graffiti + Dumped Spray Cans + Cleaner + Cloth + Lock + Lift
         let shutterLockUnlocked = false;
         let shutterOpened = false;
-        let isSprayPainting = false;
-        const sprayColors = ['#b91c1c', '#d97706', '#1d4ed8', '#6d28d9'];
-        let activeSprayColor = sprayColors[0];
+        let activeDraggedTool = null; // { type: 'spray'|'cleaner'|'cloth', color: string, el: HTMLElement }
+        let floatingToolEl = null;
+        const sprayColors = ['#dc2626', '#eab308', '#2563eb', '#7c3aed'];
         let baseSprayCanvas = document.createElement('canvas');
         let userSprayCanvas = document.createElement('canvas');
+        let cleanerWetCanvas = document.createElement('canvas');
 
         function compositeShutterSpray() {
             const canvas = document.getElementById('shutter-spray-canvas');
@@ -1257,31 +1360,128 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(baseSprayCanvas, 0, 0);
             ctx.drawImage(userSprayCanvas, 0, 0);
+            ctx.drawImage(cleanerWetCanvas, 0, 0);
         }
 
         function clearShutterSpray() {
             userSprayCanvas.getContext('2d').clearRect(0, 0, userSprayCanvas.width, userSprayCanvas.height);
+            cleanerWetCanvas.getContext('2d').clearRect(0, 0, cleanerWetCanvas.width, cleanerWetCanvas.height);
             compositeShutterSpray();
         }
 
-        function sprayPaintAt(clientX, clientY) {
+        function drawSprayBurst(ctx, x, y, color, dpr, radius = 16) {
+            ctx.fillStyle = color;
+            for (let i = 0; i < 36; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const r = Math.pow(Math.random(), 0.65) * radius * dpr;
+                ctx.globalAlpha = 0.14 + Math.random() * 0.35;
+                ctx.beginPath();
+                ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, (0.9 + Math.random() * 2.2) * dpr, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function applyToolAt(clientX, clientY) {
             const canvas = document.getElementById('shutter-spray-canvas');
-            if (!canvas) return;
+            if (!canvas || !activeDraggedTool) return;
             const rect = canvas.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             const x = (clientX - rect.left) * dpr;
             const y = (clientY - rect.top) * dpr;
-            const ctx = userSprayCanvas.getContext('2d');
-            ctx.fillStyle = activeSprayColor;
-            for (let i = 0; i < 30; i++) {
-                const a = Math.random() * Math.PI * 2;
-                const r = Math.pow(Math.random(), 0.65) * 18 * dpr;
-                ctx.globalAlpha = 0.08 + Math.random() * 0.22;
-                ctx.beginPath();
-                ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, (0.7 + Math.random() * 1.9) * dpr, 0, Math.PI * 2);
-                ctx.fill();
+
+            if (activeDraggedTool.type === 'spray') {
+                const ctx = userSprayCanvas.getContext('2d');
+                drawSprayBurst(ctx, x, y, activeDraggedTool.color, dpr, 15);
+                if (Math.random() < 0.24) {
+                    ctx.globalAlpha = 0.45;
+                    ctx.fillStyle = activeDraggedTool.color;
+                    ctx.beginPath();
+                    ctx.roundRect(x - 1.5 * dpr, y, 3 * dpr, (12 + Math.random() * 26) * dpr, 2 * dpr);
+                    ctx.fill();
+                }
+            } else if (activeDraggedTool.type === 'cleaner') {
+                const wctx = cleanerWetCanvas.getContext('2d');
+                const grad = wctx.createRadialGradient(x, y, 2, x, y, 34 * dpr);
+                grad.addColorStop(0, 'rgba(186, 230, 253, 0.45)');
+                grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+                wctx.fillStyle = grad;
+                wctx.beginPath();
+                wctx.arc(x, y, 34 * dpr, 0, Math.PI * 2);
+                wctx.fill();
+
+                // Soften paint slightly where cleaner sprays
+                [baseSprayCanvas, userSprayCanvas].forEach(c => {
+                    const cctx = c.getContext('2d');
+                    cctx.save();
+                    cctx.globalCompositeOperation = 'destination-out';
+                    cctx.globalAlpha = 0.16;
+                    cctx.beginPath();
+                    cctx.arc(x, y, 28 * dpr, 0, Math.PI * 2);
+                    cctx.fill();
+                    cctx.restore();
+                });
+            } else if (activeDraggedTool.type === 'cloth') {
+                [baseSprayCanvas, userSprayCanvas, cleanerWetCanvas].forEach(c => {
+                    const cctx = c.getContext('2d');
+                    cctx.save();
+                    cctx.globalCompositeOperation = 'destination-out';
+                    cctx.globalAlpha = 0.72;
+                    cctx.beginPath();
+                    cctx.arc(x, y, 42 * dpr, 0, Math.PI * 2);
+                    cctx.fill();
+                    cctx.restore();
+                });
             }
             compositeShutterSpray();
+        }
+
+        function drawSprayPhrase(ctx, phrase, cx, cy, angle, color, dpr) {
+            ctx.save();
+            ctx.translate(cx * dpr, cy * dpr);
+            ctx.rotate(angle);
+            ctx.font = `900 ${Math.round(23 * dpr)}px "Cairo", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Spray halo & jittered stencil-like strokes (not crisp plain typing)
+            for (let pass = 0; pass < 4; pass++) {
+                const jx = (Math.random() - 0.5) * 4.5 * dpr;
+                const jy = (Math.random() - 0.5) * 4.5 * dpr;
+                ctx.globalAlpha = pass === 0 ? 0.22 : 0.42;
+                ctx.strokeStyle = color;
+                ctx.lineWidth = (pass === 0 ? 5.5 : 2.2) * dpr;
+                ctx.strokeText(phrase, jx, jy);
+                ctx.fillStyle = color;
+                ctx.fillText(phrase, jx, jy);
+            }
+
+            // Spray mist around letters
+            const approxW = phrase.length * 10.5 * dpr;
+            for (let i = 0; i < 65; i++) {
+                const sx = (Math.random() - 0.5) * approxW;
+                const sy = (Math.random() - 0.5) * 26 * dpr;
+                ctx.globalAlpha = 0.12 + Math.random() * 0.25;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(sx, sy, (0.7 + Math.random() * 2.1) * dpr, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Realistic paint drips hanging from words
+            for (let d = 0; d < 9; d++) {
+                const dx = (Math.random() - 0.5) * approxW * 0.85;
+                const dy = 8 * dpr;
+                const dripH = (14 + Math.random() * 58) * dpr;
+                ctx.globalAlpha = 0.35 + Math.random() * 0.3;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.roundRect(dx, dy, (1.8 + Math.random() * 2.8) * dpr, dripH, 2 * dpr);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(dx + 1.5 * dpr, dy + dripH, 2.2 * dpr, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
         }
 
         function renderRandomSprayGraffiti() {
@@ -1296,57 +1496,51 @@
             baseSprayCanvas.height = h * dpr;
             userSprayCanvas.width = w * dpr;
             userSprayCanvas.height = h * dpr;
+            cleanerWetCanvas.width = w * dpr;
+            cleanerWetCanvas.height = h * dpr;
 
             const ctx = baseSprayCanvas.getContext('2d');
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            let seed = 918273;
-            const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+            const phrases = [
+                'انتبهو من راعي المتجر يضرب الزباين بالعصايا',
+                'راعي المتجر ساحر فيه جنيه',
+                'شتر بطر انتا في خطر',
+                'لا تقرب بالليل',
+                'ممنوع الاقتراب',
+                'الحارة ما ترحم',
+                'اللي يدخل ما يطلع',
+                'عينك على ظهرك'
+            ];
 
-            // Random spray clouds, wild tags & drips (no readable block text)
-            for (let c = 0; c < 18; c++) {
-                const col = sprayColors[c % sprayColors.length];
-                const cx = w * (0.06 + rand() * 0.88);
-                const cy = h * (0.08 + rand() * 0.84);
-                const rad = 28 + rand() * 58;
-                const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, rad);
-                grad.addColorStop(0, col);
-                grad.addColorStop(1, 'rgba(0,0,0,0)');
-                ctx.globalAlpha = 0.22 + rand() * 0.16;
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-                ctx.fill();
+            const spots = [
+                { x: w * 0.24, y: h * 0.16, rot: -0.09, col: '#ef4444' },
+                { x: w * 0.76, y: h * 0.21, rot: 0.08, col: '#facc15' },
+                { x: w * 0.19, y: h * 0.44, rot: -0.14, col: '#38bdf8' },
+                { x: w * 0.81, y: h * 0.52, rot: 0.11, col: '#f97316' },
+                { x: w * 0.28, y: h * 0.74, rot: -0.07, col: '#a855f7' },
+                { x: w * 0.74, y: h * 0.78, rot: 0.06, col: '#ef4444' },
+                { x: w * 0.50, y: h * 0.11, rot: 0.03, col: '#eab308' },
+                { x: w * 0.54, y: h * 0.86, rot: -0.05, col: '#38bdf8' }
+            ];
 
-                // Wild chaotic spray strokes
-                ctx.strokeStyle = col;
-                ctx.globalAlpha = 0.42 + rand() * 0.25;
-                ctx.lineWidth = 2 + rand() * 5;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.beginPath();
-                let px = cx - (30 + rand() * 40);
-                let py = cy + (rand() - 0.5) * 20;
-                ctx.moveTo(px, py);
-                for (let s = 0; s < 7; s++) {
-                    px += (rand() - 0.25) * 32;
-                    py += (rand() - 0.5) * 44;
-                    ctx.quadraticCurveTo(px - 10, py + (rand() - 0.5) * 28, px, py);
-                }
-                ctx.stroke();
+            phrases.forEach((p, idx) => {
+                const sp = spots[idx % spots.length];
+                drawSprayPhrase(ctx, p, sp.x, sp.y, sp.rot, sp.col, dpr);
+            });
 
-                // Paint drips
-                for (let d = 0; d < 4; d++) {
-                    const dx = cx + (rand() - 0.5) * 70;
-                    const dy = cy + (rand() - 0.3) * 25;
-                    const dripLen = 14 + rand() * 52;
-                    ctx.fillStyle = col;
-                    ctx.globalAlpha = 0.36 + rand() * 0.24;
-                    ctx.beginPath();
-                    ctx.roundRect(dx, dy, 2 + rand() * 3.5, dripLen, 2);
-                    ctx.fill();
-                }
+            // Extra chaotic background spray & drips
+            for (let i = 0; i < 16; i++) {
+                drawSprayBurst(
+                    ctx,
+                    w * (0.08 + Math.random() * 0.84) * dpr,
+                    h * (0.08 + Math.random() * 0.84) * dpr,
+                    sprayColors[i % sprayColors.length],
+                    dpr,
+                    28
+                );
             }
+
             compositeShutterSpray();
         }
 
@@ -1434,10 +1628,9 @@
             window.addEventListener('touchend', onEnd);
         })();
 
-        (function initShutterDragLift() {
+        (function initShutterToolsAndLift() {
             const overlay = document.getElementById('shutter-overlay');
             const rail = document.getElementById('shutter-bottom-rail');
-            const sprayCanvas = document.getElementById('shutter-spray-canvas');
             if (!overlay || !rail) return;
 
             let dragging = false;
@@ -1445,7 +1638,7 @@
             let currentOffset = 0;
 
             const onStart = (e) => {
-                if (!shutterLockUnlocked || shutterOpened) return;
+                if (!shutterLockUnlocked || shutterOpened || activeDraggedTool) return;
                 dragging = true;
                 overlay.classList.add('dragging');
                 const pt = e.touches ? e.touches[0] : e;
@@ -1453,7 +1646,7 @@
             };
 
             const onMove = (e) => {
-                if (!dragging || !shutterLockUnlocked || shutterOpened) return;
+                if (!dragging || !shutterLockUnlocked || shutterOpened || activeDraggedTool) return;
                 const pt = e.touches ? e.touches[0] : e;
                 const deltaY = Math.min(0, pt.clientY - startY);
                 currentOffset = deltaY;
@@ -1485,27 +1678,53 @@
             window.addEventListener('mouseup', onEnd);
             window.addEventListener('touchend', onEnd);
 
-            // Spray paint interaction on shutter
-            sprayCanvas?.addEventListener('mousedown', (e) => {
-                activeSprayColor = sprayColors[Math.floor(Math.random() * sprayColors.length)];
-                isSprayPainting = true;
-                sprayPaintAt(e.clientX, e.clientY);
+            // Drag realistic spray cans, cleaner bottle, or wipe cloth
+            document.querySelectorAll('.shutter-tool-can, .shutter-tool-cloth').forEach(el => {
+                const startToolDrag = (e) => {
+                    e.stopPropagation();
+                    const pt = e.touches ? e.touches[0] : e;
+                    const type = el.getAttribute('data-tool');
+                    const color = el.getAttribute('data-color') || '#ef4444';
+                    activeDraggedTool = { type, color, el };
+                    el.classList.add('active-tool');
+
+                    if (!floatingToolEl) {
+                        floatingToolEl = document.createElement('div');
+                        floatingToolEl.className = 'shutter-floating-tool';
+                        document.body.appendChild(floatingToolEl);
+                    }
+                    floatingToolEl.innerHTML = el.innerHTML;
+                    floatingToolEl.style.left = pt.clientX + 'px';
+                    floatingToolEl.style.top = pt.clientY + 'px';
+                    floatingToolEl.style.display = 'block';
+                    applyToolAt(pt.clientX, pt.clientY);
+                };
+
+                el.addEventListener('mousedown', startToolDrag);
+                el.addEventListener('touchstart', startToolDrag, { passive: true });
             });
-            sprayCanvas?.addEventListener('touchstart', (e) => {
-                if (!e.touches[0]) return;
-                activeSprayColor = sprayColors[Math.floor(Math.random() * sprayColors.length)];
-                isSprayPainting = true;
-                sprayPaintAt(e.touches[0].clientX, e.touches[0].clientY);
-            }, { passive: true });
-            window.addEventListener('mousemove', (e) => {
-                if (isSprayPainting) sprayPaintAt(e.clientX, e.clientY);
-            });
-            window.addEventListener('touchmove', (e) => {
-                if (isSprayPainting && e.touches[0]) sprayPaintAt(e.touches[0].clientX, e.touches[0].clientY);
-            }, { passive: true });
-            const stopSpray = () => { isSprayPainting = false; };
-            window.addEventListener('mouseup', stopSpray);
-            window.addEventListener('touchend', stopSpray);
+
+            const moveToolDrag = (e) => {
+                if (!activeDraggedTool) return;
+                const pt = e.touches ? e.touches[0] : e;
+                if (floatingToolEl) {
+                    floatingToolEl.style.left = pt.clientX + 'px';
+                    floatingToolEl.style.top = pt.clientY + 'px';
+                }
+                applyToolAt(pt.clientX, pt.clientY);
+            };
+
+            const endToolDrag = () => {
+                if (!activeDraggedTool) return;
+                activeDraggedTool.el.classList.remove('active-tool');
+                activeDraggedTool = null;
+                if (floatingToolEl) floatingToolEl.style.display = 'none';
+            };
+
+            window.addEventListener('mousemove', moveToolDrag);
+            window.addEventListener('touchmove', moveToolDrag, { passive: true });
+            window.addEventListener('mouseup', endToolDrag);
+            window.addEventListener('touchend', endToolDrag);
         })();
 
         // Stage 2: Realistic Hanging Bulb + Bead Pull Chain + Radial Reveal
