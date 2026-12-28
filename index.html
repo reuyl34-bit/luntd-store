@@ -6,7 +6,7 @@
     <title>متجر لينتد | Linted Store</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cairo + Random Arabic Graffiti Fonts -->
+    <!-- Google Fonts: Cairo + Hand/Brush Arabic Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&family=Marhey:wght@700&family=Rakkas&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -77,7 +77,6 @@
         .faq-item.active .faq-icon {
             transform: rotate(180deg);
         }
-        /* Toast Notification */
         #toast {
             position: fixed;
             top: 20px;
@@ -90,7 +89,7 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* Stage 1: Interactive Shop Shutter Gate + Spray Graffiti */
+        /* Stage 1: Interactive Shop Shutter Gate + Matte Street Spray Paint */
         #shutter-overlay {
             position: fixed;
             inset: 0;
@@ -122,34 +121,15 @@
             opacity: 0.98;
             pointer-events: none;
         }
-        .graffiti-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .spray-svg {
+        #shutter-spray-canvas {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            opacity: 0.68;
-        }
-        .spray-tag {
-            position: absolute;
-            background: transparent !important;
-            border: none !important;
-            padding: 0 !important;
-            font-weight: 900;
-            line-height: 1.05;
-            letter-spacing: 0.5px;
-            mix-blend-mode: screen;
-            filter:
-                drop-shadow(0 0 2px currentColor)
-                drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.78))
-                drop-shadow(-1px -1px 4px currentColor);
-            -webkit-text-stroke: 0.55px rgba(0, 0, 0, 0.55);
-            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: multiply;
+            opacity: 0.92;
         }
         .shutter-bottom-rail {
             position: absolute;
@@ -362,25 +342,9 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Stage 1: Interactive Shop Shutter Gate with Spray Graffiti -->
+    <!-- Stage 1: Interactive Shop Shutter Gate + Matte Street Spray Canvas -->
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
-        <div class="graffiti-layer" aria-hidden="true">
-            <svg class="spray-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
-                <path d="M40,120 Q160,70 260,150 T470,115" fill="none" stroke="#fb7185" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 9 4 12"/>
-                <path d="M760,190 C850,120 960,250 1120,140" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="26 10 6 14"/>
-                <path d="M120,640 L250,590 L330,660 L490,610" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 8"/>
-                <path d="M710,670 Q880,610 1090,710" fill="none" stroke="#e879f9" stroke-width="7" stroke-linecap="round" stroke-dasharray="30 12 5 9"/>
-                <circle cx="190" cy="180" r="3" fill="#fde047"/><circle cx="205" cy="195" r="2" fill="#fde047"/><circle cx="175" cy="202" r="4" fill="#fde047"/>
-                <circle cx="940" cy="230" r="3" fill="#fb7185"/><circle cx="960" cy="248" r="2" fill="#fb7185"/><circle cx="925" cy="255" r="3.5" fill="#fb7185"/>
-                <circle cx="860" cy="610" r="3" fill="#38bdf8"/><circle cx="885" cy="625" r="2.5" fill="#38bdf8"/>
-            </svg>
-            <span class="spray-tag text-rose-400 text-xl sm:text-3xl" style="top: 9%; right: 5%; transform: rotate(-11deg) skewX(-8deg); font-family: 'Aref Ruqaa', 'Cairo', serif;">وطن لا نحميه لا نستحق العيش فيه</span>
-            <span class="spray-tag text-amber-300 text-base sm:text-2xl" style="top: 21%; left: 6%; transform: rotate(9deg) skewX(6deg); font-family: 'Rakkas', 'Cairo', cursive;">أبو فهد • كيان • صقر</span>
-            <span class="spray-tag text-cyan-300 text-sm sm:text-xl" style="top: 31%; right: 9%; transform: rotate(-4deg) skewY(-4deg); font-family: 'Marhey', 'Cairo', sans-serif;">يا ليل خبرني عن اللي راح</span>
-            <span class="spray-tag text-fuchsia-400 text-base sm:text-2xl" style="bottom: 18%; right: 4%; transform: rotate(-8deg) skewX(-5deg); font-family: 'Reem Kufi', 'Cairo', sans-serif;">انتبهو من عامل المتجر يضرب الزباين بعصايا</span>
-            <span class="spray-tag text-lime-300 text-sm sm:text-lg" style="bottom: 10%; left: 8%; transform: rotate(5deg) skewX(7deg); font-family: 'Aref Ruqaa', 'Cairo', serif;">حارة 9 • عيال الحارة هنا</span>
-            <span class="spray-tag text-orange-400 text-sm sm:text-lg" style="top: 67%; left: 4%; transform: rotate(-13deg) skewY(5deg); font-family: 'Marhey', 'Cairo', sans-serif;">نواف • طلال • ريم</span>
-        </div>
+        <canvas id="shutter-spray-canvas" aria-hidden="true"></canvas>
 
         <div class="shutter-lock-card space-y-5">
             <div id="shutter-lock-zone" class="lock-zone" onclick="handleLockClickUnlock()">
@@ -523,7 +487,6 @@
     </header>
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-12">
-        <!-- 3. Hero Section -->
         <section class="text-center space-y-5 pt-4 sm:pt-8">
             <div class="inline-flex items-center justify-center bg-[#FACC15] text-[#172554] px-5 py-2 rounded-full text-xs sm:text-sm font-black shadow-md">
                 25 ريال • سنة كاملة
@@ -545,38 +508,27 @@
             </div>
         </section>
 
-        <!-- Feature Cards -->
         <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="navy-card rounded-3xl p-5 text-center space-y-2">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-yellow-400 text-[#172554] flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-bolt"></i>
-                </div>
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-yellow-400 text-[#172554] flex items-center justify-center text-xl"><i class="fa-solid fa-bolt"></i></div>
                 <h3 class="font-extrabold text-base">تفعيل فوري</h3>
                 <p class="text-xs sm:text-sm text-white/80">نرسل لك كود ورابط التفعيل فور تأكيد الإيصال</p>
             </div>
             <div class="navy-card rounded-3xl p-5 text-center space-y-2">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-yellow-400 text-[#172554] flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-yellow-400 text-[#172554] flex items-center justify-center text-xl"><i class="fa-solid fa-shield-halved"></i></div>
                 <h3 class="font-extrabold text-base">جودة وثبات عالي</h3>
                 <p class="text-xs sm:text-sm text-white/80">أفضل بلسات السوق المختارة بعناية</p>
             </div>
             <div class="navy-card rounded-3xl p-5 text-center space-y-2">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-yellow-400 text-[#172554] flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-headset"></i>
-                </div>
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-yellow-400 text-[#172554] flex items-center justify-center text-xl"><i class="fa-solid fa-headset"></i></div>
                 <h3 class="font-extrabold text-base">دعم فني مستمر</h3>
                 <p class="text-xs sm:text-sm text-white/80">متواجدون لخدمتك عبر الواتساب والإنستقرام</p>
             </div>
         </section>
 
-        <!-- 4. Products & Apps Preview Section -->
         <section id="products" class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <h2 class="text-2xl font-black flex items-center gap-2">
-                    <i class="fa-solid fa-fire text-yellow-300"></i>
-                    <span>الباقات والمنتجات</span>
-                </h2>
+                <h2 class="text-2xl font-black flex items-center gap-2"><i class="fa-solid fa-fire text-yellow-300"></i><span>الباقات والمنتجات</span></h2>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="filter-all" onclick="filterProducts('all', this)" class="filter-btn bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-2 rounded-full text-xs sm:text-sm transition">الكل</button>
                     <button id="filter-subscriptions" onclick="filterProducts('subscriptions', this)" class="filter-btn gold-btn px-5 py-2 rounded-full text-xs sm:text-sm">اشتراكات</button>
@@ -588,9 +540,7 @@
                 <div class="product-card navy-card rounded-3xl p-6 flex flex-col justify-between gap-5" data-category="subscriptions">
                     <div class="space-y-3">
                         <div class="flex items-start justify-between gap-2">
-                            <div class="w-12 h-12 rounded-2xl bg-yellow-400/20 text-yellow-300 flex items-center justify-center text-2xl">
-                                <i class="fa-brands fa-apple"></i>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-yellow-400/20 text-yellow-300 flex items-center justify-center text-2xl"><i class="fa-brands fa-apple"></i></div>
                             <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold px-3 py-1 rounded-full">متوفر الآن</span>
                         </div>
                         <h3 class="text-xl font-black">باقة تطبيقات بلس (آيفون)</h3>
@@ -602,23 +552,15 @@
                         </ul>
                     </div>
                     <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
-                        <div>
-                            <span class="text-2xl font-black text-yellow-300">25</span>
-                            <span class="text-xs font-bold text-white/80">ريال</span>
-                        </div>
-                        <button onclick="addToCart('باقة تطبيقات بلس (آيفون)', 25)" class="gold-btn px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2">
-                            <i class="fa-solid fa-cart-plus"></i>
-                            أضف للسلة
-                        </button>
+                        <div><span class="text-2xl font-black text-yellow-300">25</span> <span class="text-xs font-bold text-white/80">ريال</span></div>
+                        <button onclick="addToCart('باقة تطبيقات بلس (آيفون)', 25)" class="gold-btn px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2"><i class="fa-solid fa-cart-plus"></i> أضف للسلة</button>
                     </div>
                 </div>
 
                 <div class="product-card navy-card rounded-3xl p-6 flex flex-col justify-between gap-5 opacity-95" data-category="subscriptions">
                     <div class="space-y-3">
                         <div class="flex items-start justify-between gap-2">
-                            <div class="w-12 h-12 rounded-2xl bg-white/10 text-emerald-300 flex items-center justify-center text-2xl">
-                                <i class="fa-brands fa-android"></i>
-                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 text-emerald-300 flex items-center justify-center text-2xl"><i class="fa-brands fa-android"></i></div>
                             <span class="bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 text-xs font-bold px-3 py-1 rounded-full">قريباً</span>
                         </div>
                         <h3 class="text-xl font-black">باقة تطبيقات بلس (أندرويد)</h3>
@@ -633,18 +575,11 @@
                 <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
                     <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
                         <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">92 تطبيق</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-brands fa-instagram"></i><i class="fa-brands fa-tiktok"></i><i class="fa-brands fa-whatsapp"></i><i class="fa-solid fa-comment-dots"></i>
-                        </div>
+                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]"><i class="fa-brands fa-instagram"></i><i class="fa-brands fa-tiktok"></i><i class="fa-brands fa-whatsapp"></i><i class="fa-solid fa-comment-dots"></i></div>
                     </div>
                     <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">تواصل اجتماعي</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">إنستقرام بلس، تيك توك بلس، واتساب بلس، إكس بلس، ويودل بلس وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i><span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
+                        <div class="space-y-1.5"><h3 class="text-xl font-black text-white">تواصل اجتماعي</h3><p class="text-sm text-white/80 leading-relaxed">إنستقرام بلس، تيك توك بلس، واتساب بلس، إكس بلس، ويودل بلس وغيرها كثير.</p></div>
+                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]"><i class="fa-solid fa-circle-check"></i><span>مشمول ضمن اشتراك الآيفون</span></div>
                     </div>
                 </div>
 
@@ -654,50 +589,25 @@
                         <div class="text-3xl sm:text-4xl font-black text-[#FACC15] tracking-wide" dir="ltr">4,865+ Games</div>
                     </div>
                     <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">الألعاب وببجي</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">نسخ ببجي، ألغاز، أكشن، كلاش أوف كلانس، فورتنايت، كول أوف ديوتي وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i><span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
+                        <div class="space-y-1.5"><h3 class="text-xl font-black text-white">الألعاب وببجي</h3><p class="text-sm text-white/80 leading-relaxed">نسخ ببجي، ألغاز، أكشن، كلاش أوف كلانس، فورتنايت، كول أوف ديوتي وغيرها كثير.</p></div>
+                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]"><i class="fa-solid fa-circle-check"></i><span>مشمول ضمن اشتراك الآيفون</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. How to Buy -->
         <section id="how-to-buy" class="space-y-6">
-            <h2 class="text-2xl font-black flex items-center gap-2 justify-start">
-                <i class="fa-solid fa-route text-yellow-300"></i>
-                <span>كيف تشتري؟ (3 خطوات سهلة)</span>
-            </h2>
+            <h2 class="text-2xl font-black flex items-center gap-2 justify-start"><i class="fa-solid fa-route text-yellow-300"></i><span>كيف تشتري؟ (3 خطوات سهلة)</span></h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="navy-card rounded-3xl p-6 text-center space-y-2">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-yellow-400 text-[#172554] font-black text-lg flex items-center justify-center shadow">1</div>
-                    <h3 class="text-lg font-black">اختر الباقة وأكّد الطلب</h3>
-                    <p class="text-sm text-white/80">أضف باقة الآيفون للسلة وسجّل اسمك ورقم جوالك.</p>
-                </div>
-                <div class="navy-card rounded-3xl p-6 text-center space-y-2">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-yellow-400 text-[#172554] font-black text-lg flex items-center justify-center shadow">2</div>
-                    <h3 class="text-lg font-black">حوّل 25 ريال</h3>
-                    <p class="text-sm text-white/80">حوّل على البنك العربي الوطني وأرسل صورة الإيصال.</p>
-                </div>
-                <div class="navy-card rounded-3xl p-6 text-center space-y-2">
-                    <div class="w-11 h-11 mx-auto rounded-full bg-yellow-400 text-[#172554] font-black text-lg flex items-center justify-center shadow">3</div>
-                    <h3 class="text-lg font-black">فعّل اشتراكك</h3>
-                    <p class="text-sm text-white/80">بعد التحقق من الإيصال، نرسل لك كود التفعيل ورابط التفعيل وفيديو شرح التفعيل.</p>
-                </div>
+                <div class="navy-card rounded-3xl p-6 text-center space-y-2"><div class="w-11 h-11 mx-auto rounded-full bg-yellow-400 text-[#172554] font-black text-lg flex items-center justify-center shadow">1</div><h3 class="text-lg font-black">اختر الباقة وأكّد الطلب</h3><p class="text-sm text-white/80">أضف باقة الآيفون للسلة وسجّل اسمك ورقم جوالك.</p></div>
+                <div class="navy-card rounded-3xl p-6 text-center space-y-2"><div class="w-11 h-11 mx-auto rounded-full bg-yellow-400 text-[#172554] font-black text-lg flex items-center justify-center shadow">2</div><h3 class="text-lg font-black">حوّل 25 ريال</h3><p class="text-sm text-white/80">حوّل على البنك العربي الوطني وأرسل صورة الإيصال.</p></div>
+                <div class="navy-card rounded-3xl p-6 text-center space-y-2"><div class="w-11 h-11 mx-auto rounded-full bg-yellow-400 text-[#172554] font-black text-lg flex items-center justify-center shadow">3</div><h3 class="text-lg font-black">فعّل اشتراكك</h3><p class="text-sm text-white/80">بعد التحقق من الإيصال، نرسل لك كود التفعيل ورابط التفعيل وفيديو شرح التفعيل.</p></div>
             </div>
         </section>
 
-        <!-- 6. Approved Plus Partner Section -->
         <section id="partner" class="space-y-5">
             <div class="flex items-center justify-between gap-3 flex-wrap">
-                <h2 class="text-2xl font-black flex items-center gap-2">
-                    <i class="fa-solid fa-award text-yellow-300"></i>
-                    <span>البلس المعتمد حالياً</span>
-                </h2>
+                <h2 class="text-2xl font-black flex items-center gap-2"><i class="fa-solid fa-award text-yellow-300"></i><span>البلس المعتمد حالياً</span></h2>
                 <span class="bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1.5 rounded-full shadow">اختيارنا لك</span>
             </div>
             <div class="navy-card-deep rounded-3xl p-6 sm:p-7 space-y-4 border border-yellow-400/30">
@@ -706,16 +616,10 @@
             </div>
         </section>
 
-        <!-- 7. Reviews -->
         <section id="reviews" class="space-y-5">
             <div class="flex items-center justify-between gap-3 flex-wrap">
-                <h2 class="text-2xl font-black flex items-center gap-2">
-                    <i class="fa-solid fa-comments text-yellow-300"></i>
-                    <span>آراء العملاء</span>
-                </h2>
-                <button onclick="openReviewModal()" class="gold-btn px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-pen-to-square"></i> أضف رأيك
-                </button>
+                <h2 class="text-2xl font-black flex items-center gap-2"><i class="fa-solid fa-comments text-yellow-300"></i><span>آراء العملاء</span></h2>
+                <button onclick="openReviewModal()" class="gold-btn px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-pen-to-square"></i> أضف رأيك</button>
             </div>
             <div id="reviews-list" class="space-y-4">
                 <div class="navy-card rounded-3xl p-5 space-y-3">
@@ -726,25 +630,17 @@
             </div>
         </section>
 
-        <!-- 8. FAQ -->
         <section id="faq" class="space-y-4">
-            <h2 class="text-2xl font-black flex items-center gap-2 justify-start">
-                <i class="fa-solid fa-circle-question text-yellow-300"></i>
-                <span>الأسئلة الشائعة</span>
-            </h2>
+            <h2 class="text-2xl font-black flex items-center gap-2 justify-start"><i class="fa-solid fa-circle-question text-yellow-300"></i><span>الأسئلة الشائعة</span></h2>
             <div class="space-y-3">
                 <div class="faq-item navy-card rounded-2xl px-5 py-4 cursor-pointer" onclick="toggleFaq(this)">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-bold text-sm sm:text-base">هل التطبيقات آمنة وتعمل بدون جلبريك؟</h3>
-                        <i class="fa-solid fa-chevron-down faq-icon text-yellow-300 transition-transform"></i>
-                    </div>
+                    <div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm sm:text-base">هل التطبيقات آمنة وتعمل بدون جلبريك؟</h3><i class="fa-solid fa-chevron-down faq-icon text-yellow-300 transition-transform"></i></div>
                     <div class="faq-answer text-xs sm:text-sm text-white/85 leading-relaxed">نعم، جميع التطبيقات تعمل بدون جلبريك وبأعلى معايير الأمان على أجهزة الآيفون.</div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- 9. Footer -->
     <footer class="bg-[#172554] text-center py-6 px-4 text-xs sm:text-sm text-white/75 border-t border-white/10 mt-10 space-y-4">
         <div class="flex items-center justify-center gap-3">
             <a id="social-tiktok-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FACC15] hover:text-[#172554] text-white flex items-center justify-center text-lg transition"><i class="fa-brands fa-tiktok"></i></a>
@@ -844,6 +740,120 @@
         const SOCIAL_TIKTOK = '#';
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
+
+        // Matte Street Spray Paint Renderer (No glow, no neon, real overspray & drips)
+        function drawStreetGraffitiCanvas() {
+            const canvas = document.getElementById('shutter-spray-canvas');
+            if (!canvas) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+
+            let seed = 90421;
+            const rand = () => {
+                seed = (seed * 1664525 + 1013904223) % 4294967296;
+                return seed / 4294967296;
+            };
+
+            const paintColors = [
+                '#b91c1c', // أحمر بوية مطفي
+                '#d97706', // أصفر خردلي
+                '#1d4ed8', // أزرق بوية
+                '#6d28d9', // بنفسجي مطفي
+                '#3f6212', // أخضر زيتوني
+                '#c2410c'  // برتقالي صدئ
+            ];
+
+            const sprayDotCloud = (cx, cy, radius, color, count) => {
+                ctx.fillStyle = color;
+                for (let i = 0; i < count; i++) {
+                    const angle = rand() * Math.PI * 2;
+                    const dist = Math.pow(rand(), 0.7) * radius;
+                    const x = cx + Math.cos(angle) * dist;
+                    const y = cy + Math.sin(angle) * dist;
+                    const r = 0.6 + rand() * 2.2;
+                    ctx.globalAlpha = 0.08 + rand() * 0.24;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            };
+
+            const drawSprayText = (text, xRatio, yRatio, angleDeg, sizePx, fontFamily, color) => {
+                const x = w * xRatio;
+                const y = h * yRatio;
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate((angleDeg * Math.PI) / 180);
+                ctx.font = `900 ${sizePx}px ${fontFamily}`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Overspray mist behind text
+                for (let m = 0; m < 4; m++) {
+                    ctx.globalAlpha = 0.12;
+                    ctx.fillStyle = color;
+                    ctx.fillText(text, (rand() - 0.5) * 8, (rand() - 0.5) * 7);
+                }
+
+                // Matte spray coat
+                ctx.globalAlpha = 0.78;
+                ctx.fillStyle = color;
+                ctx.fillText(text, 0, 0);
+
+                // Subtle vertical paint drips
+                const textWidth = Math.min(ctx.measureText(text).width, w * 0.42);
+                const drips = 3 + Math.floor(rand() * 5);
+                ctx.strokeStyle = color;
+                for (let d = 0; d < drips; d++) {
+                    const dx = (rand() - 0.5) * textWidth;
+                    const dyStart = sizePx * 0.25;
+                    const dyLen = 10 + rand() * 32;
+                    ctx.globalAlpha = 0.45 + rand() * 0.25;
+                    ctx.lineWidth = 1 + rand() * 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(dx, dyStart);
+                    ctx.lineTo(dx + (rand() - 0.5) * 2, dyStart + dyLen);
+                    ctx.stroke();
+                }
+
+                // Spray speckles around letters
+                sprayDotCloud(0, 0, Math.max(45, textWidth * 0.35), color, 45);
+                ctx.restore();
+            };
+
+            // Wild scribble tags on shutter
+            for (let s = 0; s < 9; s++) {
+                const col = paintColors[s % paintColors.length];
+                const sx = w * (0.08 + rand() * 0.84);
+                const sy = h * (0.08 + rand() * 0.82);
+                ctx.save();
+                ctx.strokeStyle = col;
+                ctx.globalAlpha = 0.32;
+                ctx.lineWidth = 2 + rand() * 3;
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                for (let k = 0; k < 4; k++) {
+                    ctx.lineTo(sx + (rand() - 0.5) * 140, sy + (rand() - 0.5) * 80);
+                }
+                ctx.stroke();
+                sprayDotCloud(sx, sy, 36, col, 28);
+                ctx.restore();
+            }
+
+            const baseSize = Math.max(16, Math.min(34, w * 0.025));
+            drawSprayText('وطن لا نحميه لا نستحق العيش فيه', 0.78, 0.14, -10, baseSize * 1.05, "'Aref Ruqaa', 'Cairo', serif", '#b91c1c');
+            drawSprayText('أبو فهد • كيان • صقر', 0.19, 0.24, 9, baseSize * 0.92, "'Rakkas', 'Cairo', cursive", '#d97706');
+            drawSprayText('يا ليل خبرني عن اللي راح', 0.79, 0.33, -4, baseSize * 0.82, "'Marhey', 'Cairo', sans-serif", '#1d4ed8');
+            drawSprayText('انتبهو من عامل المتجر يضرب الزباين بعصايا', 0.73, 0.82, -7, baseSize * 0.96, "'Reem Kufi', 'Cairo', sans-serif", '#6d28d9');
+            drawSprayText('حارة 9 • عيال الحارة هنا', 0.22, 0.89, 5, baseSize * 0.78, "'Aref Ruqaa', 'Cairo', serif", '#3f6212');
+            drawSprayText('نواف • طلال • ريم', 0.16, 0.68, -12, baseSize * 0.8, "'Marhey', 'Cairo', sans-serif", '#c2410c');
+        }
 
         let shutterLockUnlocked = false;
         let shutterOpened = false;
@@ -968,6 +978,8 @@
         try { if (window.supabase && SUPABASE_URL.startsWith('http')) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (_) {}
 
         document.addEventListener('DOMContentLoaded', () => {
+            drawStreetGraffitiCanvas();
+            window.addEventListener('resize', drawStreetGraffitiCanvas);
             document.getElementById('social-tiktok-link').href = SOCIAL_TIKTOK;
             document.getElementById('social-instagram-link').href = SOCIAL_INSTAGRAM;
             document.getElementById('social-whatsapp-link').href = SOCIAL_WHATSAPP;
