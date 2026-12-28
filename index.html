@@ -99,10 +99,11 @@
             background:
                 repeating-linear-gradient(
                     to bottom,
-                    #1e293b 0px,
-                    #334155 10px,
-                    #0f172a 12px,
-                    #1e293b 22px
+                    #242d38 0px,
+                    #3a4654 9px,
+                    #141920 11px,
+                    #28313d 14px,
+                    #1b2129 22px
                 );
             display: flex;
             flex-direction: column;
@@ -112,7 +113,7 @@
             touch-action: none;
             user-select: none;
             overflow: hidden;
-            box-shadow: inset 0 -24px 50px rgba(0, 0, 0, 0.75);
+            box-shadow: inset 0 -28px 60px rgba(0, 0, 0, 0.85), inset 0 18px 40px rgba(0, 0, 0, 0.65);
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
         }
         #shutter-overlay.dragging {
@@ -133,24 +134,24 @@
         }
         .shutter-corner-kit {
             position: fixed;
-            left: 16px;
-            bottom: 44px;
+            left: 14px;
+            bottom: 42px;
             z-index: 5;
             display: flex;
             align-items: flex-end;
-            gap: 6px;
+            gap: 5px;
             touch-action: none;
             pointer-events: none;
         }
         .shutter-tool-can {
             position: relative;
-            width: 32px;
-            height: 62px;
+            width: 34px;
+            height: 66px;
             cursor: grab;
             user-select: none;
             pointer-events: auto;
             transition: transform 0.16s ease, filter 0.16s ease;
-            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75));
+            filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.88)) drop-shadow(0 2px 0 rgba(67, 20, 7, 0.65));
         }
         .shutter-tool-can:active,
         .shutter-tool-can.active-tool {
@@ -159,13 +160,13 @@
             filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.8));
         }
         .shutter-tool-cloth {
-            width: 52px;
-            height: 40px;
+            width: 54px;
+            height: 42px;
             cursor: grab;
             user-select: none;
             pointer-events: auto;
             transition: transform 0.16s ease, filter 0.16s ease;
-            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75));
+            filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.88));
         }
         .shutter-tool-cloth:active,
         .shutter-tool-cloth.active-tool {
@@ -186,8 +187,8 @@
             left: 0;
             right: 0;
             height: 36px;
-            background: linear-gradient(to bottom, #94a3b8, #334155 45%, #0f172a);
-            border-top: 2px solid #cbd5e1;
+            background: linear-gradient(to bottom, #7c5c4a 0%, #4a372d 26%, #2b333d 55%, #0f172a 100%);
+            border-top: 2px solid #9a7b68;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -404,44 +405,59 @@
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
         <canvas id="shutter-spray-canvas" aria-hidden="true"></canvas>
 
-        <!-- Realistic Dumped Spray Cans & Wipe Cloth in Corner (Cleaner removed) -->
+        <!-- Realistic Dumped Rusty Spray Cans & Wipe Cloth in Corner -->
         <div class="shutter-corner-kit" aria-label="أدوات البخاخ والمسح">
-            <!-- Red Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#7f1d1d" style="transform: rotate(-22deg) translateY(6px);">
-                <svg viewBox="0 0 40 78" width="32" height="62">
-                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
-                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
-                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#991b1b"/>
-                    <rect x="6" y="34" width="28" height="18" fill="#450a0a" opacity="0.45"/>
-                    <rect x="11" y="18" width="4" height="56" fill="#ffffff" opacity="0.22"/>
+            <!-- Red Rusty Spray Can -->
+            <div class="shutter-tool-can" data-tool="spray" data-color="#7f1d1d" style="transform: rotate(-28deg) translateY(8px);">
+                <svg viewBox="0 0 44 84" width="34" height="66">
+                    <circle cx="22" cy="5" r="2.2" fill="#475569"/>
+                    <rect x="17" y="6" width="10" height="7" rx="2" fill="#94a3b8"/>
+                    <rect x="11" y="13" width="22" height="8" rx="3" fill="#475569"/>
+                    <path d="M12 13 L15 21 L18 13 Z" fill="#7c2d12" opacity="0.7"/>
+                    <rect x="8" y="21" width="28" height="57" rx="5" fill="#7f1d1d"/>
+                    <rect x="8" y="38" width="28" height="17" fill="#3f0d12" opacity="0.55"/>
+                    <path d="M8 62 Q17 66 24 78 L8 78 Z" fill="#7c2d12" opacity="0.78"/>
+                    <path d="M27 21 Q36 29 36 39 L31 37 Z" fill="#9a3412" opacity="0.62"/>
+                    <circle cx="15" cy="48" r="3" fill="#7c2d12" opacity="0.75"/>
+                    <rect x="13" y="21" width="3.5" height="57" fill="#ffffff" opacity="0.18"/>
                 </svg>
             </div>
-            <!-- Yellow Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#b45309" style="transform: rotate(-7deg) translateY(-2px);">
-                <svg viewBox="0 0 40 78" width="32" height="62">
-                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
-                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
-                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#ca8a04"/>
-                    <rect x="6" y="34" width="28" height="18" fill="#713f12" opacity="0.4"/>
-                    <rect x="11" y="18" width="4" height="56" fill="#ffffff" opacity="0.24"/>
+            <!-- Yellow Rusty Spray Can -->
+            <div class="shutter-tool-can" data-tool="spray" data-color="#b45309" style="transform: rotate(-9deg) translateY(-1px);">
+                <svg viewBox="0 0 44 84" width="34" height="66">
+                    <circle cx="22" cy="5" r="2.2" fill="#475569"/>
+                    <rect x="17" y="6" width="10" height="7" rx="2" fill="#94a3b8"/>
+                    <rect x="11" y="13" width="22" height="8" rx="3" fill="#57534e"/>
+                    <path d="M26 13 L31 21 L33 13 Z" fill="#7c2d12" opacity="0.75"/>
+                    <rect x="8" y="21" width="28" height="57" rx="5" fill="#b45309"/>
+                    <rect x="8" y="38" width="28" height="17" fill="#451a03" opacity="0.5"/>
+                    <path d="M21 21 Q27 33 36 45 L36 25 Z" fill="#7c2d12" opacity="0.65"/>
+                    <path d="M8 67 Q18 71 25 78 L8 78 Z" fill="#431407" opacity="0.72"/>
+                    <circle cx="17" cy="54" r="3.5" fill="#7c2d12" opacity="0.65"/>
+                    <rect x="13" y="21" width="3.5" height="57" fill="#fef08a" opacity="0.22"/>
                 </svg>
             </div>
-            <!-- Blue Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#1e3a8a" style="transform: rotate(11deg) translateY(4px);">
-                <svg viewBox="0 0 40 78" width="32" height="62">
-                    <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
-                    <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
-                    <rect x="6" y="18" width="28" height="56" rx="5" fill="#1d4ed8"/>
-                    <rect x="6" y="34" width="28" height="18" fill="#172554" opacity="0.45"/>
-                    <rect x="11" y="18" width="4" height="56" fill="#ffffff" opacity="0.22"/>
+            <!-- Blue Rusty Spray Can -->
+            <div class="shutter-tool-can" data-tool="spray" data-color="#1e3a8a" style="transform: rotate(16deg) translateY(5px);">
+                <svg viewBox="0 0 44 84" width="34" height="66">
+                    <circle cx="22" cy="5" r="2.2" fill="#475569"/>
+                    <rect x="17" y="6" width="10" height="7" rx="2" fill="#94a3b8"/>
+                    <rect x="11" y="13" width="22" height="8" rx="3" fill="#334155"/>
+                    <rect x="8" y="21" width="28" height="57" rx="5" fill="#1e3a8a"/>
+                    <rect x="8" y="38" width="28" height="17" fill="#0f172a" opacity="0.55"/>
+                    <path d="M8 46 Q17 55 15 78 L8 78 Z" fill="#7c2d12" opacity="0.76"/>
+                    <path d="M28 65 Q36 69 36 78 L25 78 Z" fill="#9a3412" opacity="0.65"/>
+                    <circle cx="27" cy="31" r="3.2" fill="#7c2d12" opacity="0.6"/>
+                    <rect x="13" y="21" width="3.5" height="57" fill="#93c5fd" opacity="0.18"/>
                 </svg>
             </div>
-            <!-- Realistic Wipe Cloth -->
-            <div class="shutter-tool-cloth" data-tool="cloth" style="transform: rotate(-14deg) translateY(12px);">
-                <svg viewBox="0 0 72 56" width="52" height="40">
-                    <path d="M8 18 Q24 6 42 14 T66 18 L60 44 Q42 52 24 44 T6 40 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
-                    <path d="M14 24 Q34 18 54 26" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.65"/>
-                    <path d="M18 35 Q36 30 52 37" fill="none" stroke="#475569" stroke-width="2" opacity="0.45"/>
+            <!-- Realistic Grimy Wipe Cloth -->
+            <div class="shutter-tool-cloth" data-tool="cloth" style="transform: rotate(-16deg) translateY(12px);">
+                <svg viewBox="0 0 76 58" width="54" height="42">
+                    <path d="M8 18 Q24 5 44 13 T69 18 L62 45 Q42 54 23 45 T6 40 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                    <path d="M16 26 Q35 20 56 28 L52 43 Q34 48 18 41 Z" fill="#7c2d12" opacity="0.28"/>
+                    <path d="M14 23 Q34 18 54 26" fill="none" stroke="#334155" stroke-width="2" opacity="0.55"/>
+                    <path d="M18 35 Q36 31 52 38" fill="none" stroke="#1e293b" stroke-width="2" opacity="0.45"/>
                 </svg>
             </div>
         </div>
@@ -1406,27 +1422,63 @@
 
         function renderShutterRust(ctx, w, h, dpr) {
             ctx.save();
-            // Realistic rust patches & slat-edge oxidation
-            for (let i = 0; i < 65; i++) {
-                const rx = Math.random() * w * dpr;
-                const ry = Math.random() * h * dpr;
-                const rad = (14 + Math.random() * 58) * dpr;
-                const grad = ctx.createRadialGradient(rx, ry, 1, rx, ry, rad);
-                const rustTone = i % 3 === 0 ? 'rgba(124, 45, 18, 0.20)' : (i % 3 === 1 ? 'rgba(92, 34, 14, 0.16)' : 'rgba(67, 20, 7, 0.18)');
-                grad.addColorStop(0, rustTone);
-                grad.addColorStop(1, 'rgba(67, 20, 7, 0)');
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(rx, ry, rad, 0, Math.PI * 2);
-                ctx.fill();
+            // Weighted realistic rust: concentrated along bottom rail, top edge, and slat seams
+            const zones = [
+                { count: 48, yMin: h * 0.72, yMax: h, rMin: 18, rMax: 78, alphaBoost: 1.25 },
+                { count: 24, yMin: 0, yMax: h * 0.16, rMin: 16, rMax: 62, alphaBoost: 0.9 },
+                { count: 36, yMin: h * 0.16, yMax: h * 0.72, rMin: 10, rMax: 42, alphaBoost: 0.55 }
+            ];
+            const palette = [
+                'rgba(124, 45, 18, 0.28)',
+                'rgba(154, 52, 18, 0.24)',
+                'rgba(67, 20, 7, 0.32)',
+                'rgba(180, 83, 9, 0.16)'
+            ];
+
+            zones.forEach(z => {
+                for (let i = 0; i < z.count; i++) {
+                    const rx = Math.random() * w * dpr;
+                    const ry = (z.yMin + Math.random() * (z.yMax - z.yMin)) * dpr;
+                    const rad = (z.rMin + Math.random() * (z.rMax - z.rMin)) * dpr;
+                    const grad = ctx.createRadialGradient(rx, ry, 1, rx, ry, rad);
+                    const c = palette[i % palette.length];
+                    grad.addColorStop(0, c);
+                    grad.addColorStop(0.55, c.replace(/0\.\d+\)/, '0.10)'));
+                    grad.addColorStop(1, 'rgba(67, 20, 7, 0)');
+                    ctx.globalAlpha = Math.min(1, 0.65 * z.alphaBoost);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            // Subtle rust runs bleeding downward from horizontal shutter slats
+            const slatCount = Math.ceil(h / 22);
+            for (let s = 0; s < slatCount; s++) {
+                const baseY = (s * 22 + 11) * dpr;
+                const edgeWeight = (s / slatCount > 0.72 || s < 3) ? 4 : 2;
+                for (let r = 0; r < edgeWeight; r++) {
+                    if (Math.random() > 0.65) continue;
+                    const rx = Math.random() * w * dpr;
+                    const runH = (10 + Math.random() * (s / slatCount > 0.72 ? 36 : 18)) * dpr;
+                    ctx.globalAlpha = 0.18 + Math.random() * 0.18;
+                    ctx.fillStyle = r % 2 === 0 ? '#7c2d12' : '#431407';
+                    ctx.beginPath();
+                    ctx.roundRect(rx, baseY, (1.1 + Math.random() * 2.2) * dpr, runH, 2 * dpr);
+                    ctx.fill();
+                }
             }
-            // Fine rust speckles along shutter seams
-            for (let s = 0; s < 140; s++) {
-                const sx = Math.random() * w * dpr;
-                const sy = (Math.floor(Math.random() * (h / 22)) * 22 + 10 + (Math.random() - 0.5) * 4) * dpr;
-                ctx.fillStyle = s % 2 === 0 ? 'rgba(154, 52, 18, 0.24)' : 'rgba(41, 37, 36, 0.26)';
+
+            // Fine pitting & oxidation grain along seams
+            for (let p = 0; p < 220; p++) {
+                const px = Math.random() * w * dpr;
+                const slatY = Math.floor(Math.random() * slatCount) * 22 + 10;
+                const py = (slatY + (Math.random() - 0.5) * 7) * dpr;
+                ctx.globalAlpha = 0.22 + Math.random() * 0.28;
+                ctx.fillStyle = p % 3 === 0 ? '#9a3412' : (p % 3 === 1 ? '#431407' : '#292524');
                 ctx.beginPath();
-                ctx.arc(sx, sy, (0.6 + Math.random() * 1.6) * dpr, 0, Math.PI * 2);
+                ctx.arc(px, py, (0.5 + Math.random() * 1.5) * dpr, 0, Math.PI * 2);
                 ctx.fill();
             }
             ctx.restore();
@@ -1513,21 +1565,33 @@
             const ctx = baseSprayCanvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Realistic rust patches across the shutter slats
+            // Realistic weighted rust across the shutter slats
             renderShutterRust(ctx, w, h, dpr);
 
-            // Scattered scratches across the shutter slats
+            // Layered metallic scratches (exposed steel highlight + recessed dark edge)
             ctx.save();
-            for (let i = 0; i < 28; i++) {
+            for (let i = 0; i < 42; i++) {
                 const x1 = Math.random() * w * dpr;
                 const y1 = Math.random() * h * dpr;
-                const len = (40 + Math.random() * 140) * dpr;
-                const ang = (Math.random() - 0.5) * 0.6;
-                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.22)';
-                ctx.lineWidth = (0.7 + Math.random() * 1.1) * dpr;
+                const len = (36 + Math.random() * 155) * dpr;
+                const ang = (Math.random() - 0.5) * 0.32;
+                const x2 = x1 + Math.cos(ang) * len;
+                const y2 = y1 + Math.sin(ang) * len;
+
+                // Recessed dark groove
+                ctx.strokeStyle = 'rgba(2, 6, 23, 0.38)';
+                ctx.lineWidth = (1.1 + Math.random() * 1.2) * dpr;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1 + 1.1 * dpr);
+                ctx.lineTo(x2, y2 + 1.1 * dpr);
+                ctx.stroke();
+
+                // Exposed bare-metal glint
+                ctx.strokeStyle = i % 4 === 0 ? 'rgba(180, 83, 9, 0.22)' : 'rgba(226, 232, 240, 0.16)';
+                ctx.lineWidth = (0.6 + Math.random() * 0.8) * dpr;
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
-                ctx.lineTo(x1 + Math.cos(ang) * len, y1 + Math.sin(ang) * len);
+                ctx.lineTo(x2, y2);
                 ctx.stroke();
             }
             ctx.restore();
