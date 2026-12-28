@@ -6,8 +6,8 @@
     <title>متجر لينتد | Linted Store</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Cairo -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Cairo + Random Arabic Graffiti Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&family=Marhey:wght@700&family=Rakkas&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Supabase JS CDN -->
@@ -128,25 +128,28 @@
             pointer-events: none;
             z-index: 1;
         }
+        .spray-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.68;
+        }
         .spray-tag {
             position: absolute;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
             font-weight: 900;
+            line-height: 1.05;
             letter-spacing: 0.5px;
-            padding: 2px 8px;
-            border-radius: 6px;
-            text-shadow:
-                0 0 10px currentColor,
-                2px 2px 0 rgba(0, 0, 0, 0.65);
-            opacity: 0.86;
+            mix-blend-mode: screen;
+            filter:
+                drop-shadow(0 0 2px currentColor)
+                drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.78))
+                drop-shadow(-1px -1px 4px currentColor);
+            -webkit-text-stroke: 0.55px rgba(0, 0, 0, 0.55);
             white-space: nowrap;
-        }
-        .spray-tag::after {
-            content: "";
-            position: absolute;
-            inset: -6px -10px;
-            background: radial-gradient(circle, currentColor 0%, transparent 72%);
-            opacity: 0.16;
-            pointer-events: none;
         }
         .shutter-bottom-rail {
             position: absolute;
@@ -359,15 +362,24 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Stage 1: Interactive Shop Shutter Gate with Multi-Color Spray Graffiti -->
+    <!-- Stage 1: Interactive Shop Shutter Gate with Spray Graffiti -->
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
         <div class="graffiti-layer" aria-hidden="true">
-            <span class="spray-tag text-rose-400 text-base sm:text-xl" style="top: 8%; right: 6%; transform: rotate(-9deg);">وطن لا نحميه لا نستحق العيش فيه</span>
-            <span class="spray-tag text-amber-300 text-sm sm:text-base" style="top: 18%; left: 7%; transform: rotate(8deg);">أبو فهد • كيان • صقر</span>
-            <span class="spray-tag text-cyan-300 text-xs sm:text-sm" style="top: 29%; right: 10%; transform: rotate(-5deg);">يا ليل خبرني عن اللي راح</span>
-            <span class="spray-tag text-fuchsia-400 text-sm sm:text-lg" style="bottom: 19%; right: 5%; transform: rotate(-7deg);">انتبهو من عامل المتجر يضرب الزباين بعصايا</span>
-            <span class="spray-tag text-lime-300 text-xs sm:text-sm" style="bottom: 11%; left: 9%; transform: rotate(6deg);">حارة 9 • عيال الحارة هنا</span>
-            <span class="spray-tag text-orange-400 text-xs sm:text-sm" style="top: 66%; left: 5%; transform: rotate(-11deg);">نواف • طلال • ريم</span>
+            <svg class="spray-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+                <path d="M40,120 Q160,70 260,150 T470,115" fill="none" stroke="#fb7185" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 9 4 12"/>
+                <path d="M760,190 C850,120 960,250 1120,140" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="26 10 6 14"/>
+                <path d="M120,640 L250,590 L330,660 L490,610" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 8"/>
+                <path d="M710,670 Q880,610 1090,710" fill="none" stroke="#e879f9" stroke-width="7" stroke-linecap="round" stroke-dasharray="30 12 5 9"/>
+                <circle cx="190" cy="180" r="3" fill="#fde047"/><circle cx="205" cy="195" r="2" fill="#fde047"/><circle cx="175" cy="202" r="4" fill="#fde047"/>
+                <circle cx="940" cy="230" r="3" fill="#fb7185"/><circle cx="960" cy="248" r="2" fill="#fb7185"/><circle cx="925" cy="255" r="3.5" fill="#fb7185"/>
+                <circle cx="860" cy="610" r="3" fill="#38bdf8"/><circle cx="885" cy="625" r="2.5" fill="#38bdf8"/>
+            </svg>
+            <span class="spray-tag text-rose-400 text-xl sm:text-3xl" style="top: 9%; right: 5%; transform: rotate(-11deg) skewX(-8deg); font-family: 'Aref Ruqaa', 'Cairo', serif;">وطن لا نحميه لا نستحق العيش فيه</span>
+            <span class="spray-tag text-amber-300 text-base sm:text-2xl" style="top: 21%; left: 6%; transform: rotate(9deg) skewX(6deg); font-family: 'Rakkas', 'Cairo', cursive;">أبو فهد • كيان • صقر</span>
+            <span class="spray-tag text-cyan-300 text-sm sm:text-xl" style="top: 31%; right: 9%; transform: rotate(-4deg) skewY(-4deg); font-family: 'Marhey', 'Cairo', sans-serif;">يا ليل خبرني عن اللي راح</span>
+            <span class="spray-tag text-fuchsia-400 text-base sm:text-2xl" style="bottom: 18%; right: 4%; transform: rotate(-8deg) skewX(-5deg); font-family: 'Reem Kufi', 'Cairo', sans-serif;">انتبهو من عامل المتجر يضرب الزباين بعصايا</span>
+            <span class="spray-tag text-lime-300 text-sm sm:text-lg" style="bottom: 10%; left: 8%; transform: rotate(5deg) skewX(7deg); font-family: 'Aref Ruqaa', 'Cairo', serif;">حارة 9 • عيال الحارة هنا</span>
+            <span class="spray-tag text-orange-400 text-sm sm:text-lg" style="top: 67%; left: 4%; transform: rotate(-13deg) skewY(5deg); font-family: 'Marhey', 'Cairo', sans-serif;">نواف • طلال • ريم</span>
         </div>
 
         <div class="shutter-lock-card space-y-5">
@@ -406,7 +418,6 @@
         <div class="lamp-rig">
             <div class="lamp-wire"></div>
             <div class="lamp-stage">
-                <!-- Realistic Hanging Bulb (Socket on top, glass globe below) -->
                 <div class="lamp-svg-wrap" onclick="turnOnStoreLight()" role="button" tabindex="0" aria-label="تشغيل اللمبة">
                     <svg viewBox="0 0 140 196" width="140" height="196" xmlns="http://www.w3.org/2000/svg">
                         <defs>
@@ -434,30 +445,25 @@
                                 <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
                             </linearGradient>
                         </defs>
-                        <!-- Ceiling Collar & Threaded Edison Socket (TOP) -->
                         <rect x="52" y="2" width="36" height="10" rx="3" fill="url(#socketMetal)"/>
                         <rect x="48" y="12" width="44" height="24" rx="4" fill="url(#socketMetal)"/>
                         <rect x="51" y="36" width="38" height="7" rx="2" fill="#334155"/>
                         <rect x="53" y="43" width="34" height="6" rx="2" fill="url(#socketMetal)"/>
                         <rect x="54" y="49" width="32" height="6" rx="2" fill="url(#socketMetal)"/>
                         <rect x="55" y="55" width="30" height="6" rx="2" fill="url(#socketMetal)"/>
-                        <!-- Glass Globe (BOTTOM) -->
                         <path class="bulb-glass"
                               d="M55 61 L85 61 L85 73 C85 83 95 92 103 103 C114 118 117 137 108 157 C99 177 83 188 70 188 C57 188 41 177 32 157 C23 137 26 118 37 103 C45 92 55 83 55 73 Z"
                               stroke="url(#glassRim)" stroke-width="2.2"/>
-                        <!-- Inner Support Posts & Filament -->
                         <line x1="62" y1="61" x2="60" y2="112" stroke="#94a3b8" stroke-width="1.6" opacity="0.7"/>
                         <line x1="78" y1="61" x2="80" y2="112" stroke="#94a3b8" stroke-width="1.6" opacity="0.7"/>
                         <path class="bulb-filament"
                               d="M56 114 Q61 101 66 114 Q70 124 74 114 Q79 101 84 114"
                               fill="none" stroke-width="2.4" stroke-linecap="round"/>
-                        <!-- Realistic Glass Highlights -->
                         <path d="M42 109 C34 122 33 139 39 154" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="4.5" stroke-linecap="round"/>
                         <circle cx="94" cy="158" r="4" fill="rgba(255,255,255,0.22)"/>
                     </svg>
                 </div>
 
-                <!-- Bead Pull Chain -->
                 <div id="pull-chain-box" class="pull-chain-box" onclick="turnOnStoreLight()" title="اسحب السلسلة للأسفل لتشغيل اللمبة">
                     <div id="pull-chain-line" class="pull-chain-line"></div>
                     <div id="pull-chain-knob" class="pull-knob"></div>
@@ -469,7 +475,7 @@
         </p>
     </div>
 
-    <!-- Toast Message Box (replaces alert) -->
+    <!-- Toast Message Box -->
     <div id="toast" class="px-5 py-3 rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2 bg-slate-900 text-white border border-yellow-400">
         <i id="toast-icon" class="fa-solid fa-circle-check text-yellow-400"></i>
         <span id="toast-text">تم بنجاح</span>
@@ -491,7 +497,6 @@
     <!-- 2. Pill-shaped Navy Header -->
     <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
         <nav class="max-w-5xl mx-auto bg-[#1E3A8A]/95 backdrop-blur border border-white/15 shadow-xl rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            <!-- Right Side: Yellow Lightning Circle + Stacked Brand -->
             <a href="#" class="flex items-center gap-2.5 whitespace-nowrap">
                 <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FACC15] text-[#172554] flex items-center justify-center text-lg sm:text-xl shadow-md shrink-0">
                     <i class="fa-solid fa-bolt"></i>
@@ -502,7 +507,6 @@
                 </span>
             </a>
 
-            <!-- Left Side: Light Toggle + Cart Button + Subscribe Button -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <button id="light-toggle-btn" type="button" onclick="toggleStoreLight()" class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition shrink-0" aria-label="إطفاء أو تشغيل النور" title="إطفاء / تشغيل النور">
                     <i id="light-toggle-icon" class="fa-solid fa-lightbulb text-[#FACC15] text-base"></i>
@@ -519,7 +523,6 @@
     </header>
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-12">
-
         <!-- 3. Hero Section -->
         <section class="text-center space-y-5 pt-4 sm:pt-8">
             <div class="inline-flex items-center justify-center bg-[#FACC15] text-[#172554] px-5 py-2 rounded-full text-xs sm:text-sm font-black shadow-md">
@@ -567,14 +570,13 @@
             </div>
         </section>
 
-        <!-- 4. Products & Apps Preview Section with Filter Tabs -->
+        <!-- 4. Products & Apps Preview Section -->
         <section id="products" class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <h2 class="text-2xl font-black flex items-center gap-2">
                     <i class="fa-solid fa-fire text-yellow-300"></i>
                     <span>الباقات والمنتجات</span>
                 </h2>
-                <!-- Filter Tabs -->
                 <div class="flex items-center gap-2 flex-wrap">
                     <button id="filter-all" onclick="filterProducts('all', this)" class="filter-btn bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-2 rounded-full text-xs sm:text-sm transition">الكل</button>
                     <button id="filter-subscriptions" onclick="filterProducts('subscriptions', this)" class="filter-btn gold-btn px-5 py-2 rounded-full text-xs sm:text-sm">اشتراكات</button>
@@ -583,7 +585,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <!-- SUBSCRIPTIONS: iPhone Plus Package (25 SAR) -->
                 <div class="product-card navy-card rounded-3xl p-6 flex flex-col justify-between gap-5" data-category="subscriptions">
                     <div class="space-y-3">
                         <div class="flex items-start justify-between gap-2">
@@ -593,9 +594,7 @@
                             <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold px-3 py-1 rounded-full">متوفر الآن</span>
                         </div>
                         <h3 class="text-xl font-black">باقة تطبيقات بلس (آيفون)</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">
-                            تشمل أبرز تطبيقات التواصل والألعاب المعدلة بدون جلبريك، بجودة عالية وثبات ودعم مستمر.
-                        </p>
+                        <p class="text-sm text-white/85 leading-relaxed">تشمل أبرز تطبيقات التواصل والألعاب المعدلة بدون جلبريك، بجودة عالية وثبات ودعم مستمر.</p>
                         <ul class="text-xs sm:text-sm text-white/80 space-y-1.5 pt-1">
                             <li><i class="fa-solid fa-check text-yellow-300 ml-1.5"></i> واتساب بلس، يوتيوب بلس، إنستقرام بلس، تيك توك بلس</li>
                             <li><i class="fa-solid fa-check text-yellow-300 ml-1.5"></i> توقيع فوري وشرح بالفيديو لطريقة التفعيل</li>
@@ -614,7 +613,6 @@
                     </div>
                 </div>
 
-                <!-- SUBSCRIPTIONS: Android Plus (Coming Soon) -->
                 <div class="product-card navy-card rounded-3xl p-6 flex flex-col justify-between gap-5 opacity-95" data-category="subscriptions">
                     <div class="space-y-3">
                         <div class="flex items-start justify-between gap-2">
@@ -624,64 +622,32 @@
                             <span class="bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 text-xs font-bold px-3 py-1 rounded-full">قريباً</span>
                         </div>
                         <h3 class="text-xl font-black">باقة تطبيقات بلس (أندرويد)</h3>
-                        <p class="text-sm text-white/80 leading-relaxed">
-                            نعمل حالياً على تجهيز باقة تطبيقات بلس متكاملة لأجهزة الأندرويد بنفس الجودة والثبات.
-                        </p>
+                        <p class="text-sm text-white/80 leading-relaxed">نعمل حالياً على تجهيز باقة تطبيقات بلس متكاملة لأجهزة الأندرويد بنفس الجودة والثبات.</p>
                     </div>
                     <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
                         <span class="text-sm font-bold text-white/60">غير متوفر حالياً</span>
-                        <button disabled class="bg-white/10 text-white/60 font-bold px-5 py-2.5 rounded-2xl text-sm cursor-not-allowed">
-                            قريباً
-                        </button>
+                        <button disabled class="bg-white/10 text-white/60 font-bold px-5 py-2.5 rounded-2xl text-sm cursor-not-allowed">قريباً</button>
                     </div>
                 </div>
 
-                <!-- APPS PREVIEW CARD 1: Social Plus Apps -->
                 <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
                     <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
                         <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">92 تطبيق</span>
                         <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-brands fa-instagram"></i>
-                            <i class="fa-brands fa-tiktok"></i>
-                            <i class="fa-brands fa-whatsapp"></i>
-                            <i class="fa-solid fa-comment-dots"></i>
+                            <i class="fa-brands fa-instagram"></i><i class="fa-brands fa-tiktok"></i><i class="fa-brands fa-whatsapp"></i><i class="fa-solid fa-comment-dots"></i>
                         </div>
                     </div>
                     <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
                         <div class="space-y-1.5">
                             <h3 class="text-xl font-black text-white">تواصل اجتماعي</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">إنستقرام بلس (LRD، DL، SAT، Sy، TUInstagram، Regram، Sparkle)، تيك توك بلس (7 نسخ)، واتساب بلس (14 نسخة)، إكس بلس، ويودل بلس (LRD، Sy، SAT، Plus) وغيرها كثير.</p>
+                            <p class="text-sm text-white/80 leading-relaxed">إنستقرام بلس، تيك توك بلس، واتساب بلس، إكس بلس، ويودل بلس وغيرها كثير.</p>
                         </div>
                         <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
+                            <i class="fa-solid fa-circle-check"></i><span>مشمول ضمن اشتراك الآيفون</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- APPS PREVIEW CARD 2: Movies, Series & Live TV -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">119 + 18 مباشر</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-brands fa-youtube"></i>
-                            <i class="fa-solid fa-clapperboard"></i>
-                            <i class="fa-solid fa-tv"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">أفلام ومسلسلات وبث مباشر</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">يوتيوب بلس (10 نسخ)، شاهد، ميرل موفي، أنمي كلاود، IPTV، الجوكر سبورت، سبورتينا وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 3: Games & PUBG -->
                 <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
                     <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
                         <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow" dir="ltr">4,865+ Games</span>
@@ -690,166 +656,17 @@
                     <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
                         <div class="space-y-1.5">
                             <h3 class="text-xl font-black text-white">الألعاب وببجي</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">نسخ ببجي (6)، ألغاز (345)، أكشن (450)، كلاش أوف كلانس، فورتنايت، كملنا، كول أوف ديوتي وغيرها كثير.</p>
+                            <p class="text-sm text-white/80 leading-relaxed">نسخ ببجي، ألغاز، أكشن، كلاش أوف كلانس، فورتنايت، كول أوف ديوتي وغيرها كثير.</p>
                         </div>
                         <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 4: Paid Games -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">808 لعبة</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-solid fa-gamepad"></i>
-                            <i class="fa-solid fa-trophy"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">ألعاب مدفوعة</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">سباق (9)، ماينكرافت، ريد ديد، جراند، هتمان سنايبر وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 5: Paid Apps -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">1,496 تطبيق</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-solid fa-gem"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">تطبيقات مدفوعة</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">تصميم مدفوع (11)، ملفات وماسح (40)، واعي، Cute CUT Pro، بايثونستا وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 6: Design & Editing -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">883 تطبيق</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <i class="fa-solid fa-film"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">تصميم ومونتاج</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">ذكاء اصطناعي للتصميم (50)، فيكس آرت، فيديو ستار، VN، لايت روم وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 7: AI Apps -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">693 تطبيق</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-solid fa-robot"></i>
-                            <i class="fa-solid fa-brain"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">الذكاء الاصطناعي</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">شات ذكاء اصطناعي (98)، صور وفيديو، CamAI، StickerAI وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 8: Misc Apps & Tools -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">1,851 تطبيق</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-solid fa-toolbox"></i>
-                            <i class="fa-solid fa-layer-group"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">تطبيقات متنوعة وأدوات</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">تعليم ولغات (68)، أدوات وملفات (129)، نمبربوك، سبوتيفاي، تيلونوم، VPN وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 9: Sports & Health -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">163 تطبيق</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-solid fa-dumbbell"></i>
-                            <i class="fa-solid fa-heart-pulse"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">رياضة وصحة</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">تمارين ولياقة (111)، دايت وسعرات (13)، الكورة، MyFitnessPal وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- APPS PREVIEW CARD 10: Medical, Islamic & Jailbreak -->
-                <div class="product-card navy-card rounded-3xl overflow-hidden flex flex-col justify-between" data-category="apps">
-                    <div class="bg-[#172554] p-6 relative flex items-center justify-center min-h-[150px] border-b border-white/10">
-                        <span class="absolute top-4 right-4 bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1 rounded-full shadow">55 + 36 + 6</span>
-                        <div class="flex items-center gap-4 text-3xl text-[#FACC15]">
-                            <i class="fa-solid fa-mosque"></i>
-                            <i class="fa-solid fa-stethoscope"></i>
-                            <i class="fa-solid fa-unlock-keyhole"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                        <div class="space-y-1.5">
-                            <h3 class="text-xl font-black text-white">طبية وإسلامية وجلبريك</h3>
-                            <p class="text-sm text-white/80 leading-relaxed">أذكاري، القرآن، الأذان، Ksign، ESign، Dopamine، Feather، unc0ver وغيرها كثير.</p>
-                        </div>
-                        <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm font-bold text-[#FACC15]">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>مشمول ضمن اشتراك الآيفون</span>
+                            <i class="fa-solid fa-circle-check"></i><span>مشمول ضمن اشتراك الآيفون</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. How to Buy (3-Step Activation Process) -->
+        <!-- 5. How to Buy -->
         <section id="how-to-buy" class="space-y-6">
             <h2 class="text-2xl font-black flex items-center gap-2 justify-start">
                 <i class="fa-solid fa-route text-yellow-300"></i>
@@ -874,60 +691,22 @@
             </div>
         </section>
 
-        <!-- 6. Approved Plus Partner Section (TU-STORE) -->
+        <!-- 6. Approved Plus Partner Section -->
         <section id="partner" class="space-y-5">
             <div class="flex items-center justify-between gap-3 flex-wrap">
                 <h2 class="text-2xl font-black flex items-center gap-2">
                     <i class="fa-solid fa-award text-yellow-300"></i>
                     <span>البلس المعتمد حالياً</span>
                 </h2>
-                <span class="bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1.5 rounded-full shadow">
-                    اختيارنا لك
-                </span>
+                <span class="bg-[#FACC15] text-[#172554] text-xs font-black px-3.5 py-1.5 rounded-full shadow">اختيارنا لك</span>
             </div>
-
-            <p class="text-sm sm:text-base text-white/95 leading-relaxed font-semibold max-w-2xl">
-                نحن في متجر لينتد لا نصنع بلساً عشوائياً بأنفسنا؛ بل نختار لك أفضل وأقوى البلسات المجربة في السوق ونوفرها لك بأعلى جودة واستقرار.
-            </p>
-
             <div class="navy-card-deep rounded-3xl p-6 sm:p-7 space-y-4 border border-yellow-400/30">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                    <span class="inline-flex items-center gap-1.5 bg-yellow-400/15 text-yellow-300 border border-yellow-400/40 text-xs font-bold px-3 py-1 rounded-full">
-                        <i class="fa-solid fa-circle-check"></i>
-                        الشريك المعتمد حالياً
-                    </span>
-                    <div class="w-10 h-10 rounded-2xl bg-yellow-400 text-[#172554] flex items-center justify-center text-lg shadow">
-                        <i class="fa-solid fa-crown"></i>
-                    </div>
-                </div>
-
-                <div class="space-y-2">
-                    <h3 class="text-3xl sm:text-4xl font-black text-[#FACC15] tracking-wide" dir="ltr" style="text-align: right;">
-                        TU-STORE
-                    </h3>
-                    <p class="text-sm sm:text-base text-white/85 leading-relaxed">
-                        أفضل بلس متوفر في السوق حالياً من ناحية التحديثات المستمرة، الثبات العالي، وتنوع التطبيقات.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
-                    <span class="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs font-bold px-3.5 py-2 rounded-full">
-                        <i class="fa-solid fa-shield-halved text-yellow-300"></i>
-                        أعلى ثبات في السوق
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs font-bold px-3.5 py-2 rounded-full">
-                        <i class="fa-solid fa-rotate text-yellow-300"></i>
-                        تحديثات مستمرة
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs font-bold px-3.5 py-2 rounded-full">
-                        <i class="fa-solid fa-wand-magic-sparkles text-yellow-300"></i>
-                        مختار بعناية
-                    </span>
-                </div>
+                <h3 class="text-3xl sm:text-4xl font-black text-[#FACC15] tracking-wide" dir="ltr" style="text-align: right;">TU-STORE</h3>
+                <p class="text-sm sm:text-base text-white/85 leading-relaxed">أفضل بلس متوفر في السوق حالياً من ناحية التحديثات المستمرة، الثبات العالي، وتنوع التطبيقات.</p>
             </div>
         </section>
 
-        <!-- 7. Real Customer Testimonials Section -->
+        <!-- 7. Reviews -->
         <section id="reviews" class="space-y-5">
             <div class="flex items-center justify-between gap-3 flex-wrap">
                 <h2 class="text-2xl font-black flex items-center gap-2">
@@ -935,352 +714,151 @@
                     <span>آراء العملاء</span>
                 </h2>
                 <button onclick="openReviewModal()" class="gold-btn px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    أضف رأيك
+                    <i class="fa-solid fa-pen-to-square"></i> أضف رأيك
                 </button>
             </div>
-
             <div id="reviews-list" class="space-y-4">
-                <!-- Review 1: Lana -->
                 <div class="navy-card rounded-3xl p-5 space-y-3">
-                    <div class="flex items-center gap-1 text-yellow-300 text-sm">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-sm sm:text-base leading-relaxed text-white/95">
-                        "الصراحه المتجر رائع ويفوق الروعه متعامل مع الناس وخدمي مرا واشكر المطور على ذي البرامج الرائعه 😭😭🤍"
-                    </p>
-                    <div class="pt-2 border-t border-white/10 text-yellow-300 font-bold text-sm">
-                        – لانا محمد الحربي
-                    </div>
-                </div>
-
-                <!-- Review 2: Hajar -->
-                <div class="navy-card rounded-3xl p-5 space-y-3">
-                    <div class="flex items-center gap-1 text-yellow-300 text-sm">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-sm sm:text-base leading-relaxed text-white/95">
-                        "الصراحة متجر مرررة رائع، كنت خايفة بالبداية إني أنسرق أو إنه ما يطلع حلو أو إن التسليم ما يكون فوري، بس الحمدلله كل ذا ما صار، بالعكس مرررة كويس والتسليم فوري، وفيه تقريبًا كل المميزات اللي الكل يبغاها، وفوق هذا كله المميزات الموجودة على السعر دماررر، يعني شيء يفوق التوقعات. ومرررة شكرًا لكم تسلمون والله على تعاملكم الراقي ❤️"
-                    </p>
-                    <div class="pt-2 border-t border-white/10 text-yellow-300 font-bold text-sm">
-                        – هاجر فهد
-                    </div>
-                </div>
-
-                <!-- Review 3: Nawaf -->
-                <div class="navy-card rounded-3xl p-5 space-y-3">
-                    <div class="flex items-center gap-1 text-yellow-300 text-sm">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-sm sm:text-base leading-relaxed text-white/95">
-                        "الله يعطيك العافيه وسامحني عشان تعبتك وكنت معايه خطوه بخطوه والحمدلله اتوفقت انا هذا احسن خدمه باقل سعر اكرر شكري لك"
-                    </p>
-                    <div class="pt-2 border-t border-white/10 text-yellow-300 font-bold text-sm">
-                        – نواف ياسر العتيبي
-                    </div>
+                    <div class="flex items-center gap-1 text-yellow-300 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-sm sm:text-base leading-relaxed text-white/95">"الصراحه المتجر رائع ويفوق الروعه متعامل مع الناس وخدمي مرا واشكر المطور على ذي البرامج الرائعه 😭😭🤍"</p>
+                    <div class="pt-2 border-t border-white/10 text-yellow-300 font-bold text-sm">– لانا محمد الحربي</div>
                 </div>
             </div>
         </section>
 
-        <!-- 8. FAQ Accordion -->
+        <!-- 8. FAQ -->
         <section id="faq" class="space-y-4">
             <h2 class="text-2xl font-black flex items-center gap-2 justify-start">
                 <i class="fa-solid fa-circle-question text-yellow-300"></i>
                 <span>الأسئلة الشائعة</span>
             </h2>
-
             <div class="space-y-3">
                 <div class="faq-item navy-card rounded-2xl px-5 py-4 cursor-pointer" onclick="toggleFaq(this)">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="font-bold text-sm sm:text-base">هل التطبيقات آمنة وتعمل بدون جلبريك؟</h3>
                         <i class="fa-solid fa-chevron-down faq-icon text-yellow-300 transition-transform"></i>
                     </div>
-                    <div class="faq-answer text-xs sm:text-sm text-white/85 leading-relaxed">
-                        نعم، جميع التطبيقات تعمل بدون جلبريك وبأعلى معايير الأمان على أجهزة الآيفون.
-                    </div>
-                </div>
-
-                <div class="faq-item navy-card rounded-2xl px-5 py-4 cursor-pointer" onclick="toggleFaq(this)">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-bold text-sm sm:text-base">كم يستغرق وقت التفعيل؟</h3>
-                        <i class="fa-solid fa-chevron-down faq-icon text-yellow-300 transition-transform"></i>
-                    </div>
-                    <div class="faq-answer text-xs sm:text-sm text-white/85 leading-relaxed">
-                        يتم التفعيل فور التأكد من إيصال التحويل، ونرسل لك كود التفعيل والرابط ومقطع الشرح مباشرة.
-                    </div>
-                </div>
-
-                <div class="faq-item navy-card rounded-2xl px-5 py-4 cursor-pointer" onclick="toggleFaq(this)">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-bold text-sm sm:text-base">ما هي سياسة الجودة والدعم الفني؟</h3>
-                        <i class="fa-solid fa-chevron-down faq-icon text-yellow-300 transition-transform"></i>
-                    </div>
-                    <div class="faq-answer text-xs sm:text-sm text-white/85 leading-relaxed">
-                        نحن لا نصنع البلس بأنفسنا، بل نحرص على اختيار أفضل بلسات السوق وأكثرها استقراراً مع دعم فني مستمر لمساعدتك في التفعيل وأي استفسار.
-                    </div>
+                    <div class="faq-answer text-xs sm:text-sm text-white/85 leading-relaxed">نعم، جميع التطبيقات تعمل بدون جلبريك وبأعلى معايير الأمان على أجهزة الآيفون.</div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- 9. Footer with Configurable Social Buttons -->
+    <!-- 9. Footer -->
     <footer class="bg-[#172554] text-center py-6 px-4 text-xs sm:text-sm text-white/75 border-t border-white/10 mt-10 space-y-4">
         <div class="flex items-center justify-center gap-3">
-            <a id="social-tiktok-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FACC15] hover:text-[#172554] text-white flex items-center justify-center text-lg transition">
-                <i class="fa-brands fa-tiktok"></i>
-            </a>
-            <a id="social-instagram-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="إنستقرام" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FACC15] hover:text-[#172554] text-white flex items-center justify-center text-lg transition">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a id="social-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FACC15] hover:text-[#172554] text-white flex items-center justify-center text-lg transition">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
+            <a id="social-tiktok-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FACC15] hover:text-[#172554] text-white flex items-center justify-center text-lg transition"><i class="fa-brands fa-tiktok"></i></a>
+            <a id="social-instagram-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="إنستقرام" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FACC15] hover:text-[#172554] text-white flex items-center justify-center text-lg transition"><i class="fa-brands fa-instagram"></i></a>
+            <a id="social-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FACC15] hover:text-[#172554] text-white flex items-center justify-center text-lg transition"><i class="fa-brands fa-whatsapp"></i></a>
         </div>
-        <div>
-            جميع الحقوق محفوظة © 2026 متجر لينتد | Linted Store
-        </div>
+        <div>جميع الحقوق محفوظة © 2026 متجر لينتد | Linted Store</div>
     </footer>
 
-    <!-- 10. Shopping Cart Modal -->
+    <!-- Cart Modal -->
     <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
         <div class="navy-card rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 space-y-5 relative">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 id="cart-modal-title" class="text-xl font-black flex items-center gap-2">
-                    <i class="fa-solid fa-cart-shopping text-yellow-300"></i>
-                    <span>سلة التسوق</span>
-                </h3>
-                <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <h3 id="cart-modal-title" class="text-xl font-black flex items-center gap-2"><i class="fa-solid fa-cart-shopping text-yellow-300"></i><span>سلة التسوق</span></h3>
+                <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <!-- STEP 1: Cart Items View (Default) -->
             <div id="cart-step-1" class="space-y-5">
-                <div id="cart-items" class="space-y-3 text-sm">
-                    <p class="text-center text-white/70 py-4">السلة فارغة حالياً</p>
-                </div>
-
-                <div class="flex items-center justify-between font-black text-lg border-t border-white/10 pt-3">
-                    <span>الإجمالي:</span>
-                    <span class="text-yellow-300"><span id="cart-total">0</span> ريال</span>
-                </div>
-
-                <button onclick="goToCheckoutStep()" class="gold-btn w-full py-3 rounded-2xl text-base flex items-center justify-center gap-2">
-                    <span>إتمام الشراء</span>
-                    <i class="fa-solid fa-arrow-left"></i>
-                </button>
+                <div id="cart-items" class="space-y-3 text-sm"><p class="text-center text-white/70 py-4">السلة فارغة حالياً</p></div>
+                <div class="flex items-center justify-between font-black text-lg border-t border-white/10 pt-3"><span>الإجمالي:</span><span class="text-yellow-300"><span id="cart-total">0</span> ريال</span></div>
+                <button onclick="goToCheckoutStep()" class="gold-btn w-full py-3 rounded-2xl text-base flex items-center justify-center gap-2"><span>إتمام الشراء</span><i class="fa-solid fa-arrow-left"></i></button>
             </div>
-
-            <!-- STEP 2: Checkout & Bank Transfer View -->
             <div id="cart-step-2" class="hidden space-y-4">
-                <button onclick="backToCartStep()" class="text-xs font-bold text-yellow-300 hover:underline flex items-center gap-1.5">
-                    <i class="fa-solid fa-arrow-right"></i>
-                    <span>رجوع للسلة</span>
-                </button>
-
-                <div class="flex items-center justify-between font-black text-base bg-white/10 rounded-2xl px-4 py-3 border border-white/10">
-                    <span>إجمالي الطلب:</span>
-                    <span class="text-yellow-300"><span id="checkout-total">0</span> ريال</span>
-                </div>
-
-                <!-- Copyable Bank Transfer Info (Exact Verified Details) -->
+                <button onclick="backToCartStep()" class="text-xs font-bold text-yellow-300 hover:underline flex items-center gap-1.5"><i class="fa-solid fa-arrow-right"></i><span>رجوع للسلة</span></button>
+                <div class="flex items-center justify-between font-black text-base bg-white/10 rounded-2xl px-4 py-3 border border-white/10"><span>إجمالي الطلب:</span><span class="text-yellow-300"><span id="checkout-total">0</span> ريال</span></div>
                 <div class="bg-[#172554] rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm border border-white/10">
-                    <p class="font-bold text-yellow-300 flex items-center gap-1.5">
-                        <i class="fa-solid fa-building-columns"></i>
-                        <span>بيانات التحويل البنكي</span>
-                    </p>
-                    <p class="text-white/90 font-bold text-xs pb-1 border-b border-white/10">
-                        البنك: برق - البنك العربي الوطني (anb)
-                    </p>
-                    <div class="flex items-center justify-between gap-2 bg-white/5 rounded-xl px-3 py-2">
-                        <div class="flex flex-col text-right">
-                            <span class="text-[11px] text-white/60">اسم المستفيد:</span>
-                            <strong class="text-white text-xs sm:text-sm">عبدالرحمن محمد عائض الشهري</strong>
-                        </div>
-                        <button onclick="copyText('عبدالرحمن محمد عائض الشهري')" class="text-yellow-300 hover:underline font-bold shrink-0">نسخ</button>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 bg-white/5 rounded-xl px-3 py-2">
-                        <div class="flex flex-col text-right">
-                            <span class="text-[11px] text-white/60">رقم الحساب:</span>
-                            <strong class="text-white text-xs sm:text-sm break-all" dir="ltr">991103411184588</strong>
-                        </div>
-                        <button onclick="copyText('991103411184588')" class="text-yellow-300 hover:underline font-bold shrink-0">نسخ</button>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 bg-white/5 rounded-xl px-3 py-2">
-                        <div class="flex flex-col text-right min-w-0">
-                            <span class="text-[11px] text-white/60">الآيبان:</span>
-                            <strong class="text-white text-[11px] sm:text-xs break-all leading-relaxed" dir="ltr">SA2530100991103411184588</strong>
-                        </div>
-                        <button onclick="copyText('SA2530100991103411184588')" class="text-yellow-300 hover:underline font-bold shrink-0">نسخ</button>
-                    </div>
+                    <p class="font-bold text-yellow-300 flex items-center gap-1.5"><i class="fa-solid fa-building-columns"></i><span>بيانات التحويل البنكي</span></p>
+                    <p class="text-white/90 font-bold text-xs pb-1 border-b border-white/10">البنك: برق - البنك العربي الوطني (anb)</p>
+                    <div class="flex items-center justify-between gap-2 bg-white/5 rounded-xl px-3 py-2"><div class="flex flex-col text-right"><span class="text-[11px] text-white/60">اسم المستفيد:</span><strong class="text-white text-xs sm:text-sm">عبدالرحمن محمد عائض الشهري</strong></div><button onclick="copyText('عبدالرحمن محمد عائض الشهري')" class="text-yellow-300 hover:underline font-bold shrink-0">نسخ</button></div>
+                    <div class="flex items-center justify-between gap-2 bg-white/5 rounded-xl px-3 py-2"><div class="flex flex-col text-right"><span class="text-[11px] text-white/60">رقم الحساب:</span><strong class="text-white text-xs sm:text-sm break-all" dir="ltr">991103411184588</strong></div><button onclick="copyText('991103411184588')" class="text-yellow-300 hover:underline font-bold shrink-0">نسخ</button></div>
+                    <div class="flex items-center justify-between gap-2 bg-white/5 rounded-xl px-3 py-2"><div class="flex flex-col text-right min-w-0"><span class="text-[11px] text-white/60">الآيبان:</span><strong class="text-white text-[11px] sm:text-xs break-all leading-relaxed" dir="ltr">SA2530100991103411184588</strong></div><button onclick="copyText('SA2530100991103411184588')" class="text-yellow-300 hover:underline font-bold shrink-0">نسخ</button></div>
                 </div>
-
                 <div class="space-y-3">
                     <input id="cust-name" type="text" placeholder="الاسم الكريم" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/60 focus:outline-none focus:border-yellow-400">
                     <input id="cust-phone" type="tel" placeholder="رقم الجوال (مثال: 05xxxxxxxx)" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/60 focus:outline-none focus:border-yellow-400">
                 </div>
-
-                <button id="confirm-order-btn" onclick="confirmOrder()" class="gold-btn w-full py-3 rounded-2xl text-base flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-check-circle"></i>
-                    تأكيد الطلب
-                </button>
-
+                <button id="confirm-order-btn" onclick="confirmOrder()" class="gold-btn w-full py-3 rounded-2xl text-base flex items-center justify-center gap-2"><i class="fa-solid fa-check-circle"></i> تأكيد الطلب</button>
                 <div id="order-success-box" class="hidden bg-emerald-900/50 border border-emerald-400/50 rounded-2xl p-4 space-y-3 text-center relative z-10">
                     <p class="font-bold text-emerald-300">تم تسجيل طلبك بنجاح! 🎉</p>
-                    <p class="text-xs sm:text-sm">رقم طلبك هو (احتفظ به لتقييم المتجر لاحقاً):</p>
-                    <div class="flex items-center justify-center gap-2 bg-black/30 rounded-xl py-2 px-4">
-                        <strong id="generated-order-code" class="text-yellow-300 text-lg tracking-wider">LNT-00000</strong>
-                        <button onclick="copyOrderCode()" class="text-xs bg-yellow-400 text-[#172554] px-2.5 py-1 rounded-lg font-bold">نسخ</button>
-                    </div>
-                    <p class="text-xs sm:text-sm text-white/95 font-bold leading-relaxed">الرجاء تحويل المبلغ، ثم إرسال صورة الإيصال مع رقم الطلب عبر الواتساب أو الإنستقرام لاستلام طلبك وتفعيله فوراً.</p>
-                    <div class="flex items-center justify-center gap-2 pt-1 relative z-20">
-                        <a id="wa-receipt-link" href="#" target="_blank" rel="noopener noreferrer" style="pointer-events: auto;" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer relative z-20">
-                            <i class="fa-brands fa-whatsapp text-base"></i> واتساب
-                        </a>
-                        <a id="ig-receipt-link" href="#" target="_blank" rel="noopener noreferrer" style="pointer-events: auto;" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer relative z-20">
-                            <i class="fa-brands fa-instagram text-base"></i> إنستقرام
-                        </a>
+                    <div class="flex items-center justify-center gap-2 bg-black/30 rounded-xl py-2 px-4"><strong id="generated-order-code" class="text-yellow-300 text-lg tracking-wider">LNT-00000</strong><button onclick="copyOrderCode()" class="text-xs bg-yellow-400 text-[#172554] px-2.5 py-1 rounded-lg font-bold">نسخ</button></div>
+                    <div class="flex items-center justify-center gap-2 pt-1">
+                        <a id="wa-receipt-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-base"></i> واتساب</a>
+                        <a id="ig-receipt-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-brands fa-instagram text-base"></i> إنستقرام</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Add Verified Review Modal -->
+    <!-- Review Modal -->
     <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
         <div class="navy-card rounded-3xl w-full max-w-md p-6 space-y-4 relative">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 class="text-xl font-black flex items-center gap-2">
-                    <i class="fa-solid fa-star text-yellow-300"></i>
-                    إضافة رأي (للمشترين فقط)
-                </h3>
-                <button onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <h3 class="text-xl font-black flex items-center gap-2"><i class="fa-solid fa-star text-yellow-300"></i> إضافة رأي (للمشترين فقط)</h3>
+                <button onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
             <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-white/80 mb-1">رقم الطلب (LNT-XXXXX) <span class="text-yellow-300">* مطلوب للتحقق من الشراء</span></label>
-                    <input id="rev-order-code" type="text" required placeholder="مثال: LNT-10001" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400">
+                <input id="rev-order-code" type="text" required placeholder="مثال: LNT-10001" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400">
+                <input id="rev-name" type="text" placeholder="اسمك" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400">
+                <div id="star-selector" class="flex items-center gap-2 text-2xl cursor-pointer">
+                    <i class="fa-solid fa-star text-yellow-300" data-value="1"></i><i class="fa-solid fa-star text-yellow-300" data-value="2"></i><i class="fa-solid fa-star text-yellow-300" data-value="3"></i><i class="fa-solid fa-star text-yellow-300" data-value="4"></i><i class="fa-solid fa-star text-yellow-300" data-value="5"></i>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-white/80 mb-1">الاسم</label>
-                    <input id="rev-name" type="text" placeholder="اسمك" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-white/80 mb-1">التقييم</label>
-                    <div id="star-selector" class="flex items-center gap-2 text-2xl cursor-pointer">
-                        <i class="fa-solid fa-star text-yellow-300" data-value="1"></i>
-                        <i class="fa-solid fa-star text-yellow-300" data-value="2"></i>
-                        <i class="fa-solid fa-star text-yellow-300" data-value="3"></i>
-                        <i class="fa-solid fa-star text-yellow-300" data-value="4"></i>
-                        <i class="fa-solid fa-star text-yellow-300" data-value="5"></i>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-white/80 mb-1">رأيك في المتجر</label>
-                    <textarea id="rev-comment" rows="3" placeholder="اكتب تجربتك مع متجر لينتد..." class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400"></textarea>
-                </div>
-                <!-- Inline error/status message box inside review modal -->
+                <textarea id="rev-comment" rows="3" placeholder="اكتب تجربتك مع متجر لينتد..." class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400"></textarea>
                 <div id="rev-error-box" class="hidden rounded-xl bg-rose-900/60 border border-rose-400/50 px-3.5 py-2.5 text-xs font-bold text-rose-200 leading-relaxed"></div>
             </div>
-
-            <button id="submit-review-btn" onclick="handleReviewSubmit()" class="gold-btn w-full py-3 rounded-2xl text-sm flex items-center justify-center gap-2">
-                <i class="fa-solid fa-paper-plane"></i>
-                نشر التقييم
-            </button>
+            <button id="submit-review-btn" onclick="handleReviewSubmit()" class="gold-btn w-full py-3 rounded-2xl text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> نشر التقييم</button>
         </div>
     </div>
 
-    <!-- Delete Review Verification Modal -->
+    <!-- Delete Review Modal -->
     <div id="delete-review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
         <div class="navy-card rounded-3xl w-full max-w-md p-6 space-y-4 relative">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 class="text-lg font-black flex items-center gap-2">
-                    <i class="fa-solid fa-trash-can text-rose-400"></i>
-                    حذف التقييم
-                </h3>
-                <button onclick="closeDeleteReviewModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <h3 class="text-lg font-black flex items-center gap-2"><i class="fa-solid fa-trash-can text-rose-400"></i> حذف التقييم</h3>
+                <button onclick="closeDeleteReviewModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
-                أدخل رقم الطلب المرتبط بالتقييم للتأكيد والحذف:
-            </p>
             <input id="del-rev-order-code" type="text" placeholder="مثال: LNT-332" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-yellow-400">
             <div id="del-rev-error-box" class="hidden rounded-xl bg-rose-900/60 border border-rose-400/50 px-3.5 py-2.5 text-xs font-bold text-rose-200 leading-relaxed"></div>
             <div class="flex items-center gap-2">
-                <button id="confirm-delete-review-btn" onclick="confirmDeleteReview()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-trash-can"></i>
-                    تأكيد الحذف
-                </button>
-                <button onclick="closeDeleteReviewModal()" class="px-5 py-3 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20">
-                    إلغاء
-                </button>
+                <button id="confirm-delete-review-btn" onclick="confirmDeleteReview()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-trash-can"></i> تأكيد الحذف</button>
+                <button onclick="closeDeleteReviewModal()" class="px-5 py-3 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- Floating Contact Button (outside all modals) -->
+    <!-- Floating Contact Button -->
     <div class="fixed bottom-5 right-5 left-auto z-40 flex flex-col items-end gap-2">
         <div id="contact-menu" class="hidden flex-col gap-2 mb-1">
-            <a id="float-whatsapp-link" href="#" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-full text-xs shadow-xl flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-base"></i> واتساب
-            </a>
-            <a id="float-instagram-link" href="#" target="_blank" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white font-bold px-4 py-2.5 rounded-full text-xs shadow-xl flex items-center gap-2">
-                <i class="fa-brands fa-instagram text-base"></i> إنستقرام
-            </a>
+            <a id="float-whatsapp-link" href="#" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-full text-xs shadow-xl flex items-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> واتساب</a>
+            <a id="float-instagram-link" href="#" target="_blank" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white font-bold px-4 py-2.5 rounded-full text-xs shadow-xl flex items-center gap-2"><i class="fa-brands fa-instagram text-base"></i> إنستقرام</a>
         </div>
-        <button onclick="toggleContactMenu()" class="gold-btn px-5 py-3 rounded-full text-sm flex items-center gap-2 shadow-2xl">
-            <i class="fa-solid fa-comments text-base"></i>
-            <span>تواصل معنا</span>
-        </button>
+        <button onclick="toggleContactMenu()" class="gold-btn px-5 py-3 rounded-full text-sm flex items-center gap-2 shadow-2xl"><i class="fa-solid fa-comments text-base"></i><span>تواصل معنا</span></button>
     </div>
 
-    <!-- App Logic + Supabase & Social Links Configuration -->
     <script>
-        // ==========================================
-        // إعدادات الروابط وقاعدة البيانات (عدّلها عند النشر على Vercel)
-        // ضع رابط المشروع ومفتاح anon / publishable من لوحة تحكم Supabase
-        // ==========================================
         const SUPABASE_URL = 'https://xpgycdfmwofnqqgcrzqp.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_UjAbPVu1ppl9xkL4GH0M4g_D-UkAgOq';
-
         const SOCIAL_TIKTOK = '#';
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Stage 1: Free-Drag Key into Lock -> Turn -> Drag Shutter Up with Finger/Mouse
         let shutterLockUnlocked = false;
         let shutterOpened = false;
 
         function completeLockUnlock() {
             if (shutterLockUnlocked) return;
             shutterLockUnlocked = true;
-
             const lockZone = document.getElementById('shutter-lock-zone');
             const lockIcon = document.getElementById('shutter-lock-icon');
             const keyWrap = document.getElementById('draggable-key');
             const title = document.getElementById('shutter-title');
             const hint = document.getElementById('shutter-hint');
             const liftHint = document.getElementById('shutter-lift-hint');
-
             if (lockZone) lockZone.classList.add('turning', 'ready');
             if (keyWrap) keyWrap.classList.add('unlocked-hide');
-
             setTimeout(() => {
                 if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-4xl text-emerald-300';
                 if (title) title.textContent = 'تم فتح القفل';
@@ -1289,212 +867,106 @@
             }, 280);
         }
 
-        function handleLockClickUnlock() {
-            if (!shutterLockUnlocked) completeLockUnlock();
-        }
+        function handleLockClickUnlock() { if (!shutterLockUnlocked) completeLockUnlock(); }
 
         (function initKeyDrag() {
             const keyEl = document.getElementById('draggable-key');
             const lockZone = document.getElementById('shutter-lock-zone');
             if (!keyEl || !lockZone) return;
-
-            let dragging = false;
-            let startX = 0;
-            let startY = 0;
-
+            let dragging = false, startX = 0, startY = 0;
             const onStart = (e) => {
                 if (shutterLockUnlocked) return;
-                e.stopPropagation();
-                dragging = true;
+                e.stopPropagation(); dragging = true;
                 const pt = e.touches ? e.touches[0] : e;
-                startX = pt.clientX;
-                startY = pt.clientY;
+                startX = pt.clientX; startY = pt.clientY;
                 keyEl.style.transition = 'none';
             };
-
             const onMove = (e) => {
                 if (!dragging || shutterLockUnlocked) return;
                 const pt = e.touches ? e.touches[0] : e;
-                const dx = pt.clientX - startX;
-                const dy = pt.clientY - startY;
-                keyEl.style.transform = `translate(${dx}px, ${dy}px) rotate(-24deg)`;
-
-                const keyRect = keyEl.getBoundingClientRect();
-                const lockRect = lockZone.getBoundingClientRect();
-                const overlap =
-                    keyRect.left < lockRect.right + 28 &&
-                    keyRect.right > lockRect.left - 28 &&
-                    keyRect.top < lockRect.bottom + 28 &&
-                    keyRect.bottom > lockRect.top - 28;
-
+                keyEl.style.transform = `translate(${pt.clientX - startX}px, ${pt.clientY - startY}px) rotate(-24deg)`;
+                const k = keyEl.getBoundingClientRect(), l = lockZone.getBoundingClientRect();
+                const overlap = k.left < l.right + 28 && k.right > l.left - 28 && k.top < l.bottom + 28 && k.bottom > l.top - 28;
                 lockZone.classList.toggle('ready', overlap);
-                if (overlap) {
-                    dragging = false;
-                    keyEl.style.transform = '';
-                    completeLockUnlock();
-                }
+                if (overlap) { dragging = false; keyEl.style.transform = ''; completeLockUnlock(); }
             };
-
             const onEnd = () => {
-                if (!dragging) return;
-                dragging = false;
-                keyEl.style.transition = 'transform 0.25s ease';
-                keyEl.style.transform = '';
+                if (!dragging) return; dragging = false;
+                keyEl.style.transition = 'transform 0.25s ease'; keyEl.style.transform = '';
                 lockZone.classList.remove('ready');
             };
-
-            keyEl.addEventListener('mousedown', onStart);
-            keyEl.addEventListener('touchstart', onStart, { passive: true });
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('touchmove', onMove, { passive: true });
-            window.addEventListener('mouseup', onEnd);
-            window.addEventListener('touchend', onEnd);
+            keyEl.addEventListener('mousedown', onStart); keyEl.addEventListener('touchstart', onStart, { passive: true });
+            window.addEventListener('mousemove', onMove); window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('mouseup', onEnd); window.addEventListener('touchend', onEnd);
         })();
 
         (function initShutterDragLift() {
             const overlay = document.getElementById('shutter-overlay');
             const rail = document.getElementById('shutter-bottom-rail');
             if (!overlay || !rail) return;
-
-            let dragging = false;
-            let startY = 0;
-            let currentOffset = 0;
-
+            let dragging = false, startY = 0, currentOffset = 0;
             const onStart = (e) => {
                 if (!shutterLockUnlocked || shutterOpened) return;
-                dragging = true;
-                overlay.classList.add('dragging');
-                const pt = e.touches ? e.touches[0] : e;
-                startY = pt.clientY;
+                dragging = true; overlay.classList.add('dragging');
+                startY = (e.touches ? e.touches[0] : e).clientY;
             };
-
             const onMove = (e) => {
                 if (!dragging || !shutterLockUnlocked || shutterOpened) return;
-                const pt = e.touches ? e.touches[0] : e;
-                const deltaY = Math.min(0, pt.clientY - startY);
-                currentOffset = deltaY;
+                currentOffset = Math.min(0, (e.touches ? e.touches[0] : e).clientY - startY);
                 overlay.style.transform = `translateY(${currentOffset}px)`;
             };
-
             const onEnd = () => {
-                if (!dragging) return;
-                dragging = false;
-                overlay.classList.remove('dragging');
-                const threshold = -Math.max(140, window.innerHeight * 0.28);
-                if (currentOffset <= threshold) {
-                    shutterOpened = true;
-                    overlay.style.transform = '';
-                    overlay.classList.add('shutter-open');
-                } else {
-                    currentOffset = 0;
-                    overlay.style.transform = 'translateY(0px)';
-                }
+                if (!dragging) return; dragging = false; overlay.classList.remove('dragging');
+                if (currentOffset <= -Math.max(140, window.innerHeight * 0.28)) {
+                    shutterOpened = true; overlay.style.transform = ''; overlay.classList.add('shutter-open');
+                } else { currentOffset = 0; overlay.style.transform = 'translateY(0px)'; }
             };
-
-            rail.addEventListener('mousedown', onStart);
-            rail.addEventListener('touchstart', onStart, { passive: true });
-            overlay.addEventListener('touchstart', (e) => {
-                if (shutterLockUnlocked && !shutterOpened && e.target === overlay) onStart(e);
-            }, { passive: true });
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('touchmove', onMove, { passive: true });
-            window.addEventListener('mouseup', onEnd);
-            window.addEventListener('touchend', onEnd);
+            rail.addEventListener('mousedown', onStart); rail.addEventListener('touchstart', onStart, { passive: true });
+            overlay.addEventListener('touchstart', (e) => { if (shutterLockUnlocked && !shutterOpened && e.target === overlay) onStart(e); }, { passive: true });
+            window.addEventListener('mousemove', onMove); window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('mouseup', onEnd); window.addEventListener('touchend', onEnd);
         })();
 
-        // Stage 2: Realistic Hanging Bulb + Bead Pull Chain + Radial Reveal
-        let storeLightTriggered = false;
-        let roomLightIsOn = true;
-
+        let storeLightTriggered = false, roomLightIsOn = true;
         function syncLightToggleIcon() {
             const icon = document.getElementById('light-toggle-icon');
-            if (!icon) return;
-            icon.className = roomLightIsOn
-                ? 'fa-solid fa-lightbulb text-[#FACC15] text-base'
-                : 'fa-regular fa-lightbulb text-white/65 text-base';
+            if (icon) icon.className = roomLightIsOn ? 'fa-solid fa-lightbulb text-[#FACC15] text-base' : 'fa-regular fa-lightbulb text-white/65 text-base';
         }
-
         function turnOnStoreLight() {
             const overlay = document.getElementById('dark-overlay');
-            roomLightIsOn = true;
-            document.body.classList.remove('room-lights-off');
-            syncLightToggleIcon();
-
+            roomLightIsOn = true; document.body.classList.remove('room-lights-off'); syncLightToggleIcon();
             if (!overlay) return;
-            overlay.classList.remove('light-on');
-            overlay.classList.add('light-revealing');
-            storeLightTriggered = true;
-            setTimeout(() => {
-                if (roomLightIsOn) overlay.classList.add('light-on');
-            }, 1300);
+            overlay.classList.remove('light-on'); overlay.classList.add('light-revealing'); storeLightTriggered = true;
+            setTimeout(() => { if (roomLightIsOn) overlay.classList.add('light-on'); }, 1300);
         }
-
         function toggleStoreLight() {
             const overlay = document.getElementById('dark-overlay');
             if (roomLightIsOn) {
-                roomLightIsOn = false;
-                storeLightTriggered = false;
-                document.body.classList.add('room-lights-off');
-                if (overlay) {
-                    overlay.classList.remove('light-on', 'light-revealing');
-                }
-                syncLightToggleIcon();
-                showToast('تم إطفاء النور');
-            } else {
-                turnOnStoreLight();
-                showToast('تم تشغيل النور');
-            }
+                roomLightIsOn = false; storeLightTriggered = false; document.body.classList.add('room-lights-off');
+                if (overlay) overlay.classList.remove('light-on', 'light-revealing');
+                syncLightToggleIcon(); showToast('تم إطفاء النور');
+            } else { turnOnStoreLight(); showToast('تم تشغيل النور'); }
         }
-
         (function initPullChain() {
-            const knob = document.getElementById('pull-chain-knob');
-            const line = document.getElementById('pull-chain-line');
+            const knob = document.getElementById('pull-chain-knob'), line = document.getElementById('pull-chain-line');
             if (!knob || !line) return;
-
-            let startY = null;
-            let pulled = false;
-
-            const onStart = (e) => {
-                e.stopPropagation();
-                const pt = e.touches ? e.touches[0] : e;
-                startY = pt.clientY;
-                pulled = false;
-            };
-
+            let startY = null, pulled = false;
+            const onStart = (e) => { e.stopPropagation(); startY = (e.touches ? e.touches[0] : e).clientY; pulled = false; };
             const onMove = (e) => {
                 if (startY === null || storeLightTriggered) return;
-                const pt = e.touches ? e.touches[0] : e;
-                const dy = Math.max(0, Math.min(78, pt.clientY - startY));
+                const dy = Math.max(0, Math.min(78, (e.touches ? e.touches[0] : e).clientY - startY));
                 line.style.height = (92 + dy) + 'px';
-                if (dy >= 34 && !pulled) {
-                    pulled = true;
-                    turnOnStoreLight();
-                }
+                if (dy >= 34 && !pulled) { pulled = true; turnOnStoreLight(); }
             };
-
-            const onEnd = () => {
-                startY = null;
-                line.style.height = '92px';
-            };
-
-            knob.addEventListener('mousedown', onStart);
-            knob.addEventListener('touchstart', onStart, { passive: true });
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('touchmove', onMove, { passive: true });
-            window.addEventListener('mouseup', onEnd);
-            window.addEventListener('touchend', onEnd);
+            const onEnd = () => { startY = null; line.style.height = '92px'; };
+            knob.addEventListener('mousedown', onStart); knob.addEventListener('touchstart', onStart, { passive: true });
+            window.addEventListener('mousemove', onMove); window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('mouseup', onEnd); window.addEventListener('touchend', onEnd);
         })();
 
         let supabaseClient = null;
-        try {
-            if (window.supabase && SUPABASE_URL.startsWith('http')) {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-            }
-        } catch (err) {
-            console.warn('Supabase init warning:', err);
-        }
+        try { if (window.supabase && SUPABASE_URL.startsWith('http')) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (_) {}
 
-        // Apply social link constants
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('social-tiktok-link').href = SOCIAL_TIKTOK;
             document.getElementById('social-instagram-link').href = SOCIAL_INSTAGRAM;
@@ -1505,474 +977,108 @@
             document.getElementById('ig-receipt-link').href = SOCIAL_INSTAGRAM;
             const defaultSubBtn = document.getElementById('filter-subscriptions');
             if (defaultSubBtn) filterProducts('subscriptions', defaultSubBtn);
-            syncLightToggleIcon();
-            loadSupabaseReviews();
+            syncLightToggleIcon(); loadSupabaseReviews();
         });
 
-        // Toast notification (replaces alert)
         function showToast(msg, isError = false) {
             const toast = document.getElementById('toast');
-            const text = document.getElementById('toast-text');
-            const icon = document.getElementById('toast-icon');
-            text.textContent = msg;
-            icon.className = isError
-                ? 'fa-solid fa-circle-exclamation text-rose-400'
-                : 'fa-solid fa-circle-check text-yellow-400';
+            document.getElementById('toast-text').textContent = msg;
+            document.getElementById('toast-icon').className = isError ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-yellow-400';
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 3200);
         }
-
-        // Copy helper (iFrame safe)
         function copyText(text) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('تم النسخ بنجاح');
+            const temp = document.createElement('textarea'); temp.value = text; document.body.appendChild(temp);
+            temp.select(); document.execCommand('copy'); document.body.removeChild(temp); showToast('تم النسخ بنجاح');
         }
+        function copyOrderCode() { copyText(document.getElementById('generated-order-code').textContent); }
 
-        function copyOrderCode() {
-            const code = document.getElementById('generated-order-code').textContent;
-            copyText(code);
-        }
-
-        // Shopping Cart State & Functions
         let cart = [];
-
         function addToCart(name, price) {
-            const existing = cart.find(item => item.name === name);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ name, price, qty: 1 });
-            }
-            updateCartUI();
-            showToast('تمت الإضافة للسلة');
+            const existing = cart.find(i => i.name === name);
+            if (existing) existing.qty += 1; else cart.push({ name, price, qty: 1 });
+            updateCartUI(); showToast('تمت الإضافة للسلة');
         }
-
         function changeQty(index, delta) {
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) cart.splice(index, 1);
-            updateCartUI();
+            cart[index].qty += delta; if (cart[index].qty <= 0) cart.splice(index, 1); updateCartUI();
         }
-
         function updateCartUI() {
-            const badge = document.getElementById('cart-badge');
-            const itemsDiv = document.getElementById('cart-items');
-            const totalSpan = document.getElementById('cart-total');
-            const checkoutTotalSpan = document.getElementById('checkout-total');
-
-            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-            badge.textContent = totalQty;
-            totalSpan.textContent = totalPrice;
-            if (checkoutTotalSpan) checkoutTotalSpan.textContent = totalPrice;
-
-            if (cart.length === 0) {
-                itemsDiv.innerHTML = '<p class="text-center text-white/70 py-4">السلة فارغة حالياً</p>';
-                return;
-            }
-
-            itemsDiv.innerHTML = cart.map((item, idx) => `
-                <div class="flex items-center justify-between bg-white/10 rounded-2xl p-3">
-                    <div>
-                        <div class="font-bold">${item.name}</div>
-                        <div class="text-xs text-yellow-300">${item.price} ريال</div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 font-bold">-</button>
-                        <span class="font-bold w-5 text-center">${item.qty}</span>
-                        <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-yellow-400 text-[#172554] font-bold">+</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function openCart() {
-            backToCartStep();
-            document.getElementById('cart-modal').classList.remove('hidden');
-            document.getElementById('cart-modal').classList.add('flex');
-        }
-        function closeCart() {
-            document.getElementById('cart-modal').classList.add('hidden');
-            document.getElementById('cart-modal').classList.remove('flex');
-        }
-        function goToCheckoutStep() {
-            if (cart.length === 0) {
-                showToast('السلة فارغة، أضف باقة أولاً', true);
-                return;
-            }
-            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0), totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = totalPrice;
             document.getElementById('checkout-total').textContent = totalPrice;
-            document.getElementById('cart-step-1').classList.add('hidden');
-            document.getElementById('cart-step-2').classList.remove('hidden');
-            document.getElementById('cart-modal-title').innerHTML = '<i class="fa-solid fa-credit-card text-yellow-300"></i><span>إتمام الشراء</span>';
+            const itemsDiv = document.getElementById('cart-items');
+            if (!cart.length) { itemsDiv.innerHTML = '<p class="text-center text-white/70 py-4">السلة فارغة حالياً</p>'; return; }
+            itemsDiv.innerHTML = cart.map((item, idx) => `<div class="flex items-center justify-between bg-white/10 rounded-2xl p-3"><div><div class="font-bold">${item.name}</div><div class="text-xs text-yellow-300">${item.price} ريال</div></div><div class="flex items-center gap-2"><button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 font-bold">-</button><span class="font-bold w-5 text-center">${item.qty}</span><button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-yellow-400 text-[#172554] font-bold">+</button></div></div>`).join('');
+        }
+        function openCart() { backToCartStep(); document.getElementById('cart-modal').classList.remove('hidden'); document.getElementById('cart-modal').classList.add('flex'); }
+        function closeCart() { document.getElementById('cart-modal').classList.add('hidden'); document.getElementById('cart-modal').classList.remove('flex'); }
+        function goToCheckoutStep() {
+            if (!cart.length) { showToast('السلة فارغة، أضف باقة أولاً', true); return; }
+            document.getElementById('cart-step-1').classList.add('hidden'); document.getElementById('cart-step-2').classList.remove('hidden');
         }
         function backToCartStep() {
-            document.getElementById('cart-step-2').classList.add('hidden');
-            document.getElementById('cart-step-1').classList.remove('hidden');
-            document.getElementById('cart-modal-title').innerHTML = '<i class="fa-solid fa-cart-shopping text-yellow-300"></i><span>سلة التسوق</span>';
+            document.getElementById('cart-step-2').classList.add('hidden'); document.getElementById('cart-step-1').classList.remove('hidden');
         }
-
-        // Save Order to Supabase (matching public.orders schema: order_code, customer_name, customer_phone)
-        async function saveOrderToSupabase(orderCode, customerName, customerPhone, items, total) {
-            if (!supabaseClient) return false;
-            const { error } = await supabaseClient.from('orders').insert([{
-                order_code: orderCode,
-                customer_name: customerName,
-                customer_phone: customerPhone
-            }]);
-            if (error) {
-                console.error('خطأ في حفظ الطلب:', error.message);
-                return false;
-            }
-            return true;
-        }
-
         async function confirmOrder() {
-            if (cart.length === 0) {
-                showToast('السلة فارغة، أضف باقة أولاً', true);
-                return;
-            }
-            const name = document.getElementById('cust-name').value.trim();
-            const phone = document.getElementById('cust-phone').value.trim();
-            if (!name || !phone) {
-                showToast('الرجاء كتابة الاسم ورقم الجوال', true);
-                return;
-            }
-
-            const btn = document.getElementById('confirm-order-btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري تأكيد الطلب...';
-
-            const timePart = String(Date.now()).slice(-3);
-            const randPart = String(Math.floor(10 + Math.random() * 90));
-            const orderCode = 'LNT-' + timePart + randPart;
-            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-
-            await saveOrderToSupabase(orderCode, name, phone, cart, total);
-
+            if (!cart.length) { showToast('السلة فارغة، أضف باقة أولاً', true); return; }
+            const name = document.getElementById('cust-name').value.trim(), phone = document.getElementById('cust-phone').value.trim();
+            if (!name || !phone) { showToast('الرجاء كتابة الاسم ورقم الجوال', true); return; }
+            const orderCode = 'LNT-' + String(Date.now()).slice(-3) + String(Math.floor(10 + Math.random() * 90));
+            if (supabaseClient) await supabaseClient.from('orders').insert([{ order_code: orderCode, customer_name: name, customer_phone: phone }]);
             document.getElementById('generated-order-code').textContent = orderCode;
-
-            // Dynamic clickable links for WhatsApp (with pre-filled order code) and Instagram
-            const waBase = 'https://wa.me/' + '966573082636';
-            const waMessage = `مرحباً، هذا رقم طلبي: ${orderCode} وسأرسل صورة الإيصال لتفعيل الاشتراك`;
-            const waLink = document.getElementById('wa-receipt-link');
-            const igLink = document.getElementById('ig-receipt-link');
-            if (waLink) waLink.href = `${waBase}?text=${encodeURIComponent(waMessage)}`;
-            if (igLink) igLink.href = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
-
+            document.getElementById('wa-receipt-link').href = `https://wa.me/966573082636?text=${encodeURIComponent(`مرحباً، هذا رقم طلبي: ${orderCode} وسأرسل صورة الإيصال لتفعيل الاشتراك`)}`;
             document.getElementById('order-success-box').classList.remove('hidden');
-
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> تأكيد الطلب';
             showToast('تم إنشاء الطلب بنجاح: ' + orderCode);
         }
 
-        // Reviews Modal & Supabase Integration
-        let selectedRating = 5;
-        let pendingDeleteReviewId = null;
-
-        document.querySelectorAll('#star-selector i').forEach(star => {
-            star.addEventListener('click', () => {
-                selectedRating = Number(star.getAttribute('data-value'));
-                document.querySelectorAll('#star-selector i').forEach(s => {
-                    s.classList.toggle('text-yellow-300', Number(s.getAttribute('data-value')) <= selectedRating);
-                    s.classList.toggle('text-white/30', Number(s.getAttribute('data-value')) > selectedRating);
-                });
-            });
-        });
-
-        function openReviewModal() {
-            const errBox = document.getElementById('rev-error-box');
-            if (errBox) {
-                errBox.textContent = '';
-                errBox.classList.add('hidden');
-            }
-            document.getElementById('review-modal').classList.remove('hidden');
-            document.getElementById('review-modal').classList.add('flex');
-        }
-        function closeReviewModal() {
-            document.getElementById('review-modal').classList.add('hidden');
-            document.getElementById('review-modal').classList.remove('flex');
-        }
-
-        function openDeleteReviewModal(reviewId) {
-            pendingDeleteReviewId = reviewId;
-            const input = document.getElementById('del-rev-order-code');
-            const errBox = document.getElementById('del-rev-error-box');
-            if (input) input.value = '';
-            if (errBox) {
-                errBox.textContent = '';
-                errBox.classList.add('hidden');
-            }
-            document.getElementById('delete-review-modal').classList.remove('hidden');
-            document.getElementById('delete-review-modal').classList.add('flex');
-        }
-        function closeDeleteReviewModal() {
-            pendingDeleteReviewId = null;
-            document.getElementById('delete-review-modal').classList.add('hidden');
-            document.getElementById('delete-review-modal').classList.remove('flex');
-        }
-
-        async function confirmDeleteReview() {
-            const errBox = document.getElementById('del-rev-error-box');
-            const codeInput = document.getElementById('del-rev-order-code');
-            const cleanCode = (codeInput ? codeInput.value : '').trim().toUpperCase();
-
-            if (!cleanCode) {
-                if (errBox) {
-                    errBox.textContent = 'الرجاء إدخال رقم الطلب.';
-                    errBox.classList.remove('hidden');
-                }
-                return;
-            }
-            if (!supabaseClient || !pendingDeleteReviewId) {
-                showToast('تعذر الاتصال بقاعدة البيانات', true);
-                return;
-            }
-
-            const btn = document.getElementById('confirm-delete-review-btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحذف...';
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from('reviews')
-                    .delete()
-                    .eq('id', pendingDeleteReviewId)
-                    .eq('order_code', cleanCode)
-                    .select('id');
-
-                if (error) {
-                    if (errBox) {
-                        errBox.textContent = 'تعذّر حذف التقييم: ' + error.message;
-                        errBox.classList.remove('hidden');
-                    }
-                    showToast('تعذّر حذف التقييم', true);
-                    return;
-                }
-
-                if (!Array.isArray(data) || data.length === 0) {
-                    if (errBox) {
-                        errBox.textContent = 'رقم الطلب غير مطابق لهذا التقييم.';
-                        errBox.classList.remove('hidden');
-                    }
-                    return;
-                }
-
-                showToast('تم حذف التقييم بنجاح.');
-                closeDeleteReviewModal();
-                await loadSupabaseReviews();
-            } catch (err) {
-                if (errBox) {
-                    errBox.textContent = 'حدث خطأ غير متوقع، حاول مرة أخرى.';
-                    errBox.classList.remove('hidden');
-                }
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> تأكيد الحذف';
-            }
-        }
-
-        function showReviewError(msg) {
-            const errBox = document.getElementById('rev-error-box');
-            if (errBox) {
-                errBox.textContent = msg;
-                errBox.classList.remove('hidden');
-            }
-            showToast(msg, true);
-        }
-
-        function clearReviewError() {
-            const errBox = document.getElementById('rev-error-box');
-            if (errBox) {
-                errBox.textContent = '';
-                errBox.classList.add('hidden');
-            }
-        }
-
-        function clearReviewForm() {
-            document.getElementById('rev-order-code').value = '';
-            document.getElementById('rev-name').value = '';
-            document.getElementById('rev-comment').value = '';
-            selectedRating = 5;
+        let selectedRating = 5, pendingDeleteReviewId = null;
+        document.querySelectorAll('#star-selector i').forEach(star => star.addEventListener('click', () => {
+            selectedRating = Number(star.getAttribute('data-value'));
             document.querySelectorAll('#star-selector i').forEach(s => {
-                s.classList.add('text-yellow-300');
-                s.classList.remove('text-white/30');
+                s.classList.toggle('text-yellow-300', Number(s.getAttribute('data-value')) <= selectedRating);
+                s.classList.toggle('text-white/30', Number(s.getAttribute('data-value')) > selectedRating);
             });
+        }));
+        function openReviewModal() { document.getElementById('review-modal').classList.remove('hidden'); document.getElementById('review-modal').classList.add('flex'); }
+        function closeReviewModal() { document.getElementById('review-modal').classList.add('hidden'); document.getElementById('review-modal').classList.remove('flex'); }
+        function openDeleteReviewModal(id) { pendingDeleteReviewId = id; document.getElementById('delete-review-modal').classList.remove('hidden'); document.getElementById('delete-review-modal').classList.add('flex'); }
+        function closeDeleteReviewModal() { pendingDeleteReviewId = null; document.getElementById('delete-review-modal').classList.add('hidden'); document.getElementById('delete-review-modal').classList.remove('flex'); }
+        async function confirmDeleteReview() {
+            const cleanCode = document.getElementById('del-rev-order-code').value.trim().toUpperCase();
+            if (!supabaseClient || !pendingDeleteReviewId || !cleanCode) return;
+            const { data } = await supabaseClient.from('reviews').delete().eq('id', pendingDeleteReviewId).eq('order_code', cleanCode).select('id');
+            if (!data?.length) { showToast('رقم الطلب غير مطابق', true); return; }
+            closeDeleteReviewModal(); await loadSupabaseReviews(); showToast('تم حذف التقييم بنجاح.');
         }
-
         async function loadSupabaseReviews() {
             if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from('reviews')
-                    .select('id, customer_name, comment, rating, created_at, verified')
-                    .eq('verified', true)
-                    .order('created_at', { ascending: false });
-
-                if (error) {
-                    console.error('Supabase reviews error:', error.message);
-                    return;
-                }
-
-                const container = document.getElementById('reviews-list');
-                if (!container) return;
-
-                // Remove previously loaded dynamic reviews before re-rendering
-                container.querySelectorAll('.dynamic-review-card').forEach(el => el.remove());
-                if (!Array.isArray(data) || data.length === 0) return;
-
-                data.forEach(rev => {
-                    const ratingNum = Math.max(1, Math.min(5, Number(rev.rating) || 5));
-                    const starsHtml = Array.from({ length: 5 }, (_, i) =>
-                        `<i class="fa-solid fa-star ${i < ratingNum ? 'text-yellow-300' : 'text-white/30'}"></i>`
-                    ).join('');
-
-                    const card = document.createElement('div');
-                    card.className = 'dynamic-review-card navy-card rounded-3xl p-5 space-y-3';
-
-                    const starsDiv = document.createElement('div');
-                    starsDiv.className = 'flex items-center gap-1 text-sm';
-                    starsDiv.innerHTML = starsHtml;
-
-                    const commentP = document.createElement('p');
-                    commentP.className = 'text-sm sm:text-base leading-relaxed text-white/95';
-                    commentP.textContent = `"${rev.comment || ''}"`;
-
-                    const footerDiv = document.createElement('div');
-                    footerDiv.className = 'pt-2 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap';
-
-                    const nameSpan = document.createElement('span');
-                    nameSpan.className = 'text-yellow-300 font-bold text-sm';
-                    nameSpan.textContent = `– ${rev.customer_name || 'عميل'}`;
-
-                    const actionsDiv = document.createElement('div');
-                    actionsDiv.className = 'flex items-center gap-2';
-
-                    const badgeSpan = document.createElement('span');
-                    badgeSpan.className = 'text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-bold';
-                    badgeSpan.textContent = 'مشتري موثق ✓';
-
-                    const delBtn = document.createElement('button');
-                    delBtn.type = 'button';
-                    delBtn.className = 'text-[11px] bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 px-2.5 py-0.5 rounded-full font-bold transition';
-                    delBtn.textContent = 'حذف تقييمي';
-                    delBtn.onclick = () => openDeleteReviewModal(rev.id);
-
-                    actionsDiv.append(badgeSpan, delBtn);
-                    footerDiv.append(nameSpan, actionsDiv);
-                    card.append(starsDiv, commentP, footerDiv);
-                    container.prepend(card);
-                });
-            } catch (err) {
-                console.error('loadSupabaseReviews exception:', err);
-            }
+            const { data } = await supabaseClient.from('reviews').select('id, customer_name, comment, rating').eq('verified', true).order('created_at', { ascending: false });
+            const container = document.getElementById('reviews-list');
+            container.querySelectorAll('.dynamic-review-card').forEach(el => el.remove());
+            (data || []).forEach(rev => {
+                const card = document.createElement('div');
+                card.className = 'dynamic-review-card navy-card rounded-3xl p-5 space-y-3';
+                card.innerHTML = `<div class="flex items-center gap-1 text-yellow-300 text-sm">${'<i class="fa-solid fa-star"></i>'.repeat(Number(rev.rating) || 5)}</div><p class="text-sm sm:text-base leading-relaxed text-white/95">"${rev.comment || ''}"</p><div class="pt-2 border-t border-white/10 flex items-center justify-between"><span class="text-yellow-300 font-bold text-sm">– ${rev.customer_name || 'عميل'}</span><button type="button" onclick="openDeleteReviewModal('${rev.id}')" class="text-[11px] bg-rose-500/20 text-rose-200 border border-rose-400/40 px-2.5 py-0.5 rounded-full font-bold">حذف تقييمي</button></div>`;
+                container.prepend(card);
+            });
         }
-
-        async function submitVerifiedReview(orderNum, name, rating, comment) {
-            clearReviewError();
-            const cleanCode = orderNum.trim().toUpperCase();
-            if (!cleanCode.startsWith('LNT-')) {
-                showReviewError('رقم الطلب يجب أن يبدأ بـ LNT-');
-                return false;
-            }
-            if (!supabaseClient) {
-                showReviewError('تعذر الاتصال بقاعدة البيانات');
-                return false;
-            }
-
-            try {
-                const { data: orderRow, error: orderErr } = await supabaseClient
-                    .from('orders')
-                    .select('order_code')
-                    .eq('order_code', cleanCode)
-                    .maybeSingle();
-
-                if (orderErr || !orderRow) {
-                    showReviewError('رقم الطلب غير صحيح أو غير موجود.');
-                    return false;
-                }
-
-                const { error: insertErr } = await supabaseClient
-                    .from('reviews')
-                    .insert([{
-                        order_code: cleanCode,
-                        customer_name: name.trim(),
-                        rating: Number(rating),
-                        comment: comment.trim(),
-                        verified: true
-                    }]);
-
-                if (insertErr) {
-                    showReviewError('الخطأ من قاعدة البيانات: ' + insertErr.message);
-                    return false;
-                }
-
-                showToast('شكراً لك! تم إضافة تقييمك بنجاح.');
-                clearReviewForm();
-                closeReviewModal();
-                await loadSupabaseReviews();
-                return true;
-            } catch (err) {
-                showReviewError('حدث خطأ غير متوقع، حاول مرة أخرى.');
-                return false;
-            }
-        }
-
         async function handleReviewSubmit() {
-            const code = document.getElementById('rev-order-code').value.trim();
-            const name = document.getElementById('rev-name').value.trim();
-            const comment = document.getElementById('rev-comment').value.trim();
-
-            if (!code || !name || !comment) {
-                showReviewError('الرجاء تعبئة جميع الحقول');
-                return;
-            }
-
-            const btn = document.getElementById('submit-review-btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
-
-            await submitVerifiedReview(code, name, selectedRating, comment);
-
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> نشر التقييم';
+            const code = document.getElementById('rev-order-code').value.trim().toUpperCase(), name = document.getElementById('rev-name').value.trim(), comment = document.getElementById('rev-comment').value.trim();
+            if (!code.startsWith('LNT-') || !name || !comment || !supabaseClient) { showToast('تحقق من البيانات', true); return; }
+            const { data: orderRow } = await supabaseClient.from('orders').select('order_code').eq('order_code', code).maybeSingle();
+            if (!orderRow) { showToast('رقم الطلب غير صحيح', true); return; }
+            await supabaseClient.from('reviews').insert([{ order_code: code, customer_name: name, rating: selectedRating, comment, verified: true }]);
+            closeReviewModal(); await loadSupabaseReviews(); showToast('تم إضافة تقييمك بنجاح.');
         }
-
-        // Filter Products & Apps
         function filterProducts(category, btnEl) {
-            document.querySelectorAll('.filter-btn').forEach(b => {
-                b.className = 'filter-btn bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-2 rounded-full text-xs sm:text-sm transition';
-            });
+            document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-2 rounded-full text-xs sm:text-sm transition');
             btnEl.className = 'filter-btn gold-btn px-5 py-2 rounded-full text-xs sm:text-sm';
-
-            document.querySelectorAll('.product-card').forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+            document.querySelectorAll('.product-card').forEach(card => card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none');
         }
-
-        function activateAppsFilter() {
-            const btn = document.getElementById('filter-apps');
-            if (btn) filterProducts('apps', btn);
-        }
-
-        function toggleFaq(el) {
-            el.classList.toggle('active');
-        }
-
-        function toggleContactMenu() {
-            const menu = document.getElementById('contact-menu');
-            menu.classList.toggle('hidden');
-            menu.classList.toggle('flex');
-        }
+        function activateAppsFilter() { filterProducts('apps', document.getElementById('filter-apps')); }
+        function toggleFaq(el) { el.classList.toggle('active'); }
+        function toggleContactMenu() { const m = document.getElementById('contact-menu'); m.classList.toggle('hidden'); m.classList.toggle('flex'); }
     </script>
 </body>
 </html>
