@@ -85,9 +85,75 @@
         #toast.show {
             transform: translateX(-50%) translateY(0);
         }
+        /* Light Bulb Overlay */
+        #dark-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            background: rgba(2, 6, 23, 0.90);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+        #dark-overlay.light-on {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .lamp-wire {
+            width: 3px;
+            height: 110px;
+            background: linear-gradient(to bottom, #64748b, #cbd5e1);
+        }
+        .lamp-bulb-btn {
+            width: 82px;
+            height: 82px;
+            border-radius: 9999px;
+            background: #1e293b;
+            border: 3px solid rgba(250, 204, 21, 0.55);
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
+            animation: lampPulse 2s infinite ease-in-out;
+        }
+        .lamp-bulb-btn:hover {
+            transform: scale(1.06);
+            border-color: #FACC15;
+            color: #FACC15;
+        }
+        #dark-overlay.light-on .lamp-bulb-btn {
+            background: #FACC15;
+            color: #172554;
+            border-color: #FEF08A;
+            box-shadow: 0 0 60px rgba(250, 204, 21, 0.95), 0 0 120px rgba(250, 204, 21, 0.65);
+            animation: none;
+        }
+        @keyframes lampPulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(250, 204, 21, 0.18); }
+            50% { box-shadow: 0 0 38px rgba(250, 204, 21, 0.55); }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+    <!-- Dark Overlay with Hanging Light Bulb -->
+    <div id="dark-overlay" aria-label="شاشة الإضاءة">
+        <div class="lamp-wire"></div>
+        <button id="lamp-toggle-btn" onclick="turnOnStoreLight()" class="lamp-bulb-btn" aria-label="تشغيل اللمبة">
+            <i class="fa-solid fa-lightbulb"></i>
+        </button>
+        <p class="mt-5 text-yellow-300 font-extrabold text-sm sm:text-base tracking-wide text-center px-4">
+            اضغط على اللمبة لتشغيل المتجر 💡
+        </p>
+    </div>
 
     <!-- Toast Message Box (replaces alert) -->
     <div id="toast" class="px-5 py-3 rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2 bg-slate-900 text-white border border-yellow-400">
@@ -880,6 +946,16 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
+        // Light Bulb Intro Logic
+        function turnOnStoreLight() {
+            const overlay = document.getElementById('dark-overlay');
+            if (!overlay) return;
+            overlay.classList.add('light-on');
+            try {
+                localStorage.setItem('linted_light_on', '1');
+            } catch (e) {}
+        }
+
         let supabaseClient = null;
         try {
             if (window.supabase && SUPABASE_URL.startsWith('http')) {
@@ -891,6 +967,12 @@
 
         // Apply social link constants
         document.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (localStorage.getItem('linted_light_on') === '1') {
+                    const overlay = document.getElementById('dark-overlay');
+                    if (overlay) overlay.classList.add('light-on');
+                }
+            } catch (e) {}
             document.getElementById('social-tiktok-link').href = SOCIAL_TIKTOK;
             document.getElementById('social-instagram-link').href = SOCIAL_INSTAGRAM;
             document.getElementById('social-whatsapp-link').href = SOCIAL_WHATSAPP;
