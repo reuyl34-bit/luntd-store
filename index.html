@@ -90,7 +90,7 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* Stage 1: Interactive Shop Shutter Gate */
+        /* Stage 1: Interactive Shop Shutter Gate + Spray Graffiti */
         #shutter-overlay {
             position: fixed;
             inset: 0;
@@ -110,6 +110,7 @@
             padding: 24px;
             touch-action: none;
             user-select: none;
+            overflow: hidden;
             box-shadow: inset 0 -24px 50px rgba(0, 0, 0, 0.75);
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
         }
@@ -121,35 +122,64 @@
             opacity: 0.98;
             pointer-events: none;
         }
+        .graffiti-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .spray-tag {
+            position: absolute;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            text-shadow:
+                0 0 10px currentColor,
+                2px 2px 0 rgba(0, 0, 0, 0.65);
+            opacity: 0.86;
+            white-space: nowrap;
+        }
+        .spray-tag::after {
+            content: "";
+            position: absolute;
+            inset: -6px -10px;
+            background: radial-gradient(circle, currentColor 0%, transparent 72%);
+            opacity: 0.16;
+            pointer-events: none;
+        }
         .shutter-bottom-rail {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            height: 36px;
+            height: 38px;
             background: linear-gradient(to bottom, #94a3b8, #334155 45%, #0f172a);
             border-top: 2px solid #cbd5e1;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: ns-resize;
+            z-index: 4;
         }
         .shutter-pull-grip {
-            width: 84px;
+            width: 90px;
             height: 8px;
             border-radius: 9999px;
-            background: rgba(250, 204, 21, 0.85);
-            box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+            background: rgba(250, 204, 21, 0.9);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
         }
         .shutter-lock-card {
-            background: rgba(15, 23, 42, 0.94);
-            border: 2px solid rgba(250, 204, 21, 0.55);
+            position: relative;
+            z-index: 3;
+            background: rgba(15, 23, 42, 0.92);
+            border: 2px solid rgba(250, 204, 21, 0.6);
             border-radius: 28px;
-            padding: 26px 22px;
-            max-width: 400px;
+            padding: 24px 20px;
+            max-width: 410px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
         }
         .lock-zone {
             position: relative;
@@ -158,7 +188,7 @@
             margin: 0 auto;
             border-radius: 24px;
             background: rgba(250, 204, 21, 0.12);
-            border: 2px dashed rgba(250, 204, 21, 0.45);
+            border: 2px dashed rgba(250, 204, 21, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -166,8 +196,8 @@
         }
         .lock-zone.ready {
             border-color: #4ade80;
-            background: rgba(74, 222, 128, 0.18);
-            transform: scale(1.06);
+            background: rgba(74, 222, 128, 0.2);
+            transform: scale(1.08);
         }
         .lock-zone.turning {
             animation: lockTurn 0.65s ease;
@@ -177,26 +207,27 @@
             45% { transform: rotate(-55deg) scale(1.1); }
             100% { transform: rotate(0deg); }
         }
-        .draggable-key-wrap {
+        .free-key-handle {
+            position: relative;
+            z-index: 10;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
-            padding: 12px 20px;
+            padding: 13px 22px;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #fde047, #eab308);
+            background: linear-gradient(135deg, #fef08a, #eab308 65%, #ca8a04);
             color: #0f172a;
             font-weight: 900;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             cursor: grab;
             touch-action: none;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-            transition: transform 0.15s ease, opacity 0.35s ease;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+            border: 2px solid rgba(255, 255, 255, 0.45);
         }
-        .draggable-key-wrap:active {
+        .free-key-handle:active {
             cursor: grabbing;
         }
-        .draggable-key-wrap.unlocked-hide {
+        .free-key-handle.unlocked-hide {
             opacity: 0;
             pointer-events: none;
         }
@@ -328,8 +359,17 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Stage 1: Interactive Shop Shutter Gate (Drag Key -> Turn Lock -> Drag Shutter Up) -->
+    <!-- Stage 1: Interactive Shop Shutter Gate with Multi-Color Spray Graffiti -->
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
+        <div class="graffiti-layer" aria-hidden="true">
+            <span class="spray-tag text-rose-400 text-base sm:text-xl" style="top: 8%; right: 6%; transform: rotate(-9deg);">وطن لا نحميه لا نستحق العيش فيه</span>
+            <span class="spray-tag text-amber-300 text-sm sm:text-base" style="top: 18%; left: 7%; transform: rotate(8deg);">أبو فهد • كيان • صقر</span>
+            <span class="spray-tag text-cyan-300 text-xs sm:text-sm" style="top: 29%; right: 10%; transform: rotate(-5deg);">يا ليل خبرني عن اللي راح</span>
+            <span class="spray-tag text-fuchsia-400 text-sm sm:text-lg" style="bottom: 19%; right: 5%; transform: rotate(-7deg);">انتبهو من عامل المتجر يضرب الزباين بعصايا</span>
+            <span class="spray-tag text-lime-300 text-xs sm:text-sm" style="bottom: 11%; left: 9%; transform: rotate(6deg);">حارة 9 • عيال الحارة هنا</span>
+            <span class="spray-tag text-orange-400 text-xs sm:text-sm" style="top: 66%; left: 5%; transform: rotate(-11deg);">نواف • طلال • ريم</span>
+        </div>
+
         <div class="shutter-lock-card space-y-5">
             <div id="shutter-lock-zone" class="lock-zone" onclick="handleLockClickUnlock()">
                 <i id="shutter-lock-icon" class="fa-solid fa-lock text-4xl text-yellow-300"></i>
@@ -344,9 +384,9 @@
             </div>
 
             <div id="key-drag-area" class="pt-1 flex justify-center">
-                <div id="draggable-key" class="draggable-key-wrap" role="button" tabindex="0" aria-label="اسحب المفتاح إلى القفل">
+                <div id="draggable-key" class="free-key-handle" role="button" tabindex="0" aria-label="اسحب المفتاح إلى القفل">
                     <i class="fa-solid fa-key text-lg"></i>
-                    <span>اسحب المفتاح إلى القفل</span>
+                    <span>اسحب المفتاح</span>
                 </div>
             </div>
 
@@ -1223,7 +1263,7 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Stage 1: Drag Key into Lock -> Turn -> Drag Shutter Up with Finger/Mouse
+        // Stage 1: Free-Drag Key into Lock -> Turn -> Drag Shutter Up with Finger/Mouse
         let shutterLockUnlocked = false;
         let shutterOpened = false;
 
@@ -1277,15 +1317,15 @@
                 const pt = e.touches ? e.touches[0] : e;
                 const dx = pt.clientX - startX;
                 const dy = pt.clientY - startY;
-                keyEl.style.transform = `translate(${dx}px, ${dy}px) rotate(-18deg)`;
+                keyEl.style.transform = `translate(${dx}px, ${dy}px) rotate(-24deg)`;
 
                 const keyRect = keyEl.getBoundingClientRect();
                 const lockRect = lockZone.getBoundingClientRect();
                 const overlap =
-                    keyRect.left < lockRect.right + 18 &&
-                    keyRect.right > lockRect.left - 18 &&
-                    keyRect.top < lockRect.bottom + 18 &&
-                    keyRect.bottom > lockRect.top - 18;
+                    keyRect.left < lockRect.right + 28 &&
+                    keyRect.right > lockRect.left - 28 &&
+                    keyRect.top < lockRect.bottom + 28 &&
+                    keyRect.bottom > lockRect.top - 28;
 
                 lockZone.classList.toggle('ready', overlap);
                 if (overlap) {
