@@ -1407,32 +1407,44 @@
             ctx.save();
             ctx.translate(cx * dpr, cy * dpr);
             ctx.rotate(angle);
-            ctx.font = `900 italic ${Math.round(21 * dpr)}px "Cairo", sans-serif`;
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.font = `900 italic ${Math.round(20 * dpr)}px "Cairo", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            // Matte, realistic spray-paint strokes matching image 2 (no glow)
+            // Faded, rusted spray-paint strokes baked into the shutter slats
             for (let pass = 0; pass < 3; pass++) {
-                const jx = (Math.random() - 0.5) * 2.8 * dpr;
-                const jy = (Math.random() - 0.5) * 2.8 * dpr;
-                ctx.globalAlpha = pass === 0 ? 0.16 : 0.42;
+                const jx = (Math.random() - 0.5) * 2.4 * dpr;
+                const jy = (Math.random() - 0.5) * 2.4 * dpr;
+                ctx.globalAlpha = pass === 0 ? 0.12 : 0.26;
                 ctx.strokeStyle = color;
-                ctx.lineWidth = (pass === 0 ? 3.5 : 1.2) * dpr;
+                ctx.lineWidth = (pass === 0 ? 2.8 : 1.0) * dpr;
                 ctx.strokeText(phrase, jx, jy);
                 ctx.fillStyle = color;
                 ctx.fillText(phrase, jx, jy);
             }
 
-            // Realistic paint drips hanging from words
-            const approxW = phrase.length * 8.6 * dpr;
-            for (let d = 0; d < 6; d++) {
-                const dx = (Math.random() - 0.5) * approxW * 0.85;
-                const dy = 7 * dpr;
-                const dripH = (14 + Math.random() * 44) * dpr;
-                ctx.globalAlpha = 0.28 + Math.random() * 0.16;
+            // Thin rusted paint drips along the shutter grooves
+            const approxW = phrase.length * 8.4 * dpr;
+            for (let d = 0; d < 7; d++) {
+                const dx = (Math.random() - 0.5) * approxW * 0.88;
+                const dy = 5 * dpr;
+                const dripH = (16 + Math.random() * 52) * dpr;
+                ctx.globalAlpha = 0.14 + Math.random() * 0.14;
                 ctx.fillStyle = color;
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, (1.4 + Math.random() * 2.0) * dpr, dripH, 2 * dpr);
+                ctx.roundRect(dx, dy, (1.1 + Math.random() * 1.6) * dpr, dripH, 2 * dpr);
+                ctx.fill();
+            }
+
+            // Subtle rust/weathering specks & pitting
+            ctx.globalCompositeOperation = 'destination-out';
+            for (let k = 0; k < 26; k++) {
+                const rx = (Math.random() - 0.5) * approxW * 0.95;
+                const ry = (Math.random() - 0.5) * 28 * dpr;
+                ctx.globalAlpha = 0.18 + Math.random() * 0.25;
+                ctx.beginPath();
+                ctx.arc(rx, ry, (0.7 + Math.random() * 1.5) * dpr, 0, Math.PI * 2);
                 ctx.fill();
             }
             ctx.restore();
@@ -1454,14 +1466,14 @@
             const ctx = baseSprayCanvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Exact phrases, colors & positions from reference image 2
+            // Rusted, faded phrases & positions matching the reference shutter photos
             const items = [
-                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.27, y: h * 0.16, rot: -0.06, col: '#991b1b' },
-                { p: 'بالليل خبرهم عن اللي راح', x: w * 0.78, y: h * 0.25, rot: 0.05, col: '#1e3a8a' },
-                { p: 'أبو فهد • كيان • صقر', x: w * 0.19, y: h * 0.31, rot: -0.07, col: '#b45309' },
-                { p: 'انتبهو من عامل المتجر يضرب الزباين بعصا', x: w * 0.23, y: h * 0.49, rot: -0.06, col: '#991b1b' },
-                { p: 'نواف • طلال • ريم', x: w * 0.18, y: h * 0.72, rot: -0.08, col: '#4c1d95' },
-                { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.22, y: h * 0.87, rot: -0.04, col: '#c2410c' }
+                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.72, y: h * 0.18, rot: 0.08, col: '#5c1a1a' },
+                { p: 'بالليل خبرهم عن اللي راح', x: w * 0.76, y: h * 0.34, rot: 0.02, col: '#172554' },
+                { p: 'أبو فهد • كيان • صقر', x: w * 0.19, y: h * 0.25, rot: -0.05, col: '#7c4a12' },
+                { p: 'انتبهو من عامل المتجر يضرب الزباين بعصا', x: w * 0.76, y: h * 0.80, rot: -0.02, col: '#1e293b' },
+                { p: 'نواف • طلال • ريم', x: w * 0.18, y: h * 0.62, rot: -0.08, col: '#4a1d24' },
+                { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.22, y: h * 0.81, rot: -0.03, col: '#334155' }
             ];
 
             items.forEach(it => drawSprayPhrase(ctx, it.p, it.x, it.y, it.rot, it.col, dpr));
