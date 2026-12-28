@@ -6,8 +6,9 @@
     <title>متجر لينتد | Linted Store</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Cairo -->
+    <!-- Google Font: Cairo & Aref Ruqaa -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Supabase JS CDN -->
@@ -1403,20 +1404,20 @@
             compositeShutterSpray();
         }
 
-        function drawSprayPhrase(ctx, phrase, cx, cy, angle, color, dpr) {
+        function drawSprayPhrase(ctx, phrase, cx, cy, angle, color, dpr, fontSize = 23, alphaScale = 1, dripCount = 10) {
             ctx.save();
             ctx.translate(cx * dpr, cy * dpr);
             ctx.rotate(angle);
             ctx.globalCompositeOperation = 'multiply';
-            ctx.font = `900 italic ${Math.round(21 * dpr)}px "Cairo", sans-serif`;
+            ctx.font = `700 ${Math.round(fontSize * dpr)}px "Aref Ruqaa", "Cairo", serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
             // 1) Faded rusted spray base + hand-jittered brush passes
             const passes = [
-                { jx: -1.6, jy: 0.9, a: 0.14, lw: 3.4 },
-                { jx: 1.4, jy: -1.1, a: 0.16, lw: 2.2 },
-                { jx: 0.3, jy: 0.4, a: 0.28, lw: 1.1 }
+                { jx: -1.8, jy: 1.0, a: 0.16 * alphaScale, lw: 3.6 },
+                { jx: 1.5, jy: -0.9, a: 0.20 * alphaScale, lw: 2.2 },
+                { jx: 0.2, jy: 0.5, a: 0.42 * alphaScale, lw: 0.9 }
             ];
             passes.forEach(p => {
                 ctx.globalAlpha = p.a;
@@ -1428,26 +1429,41 @@
             });
 
             // 2) Rusted vertical drips running across the shutter grooves
-            const approxW = phrase.length * 8.6 * dpr;
-            for (let d = 0; d < 12; d++) {
-                const dx = (Math.random() - 0.5) * approxW * 0.92;
-                const dy = (Math.random() * 8 - 2) * dpr;
-                const dripH = (22 + Math.random() * 78) * dpr;
-                ctx.globalAlpha = 0.16 + Math.random() * 0.22;
+            const approxW = phrase.length * (fontSize * 0.36) * dpr;
+            for (let d = 0; d < dripCount; d++) {
+                const dx = (Math.random() - 0.5) * approxW * 0.95;
+                const dy = (Math.random() * 6 - 1) * dpr;
+                const dripH = (28 + Math.random() * 92) * dpr;
+                ctx.globalAlpha = (0.18 + Math.random() * 0.26) * alphaScale;
                 ctx.fillStyle = color;
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, (1.2 + Math.random() * 2.2) * dpr, dripH, 2 * dpr);
+                ctx.roundRect(dx, dy, (1.0 + Math.random() * 1.8) * dpr, dripH, 2 * dpr);
                 ctx.fill();
             }
 
-            // 3) Rust/weathering pitting so it reads as aged paint on slats
-            ctx.globalCompositeOperation = 'destination-out';
-            for (let k = 0; k < 44; k++) {
-                const rx = (Math.random() - 0.5) * approxW * 0.98;
-                const ry = (Math.random() - 0.5) * 34 * dpr;
-                ctx.globalAlpha = 0.22 + Math.random() * 0.32;
+            // 3) Fine angled scratches over & around the lettering
+            ctx.globalCompositeOperation = 'source-over';
+            for (let s = 0; s < 5; s++) {
+                const sx1 = (Math.random() - 0.5) * approxW * 1.05;
+                const sy1 = (Math.random() - 0.5) * 28 * dpr;
+                const len = (35 + Math.random() * 75) * dpr;
+                const sAngle = (Math.random() - 0.5) * 0.45;
+                ctx.strokeStyle = 'rgba(203, 213, 225, 0.14)';
+                ctx.lineWidth = (0.6 + Math.random() * 0.9) * dpr;
                 ctx.beginPath();
-                ctx.arc(rx, ry, (0.8 + Math.random() * 2.0) * dpr, 0, Math.PI * 2);
+                ctx.moveTo(sx1, sy1);
+                ctx.lineTo(sx1 + Math.cos(sAngle) * len, sy1 + Math.sin(sAngle) * len);
+                ctx.stroke();
+            }
+
+            // 4) Rust/weathering pitting so it reads as aged paint on slats
+            ctx.globalCompositeOperation = 'destination-out';
+            for (let k = 0; k < 48; k++) {
+                const rx = (Math.random() - 0.5) * approxW;
+                const ry = (Math.random() - 0.5) * 32 * dpr;
+                ctx.globalAlpha = 0.20 + Math.random() * 0.34;
+                ctx.beginPath();
+                ctx.arc(rx, ry, (0.7 + Math.random() * 1.8) * dpr, 0, Math.PI * 2);
                 ctx.fill();
             }
             ctx.restore();
@@ -1469,17 +1485,33 @@
             const ctx = baseSprayCanvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+            // Scattered scratches across the shutter slats
+            ctx.save();
+            for (let i = 0; i < 28; i++) {
+                const x1 = Math.random() * w * dpr;
+                const y1 = Math.random() * h * dpr;
+                const len = (40 + Math.random() * 140) * dpr;
+                const ang = (Math.random() - 0.5) * 0.6;
+                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.22)';
+                ctx.lineWidth = (0.7 + Math.random() * 1.1) * dpr;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x1 + Math.cos(ang) * len, y1 + Math.sin(ang) * len);
+                ctx.stroke();
+            }
+            ctx.restore();
+
             // Exact phrases & layout from the reference shutter shots (faded & rusted)
             const items = [
-                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.72, y: h * 0.18, rot: 0.09, col: '#5c1a1a' },
-                { p: 'بالليل خبرهم عن اللي راح', x: w * 0.76, y: h * 0.34, rot: 0.02, col: '#172554' },
-                { p: 'أبو فهد • كيان • صقر', x: w * 0.19, y: h * 0.25, rot: -0.06, col: '#7c4a12' },
-                { p: 'انتبهو من عامل المتجر يضرب الزباين بعصا', x: w * 0.76, y: h * 0.80, rot: -0.02, col: '#1e293b' },
-                { p: 'نواف • طلال • ريم', x: w * 0.18, y: h * 0.62, rot: -0.09, col: '#4a1d24' },
-                { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.22, y: h * 0.81, rot: -0.03, col: '#334155' }
+                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.77, y: h * 0.19, rot: -0.09, col: '#6b1c1c', size: 23, alpha: 0.95, drips: 10 },
+                { p: 'يا ليل خبرني عن اللي راح', x: w * 0.80, y: h * 0.34, rot: -0.03, col: '#1d4ed8', size: 24, alpha: 0.9, drips: 14 },
+                { p: 'أبو فهد • كيان • صقر', x: w * 0.18, y: h * 0.25, rot: 0.05, col: '#9a5b13', size: 21, alpha: 0.85, drips: 8 },
+                { p: 'انتبهو من عامل المتجر يضرب الزباين بعصايا', x: w * 0.76, y: h * 0.78, rot: -0.02, col: '#312e81', size: 22, alpha: 0.92, drips: 12 },
+                { p: 'نواف • طلال • ريم', x: w * 0.17, y: h * 0.61, rot: 0.07, col: '#5b1e28', size: 22, alpha: 0.88, drips: 9 },
+                { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.20, y: h * 0.83, rot: -0.03, col: '#334155', size: 20, alpha: 0.82, drips: 7 }
             ];
 
-            items.forEach(it => drawSprayPhrase(ctx, it.p, it.x, it.y, it.rot, it.col, dpr));
+            items.forEach(it => drawSprayPhrase(ctx, it.p, it.x, it.y, it.rot, it.col, dpr, it.size, it.alpha, it.drips));
             compositeShutterSpray();
         }
 
