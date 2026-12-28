@@ -85,17 +85,17 @@
         #toast.show {
             transform: translateX(-50%) translateY(0);
         }
-        /* Realistic Light Bulb Overlay + Pull Switch + Radial Reveal */
+        /* Realistic Hanging Bulb + Pull Chain + Radial Reveal */
         #dark-overlay {
             position: fixed;
             inset: 0;
             z-index: 9990;
             --reveal-size: 0%;
             background: radial-gradient(
-                circle 180vmax at 50% 210px,
+                circle 180vmax at 50% 220px,
                 rgba(254, 240, 138, 0) 0%,
                 rgba(250, 204, 21, 0) calc(var(--reveal-size) * 0.55),
-                rgba(0, 0, 0, 0.72) calc(var(--reveal-size) * 0.85),
+                rgba(0, 0, 0, 0.74) calc(var(--reveal-size) * 0.85),
                 #000000 calc(var(--reveal-size) + 18%)
             );
             display: flex;
@@ -138,31 +138,33 @@
         }
         .lamp-wire {
             width: 4px;
-            height: 76px;
-            background: linear-gradient(to bottom, #334155, #94a3b8, #475569);
-            box-shadow: 0 0 8px rgba(0,0,0,0.8);
+            height: 68px;
+            background: linear-gradient(to bottom, #1e293b, #64748b 65%, #334155);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.95);
         }
-        .lamp-controls-row {
+        .lamp-stage {
+            position: relative;
             display: flex;
             align-items: flex-start;
-            gap: 22px;
+            justify-content: center;
+            width: 220px;
         }
         .lamp-svg-wrap {
-            width: 118px;
-            height: 152px;
+            width: 132px;
+            height: 184px;
             cursor: pointer;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9));
-            transition: filter 0.65s ease, transform 0.3s ease;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.95));
+            transition: filter 0.65s ease, transform 0.25s ease;
         }
         .lamp-svg-wrap:hover {
             transform: translateY(2px);
         }
         #dark-overlay.light-revealing .lamp-svg-wrap,
         #dark-overlay.light-on .lamp-svg-wrap {
-            filter: drop-shadow(0 0 36px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 90px rgba(254, 240, 138, 0.75));
+            filter: drop-shadow(0 0 42px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 110px rgba(254, 240, 138, 0.8));
         }
         .bulb-glass {
-            fill: #1e293b;
+            fill: url(#bulbOffGrad);
             transition: fill 0.65s ease;
         }
         #dark-overlay.light-revealing .bulb-glass,
@@ -170,123 +172,118 @@
             fill: url(#bulbGlowGrad);
         }
         .bulb-filament {
-            stroke: #475569;
+            stroke: #64748b;
             transition: stroke 0.5s ease, filter 0.5s ease;
         }
         #dark-overlay.light-revealing .bulb-filament,
         #dark-overlay.light-on .bulb-filament {
             stroke: #fffbeb;
-            filter: drop-shadow(0 0 8px #fde047);
+            filter: drop-shadow(0 0 10px #fde047);
         }
         .pull-chain-box {
+            position: absolute;
+            right: 22px;
+            top: 28px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-top: 6px;
             user-select: none;
             touch-action: none;
+            z-index: 5;
         }
         .pull-chain-line {
-            width: 2.5px;
-            height: 58px;
+            width: 2px;
+            height: 92px;
             background: repeating-linear-gradient(
                 to bottom,
-                #cbd5e1 0px,
-                #cbd5e1 5px,
-                #475569 5px,
-                #475569 8px
+                #d4d4d8 0px,
+                #d4d4d8 4px,
+                #3f3f46 4px,
+                #3f3f46 7px
             );
-            transition: height 0.25s ease;
+            transition: height 0.2s ease;
         }
         .pull-knob {
-            width: 22px;
-            height: 22px;
+            width: 16px;
+            height: 24px;
             border-radius: 9999px;
-            background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04);
-            border: 1px solid rgba(255,255,255,0.4);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+            background: radial-gradient(circle at 35% 30%, #f4f4f5, #a1a1aa 65%, #3f3f46);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.9);
             cursor: grab;
         }
         .pull-knob:active {
             cursor: grabbing;
         }
-        .red-switch-btn {
-            margin-top: 38px;
-            width: 56px;
-            height: 56px;
-            border-radius: 9999px;
-            background: radial-gradient(circle at 32% 28%, #f87171, #dc2626 60%, #7f1d1d);
-            border: 3px solid #fecaca;
-            box-shadow: 0 0 18px rgba(220, 38, 38, 0.55), inset 0 2px 4px rgba(255,255,255,0.35);
-            color: #fff;
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.25s ease;
-        }
-        .red-switch-btn:hover {
-            transform: scale(1.06);
-            box-shadow: 0 0 28px rgba(239, 68, 68, 0.85);
-        }
-        .red-switch-btn:active {
-            transform: scale(0.92);
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Dark Overlay with Realistic Bulb, Pull Chain & Red Switch -->
+    <!-- Dark Overlay with Realistic Upright Hanging Bulb & Pull Chain Only -->
     <div id="dark-overlay" aria-label="شاشة الإضاءة">
         <div class="lamp-rig">
             <div class="lamp-wire"></div>
-            <div class="lamp-controls-row">
-                <!-- Red Side Switch -->
-                <button type="button" onclick="turnOnStoreLight()" class="red-switch-btn" aria-label="زر التشغيل الأحمر" title="تشغيل الإضاءة">
-                    <i class="fa-solid fa-power-off"></i>
-                </button>
-
-                <!-- Realistic SVG Bulb -->
+            <div class="lamp-stage">
+                <!-- Realistic Hanging Bulb (Socket on top, glass globe below) -->
                 <div class="lamp-svg-wrap" onclick="turnOnStoreLight()" role="button" tabindex="0" aria-label="تشغيل اللمبة">
-                    <svg viewBox="0 0 120 156" width="118" height="152" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 140 196" width="132" height="184" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <radialGradient id="bulbGlowGrad" cx="50%" cy="42%" r="58%">
+                            <radialGradient id="bulbOffGrad" cx="42%" cy="52%" r="60%">
+                                <stop offset="0%" stop-color="#334155" stop-opacity="0.78"/>
+                                <stop offset="55%" stop-color="#0f172a" stop-opacity="0.88"/>
+                                <stop offset="100%" stop-color="#020617" stop-opacity="0.96"/>
+                            </radialGradient>
+                            <radialGradient id="bulbGlowGrad" cx="50%" cy="55%" r="58%">
                                 <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="35%" stop-color="#fef08a"/>
-                                <stop offset="78%" stop-color="#facc15"/>
+                                <stop offset="32%" stop-color="#fef08a"/>
+                                <stop offset="75%" stop-color="#facc15"/>
                                 <stop offset="100%" stop-color="#eab308"/>
                             </radialGradient>
-                            <linearGradient id="metalBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#334155"/>
-                                <stop offset="35%" stop-color="#cbd5e1"/>
-                                <stop offset="70%" stop-color="#475569"/>
-                                <stop offset="100%" stop-color="#1e293b"/>
+                            <linearGradient id="socketMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#1e293b"/>
+                                <stop offset="28%" stop-color="#94a3b8"/>
+                                <stop offset="55%" stop-color="#e2e8f0"/>
+                                <stop offset="82%" stop-color="#475569"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                            <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                                <stop offset="45%" stop-color="#cbd5e1" stop-opacity="0.16"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
                             </linearGradient>
                         </defs>
-                        <!-- Glass Bulb -->
-                        <path class="bulb-glass" d="M60 12 C31 12 15 34 15 58 C15 76 26 88 35 100 C40 107 42 113 42 118 L78 118 C78 113 80 107 85 100 C94 88 105 76 105 58 C105 34 89 12 60 12 Z" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
-                        <!-- Glass Reflection Highlight -->
-                        <path d="M33 34 C27 44 26 57 31 69" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round"/>
-                        <!-- Filament -->
-                        <path class="bulb-filament" d="M48 114 L50 76 L56 66 L62 76 L68 66 L72 114" fill="none" stroke-width="2.6" stroke-linejoin="round"/>
-                        <!-- Screw Base -->
-                        <rect x="41" y="118" width="38" height="8" rx="2" fill="url(#metalBaseGrad)"/>
-                        <rect x="43" y="127" width="34" height="7" rx="2" fill="url(#metalBaseGrad)"/>
-                        <rect x="45" y="135" width="30" height="7" rx="2" fill="url(#metalBaseGrad)"/>
-                        <path d="M48 142 L72 142 L66 151 L54 151 Z" fill="#0f172a"/>
+                        <!-- Ceiling Collar & Threaded Edison Socket (TOP) -->
+                        <rect x="52" y="2" width="36" height="10" rx="3" fill="url(#socketMetal)"/>
+                        <rect x="48" y="12" width="44" height="24" rx="4" fill="url(#socketMetal)"/>
+                        <rect x="51" y="36" width="38" height="7" rx="2" fill="#334155"/>
+                        <rect x="53" y="43" width="34" height="6" rx="2" fill="url(#socketMetal)"/>
+                        <rect x="54" y="49" width="32" height="6" rx="2" fill="url(#socketMetal)"/>
+                        <rect x="55" y="55" width="30" height="6" rx="2" fill="url(#socketMetal)"/>
+                        <!-- Glass Globe (BOTTOM) -->
+                        <path class="bulb-glass"
+                              d="M55 61 L85 61 L85 73 C85 83 95 92 103 103 C114 118 117 137 108 157 C99 177 83 188 70 188 C57 188 41 177 32 157 C23 137 26 118 37 103 C45 92 55 83 55 73 Z"
+                              stroke="url(#glassRim)" stroke-width="2.2"/>
+                        <!-- Inner Support Posts & Filament -->
+                        <line x1="62" y1="61" x2="60" y2="112" stroke="#94a3b8" stroke-width="1.6" opacity="0.7"/>
+                        <line x1="78" y1="61" x2="80" y2="112" stroke="#94a3b8" stroke-width="1.6" opacity="0.7"/>
+                        <path class="bulb-filament"
+                              d="M56 114 Q61 101 66 114 Q70 124 74 114 Q79 101 84 114"
+                              fill="none" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Realistic Glass Highlights -->
+                        <path d="M42 109 C34 122 33 139 39 154" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="94" cy="158" r="4" fill="rgba(255,255,255,0.22)"/>
                     </svg>
                 </div>
 
-                <!-- Pull Chain -->
-                <div id="pull-chain-box" class="pull-chain-box" title="اسحب للأسفل لتشغيل اللمبة">
+                <!-- Single Pull Chain -->
+                <div id="pull-chain-box" class="pull-chain-box" onclick="turnOnStoreLight()" title="اسحب السلسلة للأسفل لتشغيل اللمبة">
                     <div id="pull-chain-line" class="pull-chain-line"></div>
                     <div id="pull-chain-knob" class="pull-knob"></div>
                 </div>
             </div>
         </div>
-        <p class="mt-4 text-yellow-300 font-extrabold text-sm sm:text-base tracking-wide text-center px-4">
-            اسحب السلسلة أو اضغط الزر الأحمر لتشغيل المتجر 💡
+        <p class="mt-5 text-yellow-300 font-extrabold text-sm sm:text-base tracking-wide text-center px-4">
+            اسحب السلسلة لتشغيل المتجر 💡
         </p>
     </div>
 
@@ -1081,7 +1078,7 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Realistic Light Bulb Intro + Pull Chain Logic
+        // Realistic Hanging Bulb + Pull Chain Logic
         let storeLightTriggered = false;
         function turnOnStoreLight() {
             if (storeLightTriggered) return;
@@ -1103,6 +1100,7 @@
             let pulled = false;
 
             const onStart = (e) => {
+                e.stopPropagation();
                 const pt = e.touches ? e.touches[0] : e;
                 startY = pt.clientY;
                 pulled = false;
@@ -1111,9 +1109,9 @@
             const onMove = (e) => {
                 if (startY === null || storeLightTriggered) return;
                 const pt = e.touches ? e.touches[0] : e;
-                const dy = Math.max(0, Math.min(72, pt.clientY - startY));
-                line.style.height = (58 + dy) + 'px';
-                if (dy >= 38 && !pulled) {
+                const dy = Math.max(0, Math.min(76, pt.clientY - startY));
+                line.style.height = (92 + dy) + 'px';
+                if (dy >= 34 && !pulled) {
                     pulled = true;
                     turnOnStoreLight();
                 }
@@ -1121,7 +1119,7 @@
 
             const onEnd = () => {
                 startY = null;
-                line.style.height = '58px';
+                line.style.height = '92px';
             };
 
             knob.addEventListener('mousedown', onStart);
