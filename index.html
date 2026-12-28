@@ -85,72 +85,208 @@
         #toast.show {
             transform: translateX(-50%) translateY(0);
         }
-        /* Light Bulb Overlay */
+        /* Realistic Light Bulb Overlay + Pull Switch + Radial Reveal */
         #dark-overlay {
             position: fixed;
             inset: 0;
             z-index: 9990;
-            background: #000000;
+            --reveal-size: 0%;
+            background: radial-gradient(
+                circle 180vmax at 50% 210px,
+                rgba(254, 240, 138, 0) 0%,
+                rgba(250, 204, 21, 0) calc(var(--reveal-size) * 0.55),
+                rgba(0, 0, 0, 0.72) calc(var(--reveal-size) * 0.85),
+                #000000 calc(var(--reveal-size) + 18%)
+            );
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
             transition: opacity 0.55s ease, visibility 0.55s ease;
         }
+        #dark-overlay::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            z-index: -1;
+            pointer-events: none;
+            transition: opacity 0.9s ease;
+        }
+        #dark-overlay.light-revealing {
+            --reveal-size: 130%;
+            transition: --reveal-size 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.65s, visibility 0.65s ease 0.65s;
+        }
+        #dark-overlay.light-revealing::before {
+            opacity: 0;
+        }
         #dark-overlay.light-on {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
-        .lamp-wire {
-            width: 3px;
-            height: 110px;
-            background: linear-gradient(to bottom, #64748b, #cbd5e1);
+        @property --reveal-size {
+            syntax: '<percentage>';
+            inherits: false;
+            initial-value: 0%;
         }
-        .lamp-bulb-btn {
-            width: 82px;
-            height: 82px;
+        .lamp-rig {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .lamp-wire {
+            width: 4px;
+            height: 76px;
+            background: linear-gradient(to bottom, #334155, #94a3b8, #475569);
+            box-shadow: 0 0 8px rgba(0,0,0,0.8);
+        }
+        .lamp-controls-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 22px;
+        }
+        .lamp-svg-wrap {
+            width: 118px;
+            height: 152px;
+            cursor: pointer;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9));
+            transition: filter 0.65s ease, transform 0.3s ease;
+        }
+        .lamp-svg-wrap:hover {
+            transform: translateY(2px);
+        }
+        #dark-overlay.light-revealing .lamp-svg-wrap,
+        #dark-overlay.light-on .lamp-svg-wrap {
+            filter: drop-shadow(0 0 36px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 90px rgba(254, 240, 138, 0.75));
+        }
+        .bulb-glass {
+            fill: #1e293b;
+            transition: fill 0.65s ease;
+        }
+        #dark-overlay.light-revealing .bulb-glass,
+        #dark-overlay.light-on .bulb-glass {
+            fill: url(#bulbGlowGrad);
+        }
+        .bulb-filament {
+            stroke: #475569;
+            transition: stroke 0.5s ease, filter 0.5s ease;
+        }
+        #dark-overlay.light-revealing .bulb-filament,
+        #dark-overlay.light-on .bulb-filament {
+            stroke: #fffbeb;
+            filter: drop-shadow(0 0 8px #fde047);
+        }
+        .pull-chain-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 6px;
+            user-select: none;
+            touch-action: none;
+        }
+        .pull-chain-line {
+            width: 2.5px;
+            height: 58px;
+            background: repeating-linear-gradient(
+                to bottom,
+                #cbd5e1 0px,
+                #cbd5e1 5px,
+                #475569 5px,
+                #475569 8px
+            );
+            transition: height 0.25s ease;
+        }
+        .pull-knob {
+            width: 22px;
+            height: 22px;
             border-radius: 9999px;
-            background: #0f172a;
-            border: 3px solid rgba(250, 204, 21, 0.45);
-            color: #64748b;
+            background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04);
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+            cursor: grab;
+        }
+        .pull-knob:active {
+            cursor: grabbing;
+        }
+        .red-switch-btn {
+            margin-top: 38px;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 32% 28%, #f87171, #dc2626 60%, #7f1d1d);
+            border: 3px solid #fecaca;
+            box-shadow: 0 0 18px rgba(220, 38, 38, 0.55), inset 0 2px 4px rgba(255,255,255,0.35);
+            color: #fff;
+            font-size: 1.15rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
             cursor: pointer;
-            transition: all 0.35s ease;
-            box-shadow: 0 0 10px rgba(250, 204, 21, 0.12);
-            animation: lampPulse 2s infinite ease-in-out;
+            transition: transform 0.15s ease, box-shadow 0.25s ease;
         }
-        .lamp-bulb-btn:hover {
+        .red-switch-btn:hover {
             transform: scale(1.06);
-            border-color: #FACC15;
-            color: #FACC15;
+            box-shadow: 0 0 28px rgba(239, 68, 68, 0.85);
         }
-        #dark-overlay.light-on .lamp-bulb-btn {
-            background: #FACC15;
-            color: #172554;
-            border-color: #FEF08A;
-            box-shadow: 0 0 60px rgba(250, 204, 21, 0.95), 0 0 120px rgba(250, 204, 21, 0.65);
-            animation: none;
-        }
-        @keyframes lampPulse {
-            0%, 100% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.12); }
-            50% { box-shadow: 0 0 24px rgba(250, 204, 21, 0.32); }
+        .red-switch-btn:active {
+            transform: scale(0.92);
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Dark Overlay with Hanging Light Bulb -->
+    <!-- Dark Overlay with Realistic Bulb, Pull Chain & Red Switch -->
     <div id="dark-overlay" aria-label="شاشة الإضاءة">
-        <div class="lamp-wire"></div>
-        <button id="lamp-toggle-btn" onclick="turnOnStoreLight()" class="lamp-bulb-btn" aria-label="تشغيل اللمبة">
-            <i class="fa-solid fa-lightbulb"></i>
-        </button>
-        <p class="mt-5 text-yellow-300 font-extrabold text-sm sm:text-base tracking-wide text-center px-4">
-            اضغط على اللمبة لتشغيل المتجر 💡
+        <div class="lamp-rig">
+            <div class="lamp-wire"></div>
+            <div class="lamp-controls-row">
+                <!-- Red Side Switch -->
+                <button type="button" onclick="turnOnStoreLight()" class="red-switch-btn" aria-label="زر التشغيل الأحمر" title="تشغيل الإضاءة">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+
+                <!-- Realistic SVG Bulb -->
+                <div class="lamp-svg-wrap" onclick="turnOnStoreLight()" role="button" tabindex="0" aria-label="تشغيل اللمبة">
+                    <svg viewBox="0 0 120 156" width="118" height="152" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="bulbGlowGrad" cx="50%" cy="42%" r="58%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="35%" stop-color="#fef08a"/>
+                                <stop offset="78%" stop-color="#facc15"/>
+                                <stop offset="100%" stop-color="#eab308"/>
+                            </radialGradient>
+                            <linearGradient id="metalBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="35%" stop-color="#cbd5e1"/>
+                                <stop offset="70%" stop-color="#475569"/>
+                                <stop offset="100%" stop-color="#1e293b"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Glass Bulb -->
+                        <path class="bulb-glass" d="M60 12 C31 12 15 34 15 58 C15 76 26 88 35 100 C40 107 42 113 42 118 L78 118 C78 113 80 107 85 100 C94 88 105 76 105 58 C105 34 89 12 60 12 Z" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+                        <!-- Glass Reflection Highlight -->
+                        <path d="M33 34 C27 44 26 57 31 69" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Filament -->
+                        <path class="bulb-filament" d="M48 114 L50 76 L56 66 L62 76 L68 66 L72 114" fill="none" stroke-width="2.6" stroke-linejoin="round"/>
+                        <!-- Screw Base -->
+                        <rect x="41" y="118" width="38" height="8" rx="2" fill="url(#metalBaseGrad)"/>
+                        <rect x="43" y="127" width="34" height="7" rx="2" fill="url(#metalBaseGrad)"/>
+                        <rect x="45" y="135" width="30" height="7" rx="2" fill="url(#metalBaseGrad)"/>
+                        <path d="M48 142 L72 142 L66 151 L54 151 Z" fill="#0f172a"/>
+                    </svg>
+                </div>
+
+                <!-- Pull Chain -->
+                <div id="pull-chain-box" class="pull-chain-box" title="اسحب للأسفل لتشغيل اللمبة">
+                    <div id="pull-chain-line" class="pull-chain-line"></div>
+                    <div id="pull-chain-knob" class="pull-knob"></div>
+                </div>
+            </div>
+        </div>
+        <p class="mt-4 text-yellow-300 font-extrabold text-sm sm:text-base tracking-wide text-center px-4">
+            اسحب السلسلة أو اضغط الزر الأحمر لتشغيل المتجر 💡
         </p>
     </div>
 
@@ -945,12 +1081,56 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Light Bulb Intro Logic
+        // Realistic Light Bulb Intro + Pull Chain Logic
+        let storeLightTriggered = false;
         function turnOnStoreLight() {
+            if (storeLightTriggered) return;
+            storeLightTriggered = true;
             const overlay = document.getElementById('dark-overlay');
             if (!overlay) return;
-            overlay.classList.add('light-on');
+            overlay.classList.add('light-revealing');
+            setTimeout(() => {
+                overlay.classList.add('light-on');
+            }, 1300);
         }
+
+        (function initPullChain() {
+            const knob = document.getElementById('pull-chain-knob');
+            const line = document.getElementById('pull-chain-line');
+            if (!knob || !line) return;
+
+            let startY = null;
+            let pulled = false;
+
+            const onStart = (e) => {
+                const pt = e.touches ? e.touches[0] : e;
+                startY = pt.clientY;
+                pulled = false;
+            };
+
+            const onMove = (e) => {
+                if (startY === null || storeLightTriggered) return;
+                const pt = e.touches ? e.touches[0] : e;
+                const dy = Math.max(0, Math.min(72, pt.clientY - startY));
+                line.style.height = (58 + dy) + 'px';
+                if (dy >= 38 && !pulled) {
+                    pulled = true;
+                    turnOnStoreLight();
+                }
+            };
+
+            const onEnd = () => {
+                startY = null;
+                line.style.height = '58px';
+            };
+
+            knob.addEventListener('mousedown', onStart);
+            knob.addEventListener('touchstart', onStart, { passive: true });
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('mouseup', onEnd);
+            window.addEventListener('touchend', onEnd);
+        })();
 
         let supabaseClient = null;
         try {
