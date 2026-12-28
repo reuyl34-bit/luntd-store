@@ -536,14 +536,14 @@
                 </div>
 
                 <!-- Bead Pull Chain -->
-                <div id="pull-chain-box" class="pull-chain-box" onclick="turnOnStoreLight()" title="اسحب السلسلة للأسفل لتشغيل اللمبة">
+                <div id="pull-chain-box" class="pull-chain-box" onclick="turnOnStoreLight()" title="اسحب السلسلة لتشغيل لمبة المتجر">
                     <div id="pull-chain-line" class="pull-chain-line"></div>
                     <div id="pull-chain-knob" class="pull-knob"></div>
                 </div>
             </div>
         </div>
         <p class="mt-5 text-yellow-300 font-extrabold text-sm sm:text-base tracking-wide text-center px-4">
-            اسحب السلسلة لتشغيل المتجر 💡
+            اسحب السلسلة لتشغيل لمبة المتجر 💡
         </p>
     </div>
 
@@ -1404,7 +1404,35 @@
             compositeShutterSpray();
         }
 
-        function drawSprayPhrase(ctx, phrase, cx, cy, angle, color, dpr, fontSize = 23, alphaScale = 1, dripCount = 10) {
+        function renderShutterRust(ctx, w, h, dpr) {
+            ctx.save();
+            // Realistic rust patches & slat-edge oxidation
+            for (let i = 0; i < 65; i++) {
+                const rx = Math.random() * w * dpr;
+                const ry = Math.random() * h * dpr;
+                const rad = (14 + Math.random() * 58) * dpr;
+                const grad = ctx.createRadialGradient(rx, ry, 1, rx, ry, rad);
+                const rustTone = i % 3 === 0 ? 'rgba(124, 45, 18, 0.20)' : (i % 3 === 1 ? 'rgba(92, 34, 14, 0.16)' : 'rgba(67, 20, 7, 0.18)');
+                grad.addColorStop(0, rustTone);
+                grad.addColorStop(1, 'rgba(67, 20, 7, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            // Fine rust speckles along shutter seams
+            for (let s = 0; s < 140; s++) {
+                const sx = Math.random() * w * dpr;
+                const sy = (Math.floor(Math.random() * (h / 22)) * 22 + 10 + (Math.random() - 0.5) * 4) * dpr;
+                ctx.fillStyle = s % 2 === 0 ? 'rgba(154, 52, 18, 0.24)' : 'rgba(41, 37, 36, 0.26)';
+                ctx.beginPath();
+                ctx.arc(sx, sy, (0.6 + Math.random() * 1.6) * dpr, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawSprayPhrase(ctx, phrase, cx, cy, angle, color, dpr, fontSize = 23, alphaScale = 1, dripCount = 4, dripMax = 24) {
             ctx.save();
             ctx.translate(cx * dpr, cy * dpr);
             ctx.rotate(angle);
@@ -1428,16 +1456,16 @@
                 ctx.fillText(phrase, p.jx * dpr, p.jy * dpr);
             });
 
-            // 2) Rusted vertical drips running across the shutter grooves
+            // 2) Subtle, varied paint drips per phrase
             const approxW = phrase.length * (fontSize * 0.36) * dpr;
             for (let d = 0; d < dripCount; d++) {
-                const dx = (Math.random() - 0.5) * approxW * 0.95;
-                const dy = (Math.random() * 6 - 1) * dpr;
-                const dripH = (28 + Math.random() * 92) * dpr;
-                ctx.globalAlpha = (0.18 + Math.random() * 0.26) * alphaScale;
+                const dx = (Math.random() - 0.5) * approxW * 0.85;
+                const dy = (Math.random() * 4 - 1) * dpr;
+                const dripH = (6 + Math.random() * dripMax) * dpr;
+                ctx.globalAlpha = (0.10 + Math.random() * 0.14) * alphaScale;
                 ctx.fillStyle = color;
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, (1.0 + Math.random() * 1.8) * dpr, dripH, 2 * dpr);
+                ctx.roundRect(dx, dy, (0.8 + Math.random() * 1.2) * dpr, dripH, 1.5 * dpr);
                 ctx.fill();
             }
 
@@ -1485,6 +1513,9 @@
             const ctx = baseSprayCanvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+            // Realistic rust patches across the shutter slats
+            renderShutterRust(ctx, w, h, dpr);
+
             // Scattered scratches across the shutter slats
             ctx.save();
             for (let i = 0; i < 28; i++) {
@@ -1501,17 +1532,17 @@
             }
             ctx.restore();
 
-            // Exact phrases & layout from the reference shutter shots (faded & rusted)
+            // Exact phrases & layout with light, varied drips per phrase
             const items = [
-                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.77, y: h * 0.19, rot: -0.09, col: '#6b1c1c', size: 23, alpha: 0.95, drips: 10 },
-                { p: 'يا ليل خبرني عن اللي راح', x: w * 0.80, y: h * 0.34, rot: -0.03, col: '#1d4ed8', size: 24, alpha: 0.9, drips: 14 },
-                { p: 'أبو فهد • كيان • صقر', x: w * 0.18, y: h * 0.25, rot: 0.05, col: '#9a5b13', size: 21, alpha: 0.85, drips: 8 },
-                { p: 'انتبهو من عامل المتجر يضرب الزباين بعصايا', x: w * 0.76, y: h * 0.78, rot: -0.02, col: '#312e81', size: 22, alpha: 0.92, drips: 12 },
-                { p: 'نواف • طلال • ريم', x: w * 0.17, y: h * 0.61, rot: 0.07, col: '#5b1e28', size: 22, alpha: 0.88, drips: 9 },
-                { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.20, y: h * 0.83, rot: -0.03, col: '#334155', size: 20, alpha: 0.82, drips: 7 }
+                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.77, y: h * 0.19, rot: -0.09, col: '#6b1c1c', size: 23, alpha: 0.95, drips: 5, dripMax: 22 },
+                { p: 'يا ليل خبرني عن اللي راح', x: w * 0.80, y: h * 0.34, rot: -0.03, col: '#1d4ed8', size: 24, alpha: 0.9, drips: 7, dripMax: 32 },
+                { p: 'أبو فهد • كيان • صقر', x: w * 0.18, y: h * 0.25, rot: 0.05, col: '#9a5b13', size: 21, alpha: 0.85, drips: 2, dripMax: 12 },
+                { p: 'انتبهو من عامل المتجر يضرب الزباين بعصايا', x: w * 0.76, y: h * 0.78, rot: -0.02, col: '#312e81', size: 22, alpha: 0.92, drips: 4, dripMax: 20 },
+                { p: 'نواف • طلال • ريم', x: w * 0.17, y: h * 0.61, rot: 0.07, col: '#5b1e28', size: 22, alpha: 0.88, drips: 3, dripMax: 15 },
+                { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.20, y: h * 0.83, rot: -0.03, col: '#334155', size: 20, alpha: 0.82, drips: 1, dripMax: 10 }
             ];
 
-            items.forEach(it => drawSprayPhrase(ctx, it.p, it.x, it.y, it.rot, it.col, dpr, it.size, it.alpha, it.drips));
+            items.forEach(it => drawSprayPhrase(ctx, it.p, it.x, it.y, it.rot, it.col, dpr, it.size, it.alpha, it.drips, it.dripMax));
             compositeShutterSpray();
         }
 
