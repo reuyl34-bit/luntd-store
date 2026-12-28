@@ -403,10 +403,10 @@
     <div id="shutter-overlay" aria-label="باب المتجر المغلق">
         <canvas id="shutter-spray-canvas" aria-hidden="true"></canvas>
 
-        <!-- Realistic Dumped Spray Cans, Cleaner Spray & Wipe Cloth in Corner -->
+        <!-- Realistic Dumped Spray Cans & Wipe Cloth in Corner (Cleaner removed) -->
         <div class="shutter-corner-kit" aria-label="أدوات البخاخ والمسح">
             <!-- Red Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#991b1b" style="transform: rotate(-22deg) translateY(6px);">
+            <div class="shutter-tool-can" data-tool="spray" data-color="#7f1d1d" style="transform: rotate(-22deg) translateY(6px);">
                 <svg viewBox="0 0 40 78" width="32" height="62">
                     <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
                     <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
@@ -416,7 +416,7 @@
                 </svg>
             </div>
             <!-- Yellow Spray Can -->
-            <div class="shutter-tool-can" data-tool="spray" data-color="#a16207" style="transform: rotate(-7deg) translateY(-2px);">
+            <div class="shutter-tool-can" data-tool="spray" data-color="#b45309" style="transform: rotate(-7deg) translateY(-2px);">
                 <svg viewBox="0 0 40 78" width="32" height="62">
                     <rect x="15" y="2" width="10" height="8" rx="2" fill="#cbd5e1"/>
                     <rect x="9" y="10" width="22" height="8" rx="3" fill="#64748b"/>
@@ -433,16 +433,6 @@
                     <rect x="6" y="18" width="28" height="56" rx="5" fill="#1d4ed8"/>
                     <rect x="6" y="34" width="28" height="18" fill="#172554" opacity="0.45"/>
                     <rect x="11" y="18" width="4" height="56" fill="#ffffff" opacity="0.22"/>
-                </svg>
-            </div>
-            <!-- Cleaner Spray Bottle -->
-            <div class="shutter-tool-can" data-tool="cleaner" style="transform: rotate(24deg) translateY(10px);">
-                <svg viewBox="0 0 44 78" width="34" height="62">
-                    <path d="M12 16 L24 8 L35 12 L35 20 L25 20 L25 26 L13 26 Z" fill="#38bdf8"/>
-                    <circle cx="35" cy="15" r="2.2" fill="#0284c7"/>
-                    <rect x="9" y="26" width="24" height="48" rx="6" fill="#e0f2fe" opacity="0.9"/>
-                    <rect x="9" y="42" width="24" height="16" fill="#0284c7" opacity="0.72"/>
-                    <rect x="13" y="28" width="4" height="44" fill="#ffffff" opacity="0.5"/>
                 </svg>
             </div>
             <!-- Realistic Wipe Cloth -->
@@ -1350,16 +1340,15 @@
         const SOCIAL_INSTAGRAM = 'https://www.instagram.com/luntd_?jplx=MWdpcGxwOGVhOGIwZQ%3D%3D&utm_source=qr';
         const SOCIAL_WHATSAPP = 'https://wa.me/' + '966573082636';
 
-        // Stage 1: Spray Paint Graffiti + Dumped Spray Cans + Cleaner + Cloth + Key + Lock + Lift
+        // Stage 1: Spray Paint Graffiti + Dumped Spray Cans + Cloth + Key + Lock + Lift
         let shutterLockUnlocked = false;
         let shutterOpened = false;
-        let activeDraggedTool = null; // { type: 'spray'|'cleaner'|'cloth', color: string, el: HTMLElement }
+        let activeDraggedTool = null; // { type: 'spray'|'cloth', color: string, el: HTMLElement }
         let floatingToolEl = null;
         let floatingKeyEl = null;
-        const sprayColors = ['#7f1d1d', '#a16207', '#1e3a8a', '#4c1d95'];
+        const sprayColors = ['#7f1d1d', '#b45309', '#1e3a8a', '#4c1d95'];
         let baseSprayCanvas = document.createElement('canvas');
         let userSprayCanvas = document.createElement('canvas');
-        let cleanerWetCanvas = document.createElement('canvas');
 
         function compositeShutterSpray() {
             const canvas = document.getElementById('shutter-spray-canvas');
@@ -1368,7 +1357,6 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(baseSprayCanvas, 0, 0);
             ctx.drawImage(userSprayCanvas, 0, 0);
-            ctx.drawImage(cleanerWetCanvas, 0, 0);
         }
 
         function drawSprayBurst(ctx, x, y, color, dpr, radius = 16) {
@@ -1401,31 +1389,12 @@
                     ctx.roundRect(x - 1.5 * dpr, y, 3 * dpr, (12 + Math.random() * 24) * dpr, 2 * dpr);
                     ctx.fill();
                 }
-            } else if (activeDraggedTool.type === 'cleaner') {
-                // Cleaner spray ONLY wets/softens user spray slightly; cloth never erases cleaner wetness
-                const wctx = cleanerWetCanvas.getContext('2d');
-                const grad = wctx.createRadialGradient(x, y, 2, x, y, 30 * dpr);
-                grad.addColorStop(0, 'rgba(186, 230, 253, 0.34)');
-                grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
-                wctx.fillStyle = grad;
-                wctx.beginPath();
-                wctx.arc(x, y, 30 * dpr, 0, Math.PI * 2);
-                wctx.fill();
-
-                const uctx = userSprayCanvas.getContext('2d');
-                uctx.save();
-                uctx.globalCompositeOperation = 'destination-out';
-                uctx.globalAlpha = 0.08;
-                uctx.beginPath();
-                uctx.arc(x, y, 22 * dpr, 0, Math.PI * 2);
-                uctx.fill();
-                uctx.restore();
             } else if (activeDraggedTool.type === 'cloth') {
-                // Cloth wipes ONLY user's spray paint; leaves street graffiti & cleaner spray intact
+                // Cloth wipes ONLY user's spray paint; leaves street graffiti intact
                 const uctx = userSprayCanvas.getContext('2d');
                 uctx.save();
                 uctx.globalCompositeOperation = 'destination-out';
-                uctx.globalAlpha = 0.78;
+                uctx.globalAlpha = 0.82;
                 uctx.beginPath();
                 uctx.arc(x, y, 42 * dpr, 0, Math.PI * 2);
                 uctx.fill();
@@ -1442,39 +1411,28 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            // Matte, realistic spray-paint strokes (no glow)
+            // Matte, realistic spray-paint strokes matching image 2 (no glow)
             for (let pass = 0; pass < 3; pass++) {
-                const jx = (Math.random() - 0.5) * 3.2 * dpr;
-                const jy = (Math.random() - 0.5) * 3.2 * dpr;
-                ctx.globalAlpha = pass === 0 ? 0.14 : 0.36;
+                const jx = (Math.random() - 0.5) * 2.8 * dpr;
+                const jy = (Math.random() - 0.5) * 2.8 * dpr;
+                ctx.globalAlpha = pass === 0 ? 0.16 : 0.42;
                 ctx.strokeStyle = color;
-                ctx.lineWidth = (pass === 0 ? 3.8 : 1.4) * dpr;
+                ctx.lineWidth = (pass === 0 ? 3.5 : 1.2) * dpr;
                 ctx.strokeText(phrase, jx, jy);
                 ctx.fillStyle = color;
                 ctx.fillText(phrase, jx, jy);
             }
 
-            // Fine overspray mist around letters
-            const approxW = phrase.length * 9.0 * dpr;
-            for (let i = 0; i < 36; i++) {
-                const sx = (Math.random() - 0.5) * approxW;
-                const sy = (Math.random() - 0.5) * 22 * dpr;
-                ctx.globalAlpha = 0.05 + Math.random() * 0.12;
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                ctx.arc(sx, sy, (0.6 + Math.random() * 1.5) * dpr, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
             // Realistic paint drips hanging from words
+            const approxW = phrase.length * 8.6 * dpr;
             for (let d = 0; d < 6; d++) {
-                const dx = (Math.random() - 0.5) * approxW * 0.8;
-                const dy = 8 * dpr;
-                const dripH = (12 + Math.random() * 42) * dpr;
-                ctx.globalAlpha = 0.24 + Math.random() * 0.16;
+                const dx = (Math.random() - 0.5) * approxW * 0.85;
+                const dy = 7 * dpr;
+                const dripH = (14 + Math.random() * 44) * dpr;
+                ctx.globalAlpha = 0.28 + Math.random() * 0.16;
                 ctx.fillStyle = color;
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, (1.5 + Math.random() * 2.0) * dpr, dripH, 2 * dpr);
+                ctx.roundRect(dx, dy, (1.4 + Math.random() * 2.0) * dpr, dripH, 2 * dpr);
                 ctx.fill();
             }
             ctx.restore();
@@ -1492,35 +1450,21 @@
             baseSprayCanvas.height = h * dpr;
             userSprayCanvas.width = w * dpr;
             userSprayCanvas.height = h * dpr;
-            cleanerWetCanvas.width = w * dpr;
-            cleanerWetCanvas.height = h * dpr;
 
             const ctx = baseSprayCanvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            const phrases = [
-                'وطن لا نحميه لا نستحق العيش فيه',
-                'بالليل خبرهم عن اللي راح',
-                'انتبهو من عامل المتجر يضرب الزباين بعصا',
-                'نواف • طلال • ريم',
-                'أبو فهد • كيان • صقر',
-                'حارة 9 • عيال الحارة هنا'
+            // Exact phrases, colors & positions from reference image 2
+            const items = [
+                { p: 'وطن لا نحميه لا نستحق العيش فيه', x: w * 0.27, y: h * 0.16, rot: -0.06, col: '#991b1b' },
+                { p: 'بالليل خبرهم عن اللي راح', x: w * 0.78, y: h * 0.25, rot: 0.05, col: '#1e3a8a' },
+                { p: 'أبو فهد • كيان • صقر', x: w * 0.19, y: h * 0.31, rot: -0.07, col: '#b45309' },
+                { p: 'انتبهو من عامل المتجر يضرب الزباين بعصا', x: w * 0.23, y: h * 0.49, rot: -0.06, col: '#991b1b' },
+                { p: 'نواف • طلال • ريم', x: w * 0.18, y: h * 0.72, rot: -0.08, col: '#4c1d95' },
+                { p: 'حارة 9 • عيال الحارة هنا', x: w * 0.22, y: h * 0.87, rot: -0.04, col: '#c2410c' }
             ];
 
-            const spots = [
-                { x: w * 0.26, y: h * 0.14, rot: -0.09, col: '#7f1d1d' },
-                { x: w * 0.76, y: h * 0.22, rot: 0.08, col: '#1e3a8a' },
-                { x: w * 0.23, y: h * 0.43, rot: -0.07, col: '#991b1b' },
-                { x: w * 0.16, y: h * 0.66, rot: -0.11, col: '#4c1d95' },
-                { x: w * 0.18, y: h * 0.25, rot: -0.08, col: '#a16207' },
-                { x: w * 0.22, y: h * 0.85, rot: -0.06, col: '#7f1d1d' }
-            ];
-
-            phrases.forEach((p, idx) => {
-                const sp = spots[idx % spots.length];
-                drawSprayPhrase(ctx, p, sp.x, sp.y, sp.rot, sp.col, dpr);
-            });
-
+            items.forEach(it => drawSprayPhrase(ctx, it.p, it.x, it.y, it.rot, it.col, dpr));
             compositeShutterSpray();
         }
 
@@ -1670,13 +1614,13 @@
             window.addEventListener('mouseup', onEnd);
             window.addEventListener('touchend', onEnd);
 
-            // Drag realistic spray cans, cleaner bottle, or wipe cloth
+            // Drag realistic spray cans or wipe cloth
             document.querySelectorAll('.shutter-tool-can, .shutter-tool-cloth').forEach(el => {
                 const startToolDrag = (e) => {
                     e.stopPropagation();
                     const pt = e.touches ? e.touches[0] : e;
                     const type = el.getAttribute('data-tool');
-                    const color = el.getAttribute('data-color') || '#991b1b';
+                    const color = el.getAttribute('data-color') || '#7f1d1d';
                     activeDraggedTool = { type, color, el };
                     el.classList.add('active-tool');
 
